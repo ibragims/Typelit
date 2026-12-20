@@ -46,6 +46,9 @@ Typelit - это переводчик **букв**, а не слов. Нет р�
 - **Шпаргалка** со всеми буквами поверх окон.
 - **Интерфейс на 41 языке**, по умолчанию английский: Azərbaycan dili, Беларуская, Български, Català, Нохчийн, Čeština, Dansk, Deutsch, Ελληνικά, English, Español, Eesti, Suomi, Français, Hrvatski, Magyar, Հայերեն, ГӀалгӀай, Italiano, ქართული, Қазақ тілі, Кыргызча, Lietuvių, Latviešu, Македонски, Монгол, Norsk bokmål, Nederlands, Polski, Português, Română, Русский, Slovenčina, Slovenščina, Shqip, Српски, Svenska, Тоҷикӣ, Türkçe, Українська, Oʻzbekcha. Язык выбирается в «Общем»; при первой установке берётся язык установщика. Переводы лежат в папке `Lang` в виде JSON-файлов: свой перевод можно положить в `%APPDATA%\Typelit\Lang\<код>.json`, и он появится в списке.
 
+## macOS
+Есть версия для Mac (macOS 11 Big Sur и новее): метод ввода «Typelit — <язык>» в меню раскладок, те же языки и правила. Сборка и установка — в [mac/README.md](mac/README.md).
+
 ## Требования
 - Windows 10 или 11, 64-бит.
 - [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (x64) от Microsoft, бесплатно. Если его нет, установщик скачает и установит его сам (около 57 МБ, нужен интернет). Без интернета скачай «Windows Desktop Runtime x64» по ссылке и установи вручную.
@@ -117,7 +120,7 @@ sh = ш
 
 ## Структура
 - `src/Typelit`: программа (C#, .NET 10, WinForms)
-  - `Layout.cs`, `TypingEngine.cs`, `LayoutUpdates.cs`: правила, логика транслита и обновление языков пользователя (без Windows API, покрыты тестами)
+  - `Layout.cs`, `TypingEngine.cs`: правила и логика транслита (без Windows API, покрыты тестами)
   - `Core.cs`, `Native.cs`, `Hotkey.cs`: перехват клавиатуры, сочетания клавиш, привязка к раскладке Windows
   - `TrayApp.cs`, `TrayFlyout.cs`, `SettingsForm.cs`, `WelcomeForm.cs`, `CheatSheetForm.cs`, `Ui.cs`, `Brand.cs`, `Status.cs`: интерфейс, светлая и тёмная тема, иконки
   - `L.cs`: загрузка текстов интерфейса из `Lang\*.json`
@@ -126,6 +129,7 @@ sh = ш
 - `Icons`: иконки программы (`ico`) и значки трея по размерам (`tray\16…64`)
 - `tests/EngineTests`: тесты (`dotnet run --project tests/EngineTests`)
 - `installer/Typelit.iss`: установщик Inno Setup
+- `mac`: версия для macOS (Swift, InputMethodKit), см. [mac/README.md](mac/README.md)
 
 ## Лицензия
 Typelit - бесплатная программа с закрытым кодом. Её можно бесплатно устанавливать на любое количество компьютеров и раздавать точные копии установщика без изменений. Продавать программу, брать плату за копии или установку, изменять её и выдавать за свою запрещено. Полный текст (на английском) - в [LICENSE.txt](LICENSE.txt); установщик показывает его перед установкой.
