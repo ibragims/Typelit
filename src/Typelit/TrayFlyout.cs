@@ -143,7 +143,7 @@ sealed class TrayFlyout : Form
         protected override void OnPaint(PaintEventArgs e)
         {
             int t = Ui.S(48);
-            Ui.Tile(e.Graphics, new Rectangle(0, (Height - t) / 2, t, t), _color, Color.White, "К", Ui.F(17f, true));
+            Ui.Tile(e.Graphics, new Rectangle(0, (Height - t) / 2, t, t), _color, Color.White, Ui.Logo, Ui.F(17f, true));
             int x = t + Ui.S(14);
             Ui.DrawText(e.Graphics, _title, Ui.F(12f, true), new Rectangle(x, Ui.S(5), Width - x, Ui.S(24)), Ui.Text);
             Ui.DrawText(e.Graphics, _sub, Ui.F(8.5f), new Rectangle(x, Ui.S(29), Width - x, Ui.S(18)), Ui.Muted);
@@ -169,7 +169,7 @@ sealed class TrayFlyout : Form
             for (int i = 0; i < items.Length; i++)
             {
                 int x = i % 2 * half, y = Ui.S(34) + i / 2 * Ui.S(24);
-                Ui.Tile(g, new Rectangle(x, y, s, s), items[i].c, Color.White, "К", Ui.F(7.5f, true));
+                Ui.Tile(g, new Rectangle(x, y, s, s), items[i].c, Color.White, Ui.Logo, Ui.F(7.5f, true));
                 Ui.DrawText(g, items[i].t, Ui.F(8.5f), new Rectangle(x + s + Ui.S(8), y, half - s - Ui.S(8), s), Ui.Text);
             }
         }

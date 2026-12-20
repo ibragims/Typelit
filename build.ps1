@@ -1,12 +1,7 @@
-# Builds a Typelit release: new version -> tests -> exe (needs .NET 10 Desktop Runtime) -> installer (if Inno Setup is installed).
-# A running Typelit from .\publish is closed before the build and started again afterwards.
-#   .\build.ps1            next patch version (2.0.1 -> 2.0.2)
-#   .\build.ps1 -NoBump    rebuild the same version
 param([switch]$NoBump)
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
-# ---- version ----
 $version = (Get-Content version.txt -Raw).Trim()
 if (-not $NoBump) {
     $p = $version.Split('.')
@@ -15,11 +10,9 @@ if (-not $NoBump) {
 }
 Write-Host "== Typelit $version ==" -ForegroundColor Green
 
-# ---- tests ----
 dotnet run --project tests\EngineTests -- "$PSScriptRoot\Layouts"
 if ($LASTEXITCODE -ne 0) { throw "Engine tests failed" }
 
-# ---- close the running copy, otherwise its exe cannot be replaced ----
 $publishDir = Join-Path $PSScriptRoot 'publish'
 $running = @(Get-Process Typelit -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($publishDir, [StringComparison]::OrdinalIgnoreCase) })
 foreach ($p in $running) { Write-Host "Closing running Typelit (pid $($p.Id))"; Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
@@ -29,20 +22,16 @@ try {
       -p:PublishSingleFile=true -p:DebugType=none -o publish
     if ($LASTEXITCODE -ne 0) { throw "Publish failed" }
 
-    # ---- code signing: only when a certificate thumbprint is set, e.g. $env:TYPELIT_SIGN_THUMBPRINT = "AB12..." ----
     $signArgs = @()
-    if ($env:TYPELIT_SIGN_THUMBPRINT) {
-        $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" -ErrorAction SilentlyContinue |
-          Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
-        if (-not $signtool) { throw "TYPELIT_SIGN_THUMBPRINT is set, but signtool.exe was not found (install the Windows SDK)" }
-        $sign = "/fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /sha1 $($env:TYPELIT_SIGN_THUMBPRINT)"
-        & $signtool sign $sign.Split(' ') publish\Typelit.exe
+    if ((Test-Path "$PSScriptRoot\signing.json") -or $env:TYPELIT_SIGN_THUMBPRINT) {
+        $signScript = "$PSScriptRoot\installer\sign.ps1"
+        & powershell -NoProfile -ExecutionPolicy Bypass -File $signScript publish\Typelit.exe
         if ($LASTEXITCODE -ne 0) { throw "Signing Typelit.exe failed" }
-        $signArgs = @("/DSIGN", "/Stypelit=`"$signtool`" sign $sign `$f")
-        Write-Host "Signed with certificate $($env:TYPELIT_SIGN_THUMBPRINT)" -ForegroundColor Green
+        $signArgs = @("/DSIGN", "/Stypelit=powershell.exe -NoProfile -ExecutionPolicy Bypass -File `$q$signScript`$q `$f")
+        Write-Host "Typelit.exe signed" -ForegroundColor Green
     }
+    else { Write-Host "Not signed (no signing.json): Windows SmartScreen will warn about an unknown publisher" -ForegroundColor Yellow }
 
-    # any installed Inno Setup (6, 7, ...), newest first
     $iscc = Get-ChildItem "$env:ProgramFiles\Inno Setup*\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup*\ISCC.exe", "$env:LOCALAPPDATA\Programs\Inno Setup*\ISCC.exe" -ErrorAction SilentlyContinue |
       Sort-Object { $_.VersionInfo.FileVersionRaw } -Descending | Select-Object -First 1 -ExpandProperty FullName
     if ($iscc) {
@@ -55,7 +44,6 @@ try {
     Write-Host "App: publish\Typelit.exe ($version)" -ForegroundColor Green
 }
 finally {
-    # start it again if it was running before
     if ($running.Count -gt 0 -and (Test-Path "$publishDir\Typelit.exe")) {
         Write-Host "Starting Typelit again"
         Start-Process "$publishDir\Typelit.exe"

@@ -14,7 +14,6 @@ sealed class Core : IDisposable
 
     public event Action? StateChanged;
     public event Action? ConvertSelectionRequested;
-    public event Action? Toggled;
     public event Action<string, Layout>? LanguageSwitched;
 
     readonly TypingEngine _engine = new();
@@ -277,7 +276,6 @@ sealed class Core : IDisposable
         {
             _swallowedUps.Add(vk);
             SetEnabled(!Enabled);
-            Toggled?.Invoke();
             return true;
         }
         if (!altGr && _switch.Matches(vk, ctrl, alt, shift, win))

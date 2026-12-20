@@ -856,7 +856,7 @@ sealed class StatusCard : Control
         var g = e.Graphics;
         Ui.FillRound(g, new RectangleF(0, 0, Width, Height), Ui.S(10), Ui.Surface, Ui.Border);
         int t = Ui.S(40);
-        Ui.Tile(g, new Rectangle(Ui.S(12), (Height - t) / 2, t, t), _color, Color.White, "К", Ui.F(14f, true));
+        Ui.Tile(g, new Rectangle(Ui.S(12), (Height - t) / 2, t, t), _color, Color.White, Ui.Logo, Ui.F(14f, true));
         int x = Ui.S(12) + t + Ui.S(12);
         Ui.DrawText(g, _title, Ui.F(10f, true), new Rectangle(x, Ui.S(12), Width - x - Ui.S(8), Ui.S(20)), Ui.Text);
         Ui.DrawText(g, _sub, Ui.F(8.5f), new Rectangle(x, Ui.S(33), Width - x - Ui.S(8), Ui.S(18)), Ui.Muted);

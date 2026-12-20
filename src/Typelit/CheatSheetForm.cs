@@ -87,7 +87,7 @@ sealed class CheatSheetForm : Form
         var g = e.Graphics;
         int pad = Ui.S(22), y = Ui.S(20);
 
-        Ui.Tile(g, new Rectangle(pad, y, Ui.S(30), Ui.S(30)), Ui.Blue, Color.White, "К", Ui.F(11f, true));
+        Ui.Tile(g, new Rectangle(pad, y, Ui.S(30), Ui.S(30)), Ui.Blue, Color.White, Ui.Logo, Ui.F(11f, true));
         var title = L.F("Cheat sheet · {0}", _layout.Name);
         var tf = Ui.F(12f, true);
         int tx = pad + Ui.S(42);

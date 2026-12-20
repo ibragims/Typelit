@@ -10,7 +10,6 @@
   <ItemGroup>
     <Compile Include="..\..\src\Typelit\Layout.cs" Link="Layout.cs" />
     <Compile Include="..\..\src\Typelit\TypingEngine.cs" Link="TypingEngine.cs" />
-    <Compile Include="..\..\src\Typelit\LayoutUpdates.cs" Link="LayoutUpdates.cs" />
     <Compile Include="..\..\src\Typelit\Hotkey.cs" Link="Hotkey.cs" />
     <Compile Include="..\..\src\Typelit\Settings.cs" Link="Settings.cs" />
     <Compile Include="..\..\src\Typelit\L*.cs" Exclude="..\..\src\Typelit\Layout*.cs" LinkBase="L" />

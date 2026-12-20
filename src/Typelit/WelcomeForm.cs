@@ -137,7 +137,7 @@ sealed class WelcomeForm : Form
         var g = e.Graphics;
         int pad = Ui.S(32), size = Ui.S(48);
         if (Brand.Image(Brand.AppName, size) is { } img) g.DrawImage(img, pad, Ui.S(28), size, size);
-        else Ui.Tile(g, new Rectangle(pad, Ui.S(28), size, size), Ui.Blue, Color.White, "К", Ui.F(18f, true));
+        else Ui.Tile(g, new Rectangle(pad, Ui.S(28), size, size), Ui.Blue, Color.White, Ui.Logo, Ui.F(18f, true));
         Ui.DrawText(g, "Typelit", Ui.F(13f, true), new Rectangle(pad + size + Ui.S(14), Ui.S(28), Ui.S(200), Ui.S(26)), Ui.Text);
         Ui.DrawText(g, L.F("Step {0} of {1}", _step + 1, Steps), Ui.F(9f), new Rectangle(pad + size + Ui.S(14), Ui.S(54), Ui.S(200), Ui.S(20)), Ui.Muted);
 

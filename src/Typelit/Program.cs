@@ -107,16 +107,7 @@ static class Program
         foreach (var f in Directory.GetFiles(bundled, "*.lzu"))
         {
             var dest = Path.Combine(AppSettings.LayoutsDir, Path.GetFileName(f));
-            if (!File.Exists(dest)) { File.Copy(f, dest); continue; }
-            try
-            {
-                if (LayoutUpdates.AddKeyboardSections(dest, f)) Log.Write($"added keyboard sections to {Path.GetFileName(dest)} (backup: .bak)");
-                if (LayoutUpdates.ReplaceOldAzerty(dest, f)) Log.Write($"updated AZERTY rules in {Path.GetFileName(dest)} (backup: .bak)");
-                if (LayoutUpdates.RenameDefault(dest, f)) Log.Write($"renamed language in {Path.GetFileName(dest)} (backup: .bak)");
-                if (LayoutUpdates.AddNewDefaults(dest, f)) Log.Write($"added new rules to {Path.GetFileName(dest)} (backup: .bak)");
-                if (LayoutUpdates.RemoveDroppedRules(dest, f)) Log.Write($"removed old rules (ye = э) from {Path.GetFileName(dest)} (backup: .bak)");
-            }
-            catch (Exception ex) { Log.Error("update " + dest, ex); }
+            if (!File.Exists(dest)) File.Copy(f, dest);
         }
     }
 

@@ -45,14 +45,6 @@ Check("я ю ё э", Type(ru, "yajuyoje"), "яюёэ");
 Check("ые не превращается в э", Type(ru, "vodyannye novye"), "водянные новые");
 Check("белорусский ые", Type(Layout.Load(Path.Combine(layoutsDir, "belarusian.lzu")), "novye"), "новые");
 Check("казахский ые", Type(kz, "zhanye"), "жаные");
-var oldRu = Path.Combine(Path.GetTempPath(), "typelit-old-ru.lzu");
-var ruText = File.ReadAllText(Path.Combine(layoutsDir, "russian.lzu"));
-var firstSection = ruText.IndexOf("\n[", StringComparison.Ordinal);
-File.WriteAllText(oldRu, ruText.Insert(firstSection + 1, "ye = э\n"));
-Check("старое ye = э убирается у пользователя", LayoutUpdates.RemoveDroppedRules(oldRu, Path.Combine(layoutsDir, "russian.lzu")) + " " + Type(Layout.Load(oldRu), "novye"), "True новые");
-Check("второй раз ничего не меняет", LayoutUpdates.RemoveDroppedRules(oldRu, Path.Combine(layoutsDir, "russian.lzu")).ToString(), "False");
-File.Delete(oldRu);
-File.Delete(oldRu + ".bak");
 Check("мягкий знак", Type(ru, "mat'"), "мать");
 Check("твёрдый знак", Type(ru, "ob`yavlenie"), "объявление");
 Check("й через i'", Type(ru, "moi'"), "мой");
@@ -99,21 +91,10 @@ Check("чеченский кӀ хӀ тӀ чӀ кх", Type(ce, "kqant hqusam tqa 
 Check("чеченский кх через k h", Type(ce, "kho"), "кхо");
 Check("чеченский заглавная КӀ", Type(ce, "Kqant"), "КӀант");
 Check("ингушский/чеченский: название", ce.Name, "ГӀалгӀай / Нохчийн");
-var renameDir = Path.Combine(Path.GetTempPath(), "typelit-rename-test");
-Directory.CreateDirectory(renameDir);
-var oldCe = Path.Combine(renameDir, "chechen-ingush.lzu");
-File.WriteAllText(oldCe, File.ReadAllText(Path.Combine(layoutsDir, "chechen-ingush.lzu")).Replace("#Name ГӀалгӀай / Нохчийн", "#Name Нохчийн · ГӀалгӀай"));
-Check("старое название меняется", LayoutUpdates.RenameDefault(oldCe, Path.Combine(layoutsDir, "chechen-ingush.lzu")) + " " + Layout.Load(oldCe).Name + " " + LayoutUpdates.RenameDefault(oldCe, Path.Combine(layoutsDir, "chechen-ingush.lzu")), "True ГӀалгӀай / Нохчийн False");
 Check("палочка на 1", Type(ce, "k1ant g1alg1aj"), "кӀант гӀалгӀай");
 Check("палочка на & (AZERTY)", Type(ce.ForKeyboard("AZERTY"), "k&ant"), "кӀант");
 Check("цифра 1 через Escape", Type(ce, "1\x1b"), "1");
 Check("сочетания для шпаргалки", ce.ForKeyboard("AZERTY").Combos.Count + " " + string.Join(" ", ce.Combos.Select(c => c.Typed + "=" + c.Letter)), "8 kq=кӀ gq=гӀ hq=хӀ tq=тӀ pq=пӀ cq=цӀ chq=чӀ kh=кх");
-var oldCe1 = Path.Combine(renameDir, "chechen-ingush-old.lzu");
-File.WriteAllText(oldCe1, string.Join("\n", File.ReadAllLines(Path.Combine(layoutsDir, "chechen-ingush.lzu")).Where(l => !l.StartsWith("1 =") && !l.StartsWith("& =") && !l.StartsWith("#Combos"))), new UTF8Encoding(true));
-Check("палочка на 1 добавляется пользователю",
-    LayoutUpdates.AddNewDefaults(oldCe1, Path.Combine(layoutsDir, "chechen-ingush.lzu")) + " " + Type(Layout.Load(oldCe1).ForKeyboard("AZERTY"), "k1 k&") + " " + Layout.Load(oldCe1).Combos.Count + " " + LayoutUpdates.AddNewDefaults(oldCe1, Path.Combine(layoutsDir, "chechen-ingush.lzu")),
-    "True кӀ кӀ 8 False");
-Check("у русского новых правил нет", LayoutUpdates.AddNewDefaults(Path.Combine(layoutsDir, "russian.lzu"), Path.Combine(layoutsDir, "russian.lzu")).ToString(), "False");
 var quick = new AppSettings();
 quick.Bindings["0000080C"] = "chechen-ingush.lzu";
 var avail = new List<string> { "russian.lzu", "chechen-ingush.lzu", "greek.lzu" };
@@ -183,22 +164,6 @@ Check("сохранение: число правил", reloaded.Rules.Count.ToSt
 Check("сохранение: разделы", string.Join(",", reloaded.Rules.Select(r => r.Keyboard).Distinct()), ",AZERTY,QWERTY,QWERTZ");
 File.Delete(tmp);
 
-var userLayouts = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Typelit", "Layouts");
-foreach (var name in new[] { "russian.lzu", "ukrainian.lzu" })
-{
-    var real = Path.Combine(userLayouts, name);
-    if (!File.Exists(real)) continue;
-    var work = Path.Combine(Path.GetTempPath(), "typelit-upd-" + name);
-    File.Copy(real, work, true);
-    var bundledFile = Path.Combine(layoutsDir, name);
-    LayoutUpdates.AddKeyboardSections(work, bundledFile);
-    LayoutUpdates.ReplaceOldAzerty(work, bundledFile);
-    var upd = Layout.Load(work).ForKeyboard("AZERTY");
-    Check($"обновление {name}: ² = ь", Type(upd, "²"), "ь");
-    Check($"обновление {name}: буквы на месте", Type(upd, "zhuk"), "жук");
-    Check($"обновление {name}: повторно ничего не меняет", LayoutUpdates.ReplaceOldAzerty(work, bundledFile).ToString(), "False");
-    File.Delete(work); File.Delete(work + ".bak");
-}
 var srcDir = Path.Combine(layoutsDir, "..", "src", "Typelit");
 var used = Directory.GetFiles(srcDir, "*.cs")
     .Where(f => !Path.GetFileName(f).StartsWith("L."))

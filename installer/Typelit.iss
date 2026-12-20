@@ -1,10 +1,4 @@
-﻿; Typelit installer (Inno Setup 6 or 7)
-; Build:  .\build.ps1  (or open this file in Inno Setup and press Ctrl+F9)
-; Needs the published app in ..\publish (see build.ps1).
-
-#define AppName "Typelit"
-; The version comes from ..\version.txt (build.ps1 raises it with every release),
-; so compiling this file by hand in Inno Setup gives the same number.
+﻿#define AppName "Typelit"
 #ifndef AppVersion
   #define VerFile FileOpen(AddBackslash(SourcePath) + "..\version.txt")
   #define AppVersion Trim(FileRead(VerFile))
@@ -233,7 +227,6 @@ Name: "{group}\{cm:LicenseName}"; Filename: "{app}\LICENSE.txt"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Run]
-; Windows language settings and autostart are per user, so they run as the user who started the installer.
 Filename: "{app}\{#AppExe}"; Parameters: "--setup lang={language}"; Flags: runasoriginaluser waituntilterminated runhidden
 Filename: "{app}\{#AppExe}"; Parameters: "--setup perapp"; Flags: runasoriginaluser waituntilterminated runhidden; Tasks: perapp
 Filename: "{app}\{#AppExe}"; Parameters: "--admin-task on ""{username}"""; Flags: waituntilterminated runhidden; Tasks: adminstart
@@ -249,7 +242,6 @@ Filename: "{app}\{#AppExe}"; Parameters: "--autostart off"; Flags: runhidden; Ru
 Filename: "{app}\{#AppExe}"; Parameters: "--admin-task off"; Flags: runhidden waituntilterminated; RunOnceId: "AdminTaskOff"
 
 [Code]
-// Typelit is built without its own copy of .NET: setup downloads the .NET 10 Desktop Runtime when Windows has none.
 const
   DotNetUrl = 'https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe';
   DotNetFile = 'windowsdesktop-runtime-10-win-x64.exe';
@@ -308,7 +300,6 @@ begin
     Result := FmtMessage(CustomMessage('DotNetFailed'), ['not found after install']);
 end;
 
-// Close a running Typelit before files are replaced.
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   Code: Integer;

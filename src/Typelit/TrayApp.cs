@@ -130,7 +130,7 @@ sealed class TrayApp : ApplicationContext
         _lastFg = fg;
         if (st.Key == _shownKey) return;
         _shownKey = st.Key;
-        _tray.Icon = GetIcon(st.Key.StartsWith("on:") ? "on" : st.Key, "К", st.Color);
+        _tray.Icon = GetIcon(st.Key.StartsWith("on:") ? "on" : st.Key, Ui.Logo, st.Color);
         var tip = st.Tooltip;
         _tray.Text = tip.Length > 63 ? tip[..63] : tip;
     }
@@ -138,7 +138,7 @@ sealed class TrayApp : ApplicationContext
     {
         if (_icons.TryGetValue(key, out var ic)) return ic;
         int size = SystemInformation.SmallIconSize.Width;
-        ic = (label == "К" && Brand.NameOf(back) is { } name ? Brand.TrayIcon(name, size) : null) ?? MakeIcon(label, back, size);
+        ic = (label == Ui.Logo && Brand.NameOf(back) is { } name ? Brand.TrayIcon(name, size) : null) ?? MakeIcon(label, back, size);
         _icons[key] = ic;
         return ic;
     }
@@ -237,17 +237,6 @@ sealed class TrayApp : ApplicationContext
     {
         _hintTimer.Stop();
         if (_hint.Visible) _hint.Hide();
-    }
-
-    public void ShowCheatSheet()
-    {
-        var layout = _core.LastActiveLayout;
-        if (layout == null)
-        {
-            ShowBalloon(L.T("The cheat sheet appears once you switch to a layout with a language."));
-            return;
-        }
-        CheatSheetForm.ShowFor(layout, _core.Toggle.ToString());
     }
 
     void RequestConvert()

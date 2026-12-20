@@ -106,7 +106,9 @@ static class Ui
     public static string Version { get; } = Application.ProductVersion.Split('+')[0];
 
     static Icon? _appIcon;
-    public static Icon AppIcon => _appIcon ??= Brand.Icon(Brand.AppName) ?? TrayApp.MakeIcon("К", Blue, 32);
+    public const string Logo = "T";
+
+    public static Icon AppIcon => _appIcon ??= Brand.Icon(Brand.AppName) ?? TrayApp.MakeIcon(Logo, Blue, 32);
 
     public static GraphicsPath Round(RectangleF r, float rad)
     {
@@ -124,7 +126,7 @@ static class Ui
     public static void FillRound(Graphics g, RectangleF r, float rad, Color fill, Color? border = null)
     {
         g.SmoothingMode = SmoothingMode.AntiAlias;
-        if (border is { } b) { r.Width -= 1; r.Height -= 1; }
+        if (border is not null) { r.Width -= 1; r.Height -= 1; }
         using var path = Round(r, rad);
         using (var br = new SolidBrush(fill)) g.FillPath(br, path);
         if (border is { } c) { using var pen = new Pen(c); g.DrawPath(pen, path); }
@@ -132,7 +134,7 @@ static class Ui
 
     public static void Tile(Graphics g, Rectangle r, Color back, Color fore, string text, Font font)
     {
-        if (text == "К" && Brand.NameOf(back) is { } name && Brand.Image(name, r.Width) is { } img)
+        if (text == Logo && Brand.NameOf(back) is { } name && Brand.Image(name, r.Width) is { } img)
         {
             g.DrawImage(img, r.Location);
             return;
@@ -231,11 +233,6 @@ static class Ui
     {
         using var pen = IconPen(r, c);
         g.DrawLine(pen, P(r, 6, 6), P(r, 18, 18)); g.DrawLine(pen, P(r, 18, 6), P(r, 6, 18));
-    }
-    public static void IconFolder(Graphics g, RectangleF r, Color c)
-    {
-        using var pen = IconPen(r, c);
-        g.DrawLines(pen, new[] { P(r, 3, 7), P(r, 3, 19), P(r, 21, 19), P(r, 21, 9), P(r, 11, 9), P(r, 9, 6), P(r, 3, 6), P(r, 3, 7) });
     }
 }
 

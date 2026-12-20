@@ -20,3 +20,6 @@ dist/
 *.suo
 Thumbs.db
 desktop.ini
+
+# Code signing settings (account names)
+/signing.json
