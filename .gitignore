@@ -5,11 +5,9 @@ publish/
 dist/
 
 # Personal notes and working files
-PLAN.md
-screenshots/
-art/
-Icons/png/
-Icons/png-1024/
+/PLAN.md
+/Icons/png/
+/Icons/png-1024/
 *.bak
 *.bad
 

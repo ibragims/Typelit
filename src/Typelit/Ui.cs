@@ -553,7 +553,7 @@ class ItemRow : Control
             int bw = Ui.TextWidth(Badge, bf) + Ui.S(16), bh = Ui.S(20);
             var br = new Rectangle(TextLeft + tw + Ui.S(8), y + (th - bh) / 2, bw, bh);
             Ui.FillRound(g, br, bh / 2f, Ui.AccentSoft);
-            TextRenderer.DrawText(g, Badge, bf, br, Ui.Accent, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, Badge, bf, br, Ui.Accent, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
         }
         if (sh > 0) Ui.DrawText(g, Subtitle, SubFont, new Rectangle(TextLeft, y + th + Ui.S(2), TextRight - TextLeft, sh), Ui.Muted, wrap: true);
     }
@@ -608,7 +608,7 @@ class Segmented : Control
             if (i == _index) Ui.FillRound(g, r, Ui.S(6), Ui.Surface, Ui.Border);
             else if (i == _hover) Ui.FillRound(g, r, Ui.S(6), Ui.Hover);
             TextRenderer.DrawText(g, _items[i], Font, Rectangle.Round(r), i == _index ? Ui.Accent : Ui.Muted,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
         }
         if (Focused && ShowFocusCues)
         {

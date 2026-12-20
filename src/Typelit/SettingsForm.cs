@@ -901,7 +901,7 @@ sealed class SignsList : Control
             var key = new Rectangle(0, y + Ui.S(6), Math.Max(Ui.S(48), Ui.TextWidth(r.Source, Ui.Mono(10f)) + Ui.S(16)), rowH - Ui.S(12));
             Ui.FillRound(g, key, Ui.S(6), Ui.Surface, Ui.Field);
             using (var under = new Pen(Ui.Field, Ui.S(2))) g.DrawLine(under, key.Left + Ui.S(3), key.Bottom - 1, key.Right - Ui.S(4), key.Bottom - 1);
-            TextRenderer.DrawText(g, r.Source, Ui.Mono(10f), key, Ui.Text, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, r.Source, Ui.Mono(10f), key, Ui.Text, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
             int x = key.Right + Ui.S(10);
             Ui.DrawText(g, "→", Ui.F(10f), new Rectangle(x, y, Ui.S(18), rowH), Ui.Muted);
             Ui.DrawText(g, r.Result, Ui.F(12.5f, true), new Rectangle(x + Ui.S(24), y, Ui.S(40), rowH), Ui.Text);
