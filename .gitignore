@@ -1,0 +1,22 @@
+# Build output
+bin/
+obj/
+publish/
+dist/
+
+# Personal notes and working files
+PLAN.md
+screenshots/
+art/
+*.bak
+*.bad
+
+# Editors and system files
+.vs/
+.vscode/
+.idea/
+.claude/
+*.user
+*.suo
+Thumbs.db
+desktop.ini

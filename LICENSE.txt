@@ -1,0 +1,49 @@
+﻿TYPELIT — LICENSE AGREEMENT (FREEWARE)
+Copyright © 2026 IbraGims. All rights reserved.
+
+Typelit is a free Windows program that turns text typed in Latin letters into
+Cyrillic and other alphabets as you type. By installing or using Typelit you
+accept the terms of this agreement. If you do not agree with them, do not
+install or use it.
+
+1. USE
+   IbraGims grants you, free of charge, the right to install and use Typelit on
+   any number of computers, at home and at work.
+
+2. SHARING
+   You may give other people exact, unmodified copies of the Typelit installer
+   free of charge, together with this agreement.
+
+3. NOT FOR SALE
+   Typelit is not for sale. You may not sell it, charge for copies of it, for
+   installing it or for access to it, include it in paid bundles, rent it out,
+   or distribute it for money in any other way.
+
+4. OTHER RESTRICTIONS
+   You may not:
+   • modify the program, its files or its installer;
+   • decompile, disassemble or otherwise reverse engineer it, except where the
+     law expressly allows this;
+   • remove or change any copyright notice;
+   • present the program or any part of it as your own.
+   Language files (*.lzu) and interface language files (*.json) that you
+   create or change yourself belong to you.
+
+5. COPYRIGHT
+   Typelit, its name, its icon and all of its parts are the property of IbraGims
+   and are protected by copyright law. This agreement gives you a right of use
+   only; no ownership of the program passes to you.
+
+6. NO WARRANTY
+   The program is provided "as is", without any warranty, express or implied,
+   including any warranty of fitness for a particular purpose. You use it at
+   your own risk.
+
+7. LIMITATION OF LIABILITY
+   To the extent permitted by law, IbraGims is not liable for any damage, loss
+   of data or loss of profit arising from the use of, or the inability to use,
+   the program.
+
+8. TERMINATION
+   If you break this agreement, your right to use the program ends and you must
+   delete all copies of it.
