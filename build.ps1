@@ -1,4 +1,4 @@
-# Builds a Typelit release: new version -> tests -> self-contained exe -> installer (if Inno Setup is installed).
+# Builds a Typelit release: new version -> tests -> exe (needs .NET 10 Desktop Runtime) -> installer (if Inno Setup is installed).
 # A running Typelit from .\publish is closed before the build and started again afterwards.
 #   .\build.ps1            next patch version (2.0.1 -> 2.0.2)
 #   .\build.ps1 -NoBump    rebuild the same version
@@ -25,8 +25,8 @@ $running = @(Get-Process Typelit -ErrorAction SilentlyContinue | Where-Object { 
 foreach ($p in $running) { Write-Host "Closing running Typelit (pid $($p.Id))"; Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
 
 try {
-    dotnet publish src\Typelit -c Release -r win-x64 --self-contained true -p:Version=$version `
-      -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o publish
+    dotnet publish src\Typelit -c Release -r win-x64 --self-contained false -p:Version=$version `
+      -p:PublishSingleFile=true -p:DebugType=none -o publish
     if ($LASTEXITCODE -ne 0) { throw "Publish failed" }
 
     # ---- code signing: only when a certificate thumbprint is set, e.g. $env:TYPELIT_SIGN_THUMBPRINT = "AB12..." ----

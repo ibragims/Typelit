@@ -73,6 +73,14 @@ Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
 Name: "hy"; MessagesFile: "compiler:Languages\Armenian.isl"
 
 [CustomMessages]
+DotNetTitle=Downloading .NET 10 Desktop Runtime
+DotNetDesc=Typelit needs the free .NET 10 Desktop Runtime from Microsoft. Setup is downloading it (about 57 MB).
+DotNetInstalling=Installing .NET 10 Desktop Runtime…
+DotNetFailed=.NET 10 Desktop Runtime could not be installed (%1).%n%nDownload "Windows Desktop Runtime x64" from:%nhttps://dotnet.microsoft.com/download/dotnet/10.0%n%nInstall it, then run this setup again.
+ru.DotNetTitle=Загрузка .NET 10 Desktop Runtime
+ru.DotNetDesc=Для Typelit нужна бесплатная среда .NET 10 Desktop Runtime от Microsoft. Установщик скачивает её (около 57 МБ).
+ru.DotNetInstalling=Установка .NET 10 Desktop Runtime…
+ru.DotNetFailed=Не удалось установить .NET 10 Desktop Runtime (%1).%n%nСкачайте «Windows Desktop Runtime x64» отсюда:%nhttps://dotnet.microsoft.com/download/dotnet/10.0%n%nУстановите его и запустите этот установщик снова.
 ru.TaskAutostart=Запускать Typelit вместе с Windows
 en.TaskAutostart=Start Typelit with Windows
 ru.TaskPerApp=Помнить язык отдельно для каждой программы (настройка Windows)
@@ -241,6 +249,65 @@ Filename: "{app}\{#AppExe}"; Parameters: "--autostart off"; Flags: runhidden; Ru
 Filename: "{app}\{#AppExe}"; Parameters: "--admin-task off"; Flags: runhidden waituntilterminated; RunOnceId: "AdminTaskOff"
 
 [Code]
+// Typelit is built without its own copy of .NET: setup downloads the .NET 10 Desktop Runtime when Windows has none.
+const
+  DotNetUrl = 'https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe';
+  DotNetFile = 'windowsdesktop-runtime-10-win-x64.exe';
+
+var
+  DownloadPage: TDownloadWizardPage;
+
+function DotNetInstalled: Boolean;
+var
+  FindRec: TFindRec;
+begin
+  Result := FindFirst(ExpandConstant('{commonpf64}\dotnet\shared\Microsoft.WindowsDesktop.App\10.*'), FindRec);
+  if Result then FindClose(FindRec);
+end;
+
+procedure InitializeWizard;
+begin
+  DownloadPage := CreateDownloadPage(CustomMessage('DotNetTitle'), CustomMessage('DotNetDesc'), nil);
+end;
+
+function NextButtonClick(CurPageID: Integer): Boolean;
+begin
+  Result := True;
+  if (CurPageID <> wpReady) or DotNetInstalled then exit;
+  DownloadPage.Clear;
+  DownloadPage.Add(DotNetUrl, DotNetFile, '');
+  DownloadPage.Show;
+  try
+    try
+      DownloadPage.Download;
+    except
+      if not DownloadPage.AbortedByUser then
+        SuppressibleMsgBox(FmtMessage(CustomMessage('DotNetFailed'), [GetExceptionMessage]), mbCriticalError, MB_OK, IDOK);
+      Result := False;
+    end;
+  finally
+    DownloadPage.Hide;
+  end;
+end;
+
+function InstallDotNet: String;
+var
+  Code: Integer;
+  Installer: String;
+begin
+  Result := '';
+  Installer := ExpandConstant('{tmp}\' + DotNetFile);
+  if DotNetInstalled or not FileExists(Installer) then exit;
+  WizardForm.PreparingLabel.Caption := CustomMessage('DotNetInstalling');
+  WizardForm.PreparingLabel.Visible := True;
+  if not Exec(Installer, '/install /quiet /norestart', '', SW_SHOW, ewWaitUntilTerminated, Code) then
+    Result := FmtMessage(CustomMessage('DotNetFailed'), [SysErrorMessage(Code)])
+  else if (Code <> 0) and (Code <> 3010) and (Code <> 1641) then
+    Result := FmtMessage(CustomMessage('DotNetFailed'), ['code ' + IntToStr(Code)])
+  else if not DotNetInstalled then
+    Result := FmtMessage(CustomMessage('DotNetFailed'), ['not found after install']);
+end;
+
 // Before 3.0.0 the program had its old name: remove that version quietly (its settings stay and Typelit copies them).
 const
   OldUninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{7B1E3C52-4A2D-4F7E-9C3B-2F6A0D5E8B41}_is1';
@@ -264,5 +331,5 @@ begin
   Exec(ExpandConstant('{sys}\taskkill.exe'), '/im {#AppExe} /f', '', SW_HIDE, ewWaitUntilTerminated, Code);
   Exec(ExpandConstant('{sys}\taskkill.exe'), '/im Kirilka.exe /f', '', SW_HIDE, ewWaitUntilTerminated, Code);
   RemoveOldVersion;
-  Result := '';
+  Result := InstallDotNet;
 end;
