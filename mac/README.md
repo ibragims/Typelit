@@ -20,6 +20,8 @@ xcode-select --install
 bash mac/build.sh
 ```
 
+Без своего Mac программу собирает GitHub: после Push с изменениями в `mac` (или вручную: вкладка **Actions** → **macOS build** → **Run workflow**) готовый архив лежит внизу страницы запуска в разделе **Artifacts**.
+
 Установка в `~/Library/Input Methods` и включение языков (по умолчанию включается русский):
 
 ```bash

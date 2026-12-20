@@ -1,0 +1,28 @@
+name: macOS build
+
+on:
+  push:
+    paths:
+      - "mac/**"
+      - "Layouts/**"
+      - "Icons/tray/**"
+      - "version.txt"
+      - ".github/workflows/mac.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and test
+        run: bash mac/build.sh
+
+      - name: Upload app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Typelit-mac
+          path: dist/Typelit-mac-*.zip
+          retention-days: 30

@@ -10,3 +10,4 @@
 *.plist text eol=lf
 *.strings text eol=lf
 *.icns binary
+*.yml text eol=lf
