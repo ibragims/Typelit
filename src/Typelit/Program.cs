@@ -5,7 +5,6 @@ static class Program
     [STAThread]
     static int Main(string[] args)
     {
-        MoveOldData();
         if (args.Length == 2 && args[0] == "--autostart")
         {
             AppSettings.Autostart = args[1] == "on";
@@ -98,23 +97,6 @@ static class Program
         }
         Application.Run(app);
         return 0;
-    }
-
-    static void MoveOldData()
-    {
-        if (Environment.GetEnvironmentVariable("TYPELIT_DATA") is { Length: > 0 }) return;
-        var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-        var old = Path.Combine(appData, "Kirilka");
-        if (Directory.Exists(AppSettings.DataDir) || !File.Exists(Path.Combine(old, "settings.json"))) return;
-        try
-        {
-            foreach (var dir in Directory.GetDirectories(old, "*", SearchOption.AllDirectories))
-                Directory.CreateDirectory(dir.Replace(old, AppSettings.DataDir));
-            foreach (var file in Directory.GetFiles(old, "*", SearchOption.AllDirectories))
-                File.Copy(file, file.Replace(old, AppSettings.DataDir), false);
-            Log.Write($"settings moved from {old}");
-        }
-        catch (Exception ex) { Log.Error("move old settings", ex); }
     }
 
     static void PrepareLayouts()

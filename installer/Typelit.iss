@@ -308,28 +308,11 @@ begin
     Result := FmtMessage(CustomMessage('DotNetFailed'), ['not found after install']);
 end;
 
-// Before 3.0.0 the program had its old name: remove that version quietly (its settings stay and Typelit copies them).
-const
-  OldUninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{7B1E3C52-4A2D-4F7E-9C3B-2F6A0D5E8B41}_is1';
-
-procedure RemoveOldVersion;
-var
-  Uninstaller: String;
-  Code: Integer;
-begin
-  if not RegQueryStringValue(HKLM, OldUninstallKey, 'UninstallString', Uninstaller) then exit;
-  Uninstaller := RemoveQuotes(Uninstaller);
-  if FileExists(Uninstaller) then
-    Exec(Uninstaller, '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART', '', SW_HIDE, ewWaitUntilTerminated, Code);
-end;
-
-// Close a running Typelit (or the old version) before files are replaced.
+// Close a running Typelit before files are replaced.
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   Code: Integer;
 begin
   Exec(ExpandConstant('{sys}\taskkill.exe'), '/im {#AppExe} /f', '', SW_HIDE, ewWaitUntilTerminated, Code);
-  Exec(ExpandConstant('{sys}\taskkill.exe'), '/im Kirilka.exe /f', '', SW_HIDE, ewWaitUntilTerminated, Code);
-  RemoveOldVersion;
   Result := InstallDotNet;
 end;

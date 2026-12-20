@@ -781,7 +781,7 @@ sealed class SettingsForm : Form
 
     void ImportSettings()
     {
-        using var dlg = new OpenFileDialog { Filter = L.T("Typelit settings (*.typelit)|*.typelit") + ";*.kirilka" };
+        using var dlg = new OpenFileDialog { Filter = L.T("Typelit settings (*.typelit)|*.typelit") };
         if (dlg.ShowDialog(this) != DialogResult.OK) return;
         SettingsTransfer.Package package;
         try { package = SettingsTransfer.Read(dlg.FileName); }
