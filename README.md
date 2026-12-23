@@ -111,25 +111,12 @@ sh = ш
 ```
 Заглавные буквы работают сами: из `zh = ж` получается и `Zh` → «Ж». Строка `#Case exact` (как в грузинском) отключает это: тогда `t` и `T` - разные сочетания.
 
-## Сборка выпуска
-```powershell
-.\build.ps1
-```
-Скрипт повышает номер версии в `version.txt`, запускает тесты, собирает `publish\Typelit.exe` и установщик `dist\TypelitSetup-<версия>.exe` (нужен Inno Setup 6 или 7).
-`.\build.ps1 -NoBump` пересобирает ту же версию.
-
 ## Структура
 - `src/Typelit`: программа (C#, .NET 10, WinForms)
-  - `Layout.cs`, `TypingEngine.cs`: правила и логика транслита (без Windows API, покрыты тестами)
-  - `Core.cs`, `Native.cs`, `Hotkey.cs`: перехват клавиатуры, сочетания клавиш, привязка к раскладке Windows
-  - `TrayApp.cs`, `TrayFlyout.cs`, `SettingsForm.cs`, `WelcomeForm.cs`, `CheatSheetForm.cs`, `Ui.cs`, `Brand.cs`, `Status.cs`: интерфейс, светлая и тёмная тема, иконки
-  - `L.cs`: загрузка текстов интерфейса из `Lang\*.json`
 - `Lang`: переводы интерфейса (41 язык, JSON)
 - `Layouts`: языки транслита по умолчанию
 - `Icons`: иконки программы (`ico`) и значки трея по размерам (`tray\16…64`)
-- `tests/EngineTests`: тесты (`dotnet run --project tests/EngineTests`)
 - `installer/Typelit.iss`: установщик Inno Setup
-- `mac`: версия для macOS (Swift, InputMethodKit), см. [mac/README.md](mac/README.md)
 
 ## Лицензия
 Typelit - бесплатная программа с закрытым кодом. Её можно бесплатно устанавливать на любое количество компьютеров и раздавать точные копии установщика без изменений. Продавать программу, брать плату за копии или установку, изменять её и выдавать за свою запрещено. Полный текст (на английском) - в [LICENSE.txt](LICENSE.txt); установщик показывает его перед установкой.
