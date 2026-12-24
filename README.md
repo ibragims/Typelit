@@ -8,7 +8,7 @@
   <img src="docs/screenshots/dark-panel.png" width="380" alt="Панель Typelit в трее, тёмная тема">
 </p>
 
-**[⬇ Скачать последнюю версию](../../releases/latest)** · Windows 10/11 · бесплатно
+**[⬇ Скачать последнюю версию](../../releases/latest)** · **[Microsoft Store](https://apps.microsoft.com/detail/9N4VT7VXS601)** · Windows 10/11 · бесплатно
 
 ## Что это такое, простыми словами
 Typelit - это переводчик **букв**, а не слов. Нет русской клавиатуры - не беда: печатаешь латиницей, как в SMS, `privet`, а на экране сразу появляется **привет**.
