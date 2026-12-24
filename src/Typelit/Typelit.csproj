@@ -14,11 +14,20 @@
     <Authors>IbraGims</Authors>
     <Copyright>© 2026 IbraGims. Free software, not for sale.</Copyright>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\..\Icons\ico\Typelit-normal-typing.ico</ApplicationIcon>
     <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
     <!-- custom controls are built in code, never in the designer -->
-    <NoWarn>$(NoWarn);WFO1000</NoWarn>
+    <NoWarn>$(NoWarn);WFO1000;WFO0003</NoWarn>
   </PropertyGroup>
+	<PropertyGroup Condition="'$(Store)' == 'true'">
+		<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+		<SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+		<DefineConstants>$(DefineConstants);STORE</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(Store)' != 'true'">
+		<Compile Remove="StoreApp.cs" />
+	</ItemGroup>
   <ItemGroup>
     <None Include="..\..\LICENSE.txt" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <EmbeddedResource Include="..\..\Icons\ico\*.ico" LogicalName="icons/%(Filename)%(Extension)" />

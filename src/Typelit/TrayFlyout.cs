@@ -33,6 +33,8 @@ sealed class TrayFlyout : Form
         top.Controls.Add(_switch);
         top.Layout += (_, _) =>
         {
+            int want = _header.HeightFor(top.Width - _switch.Width - Ui.S(10));
+            if(top.Height != want) top.Height = want;
             _switch.Location = new Point(top.Width - _switch.Width, (top.Height - _switch.Height) / 2);
             _header.SetBounds(0, 0, _switch.Left - Ui.S(10), top.Height);
         };
@@ -110,7 +112,15 @@ sealed class TrayFlyout : Form
         Location = new Point(wa.Right - Width - m, wa.Bottom - Height - m);
     }
 
-    void FitHeight() => ClientSize = new Size(ClientSize.Width, _body.Height + Padding.Vertical);
+	/// <summary>
+	/// Sizes the panel to its content and keeps its bottom edge in place while it is open.
+	/// </summary>
+	void FitHeight()
+	{
+		int bottom = Bottom;
+		ClientSize = new Size(ClientSize.Width, _body.Height + Padding.Vertical);
+		if(Visible) Top = bottom - Height;
+	}
 
     void Sync()
     {
@@ -138,15 +148,33 @@ sealed class TrayFlyout : Form
             if (c == _color && title == _title && sub == _sub) return;
             _color = c; _title = title; _sub = sub;
             AccessibleName = title + ". " + sub;
+            Parent?.PerformLayout();
             Invalidate();
         }
+
+		static int TextLeft => Ui.S(48) + Ui.S(14);
+
+		/// <summary>
+		/// Measures the title at the given header width.
+		/// </summary>
+		/// <param name="width">Header width in pixels.</param>
+		/// <returns>Title height in pixels, at least one line.</returns>
+		int TitleHeight(int width) => Math.Max(Ui.S(24), Ui.TextHeight(_title, Ui.F(12f, true), width - TextLeft));
+
+		/// <summary>
+		/// Returns the header height that shows the whole title at the given width.
+		/// </summary>
+		/// <param name="width">Header width in pixels.</param>
+		/// <returns>Header height in pixels.</returns>
+		public int HeightFor(int width) => Ui.S(52) + TitleHeight(width) - Ui.S(24);
+
         protected override void OnPaint(PaintEventArgs e)
         {
             int t = Ui.S(48);
             Ui.Tile(e.Graphics, new Rectangle(0, (Height - t) / 2, t, t), _color, Color.White, Ui.Logo, Ui.F(17f, true));
-            int x = t + Ui.S(14);
-            Ui.DrawText(e.Graphics, _title, Ui.F(12f, true), new Rectangle(x, Ui.S(5), Width - x, Ui.S(24)), Ui.Text);
-            Ui.DrawText(e.Graphics, _sub, Ui.F(8.5f), new Rectangle(x, Ui.S(29), Width - x, Ui.S(18)), Ui.Muted);
+            int x = TextLeft, th = TitleHeight(Width);
+            Ui.DrawText(e.Graphics, _title, Ui.F(12f, true), new Rectangle(x, Ui.S(5), Width - x, th), Ui.Text, wrap: th > Ui.S(24));
+            Ui.DrawText(e.Graphics, _sub, Ui.F(8.5f), new Rectangle(x, Ui.S(5) + th, Width - x, Ui.S(18)), Ui.Muted);
         }
     }
 
@@ -159,18 +187,33 @@ sealed class TrayFlyout : Form
             AccessibleRole = AccessibleRole.StaticText;
             AccessibleName = L.T("Icon colour: green is transliteration, blue is normal typing, orange is an excluded app, grey is off");
         }
+
+		/// <summary>
+		/// Finds where the second column starts, moving it left when its labels need more than half of the width.
+		/// </summary>
+		/// <param name="labels">The four labels, row by row.</param>
+		/// <returns>Left edge of the second column in pixels.</returns>
+		int SecondColumn(string[] labels)
+		{
+			int icon = Ui.S(18) + Ui.S(8), half = Width / 2;
+			int first = icon + Math.Max(Ui.TextWidth(labels[0], Ui.F(8.5f)), Ui.TextWidth(labels[2], Ui.F(8.5f))) + Ui.S(10);
+			int second = icon + Math.Max(Ui.TextWidth(labels[1], Ui.F(8.5f)), Ui.TextWidth(labels[3], Ui.F(8.5f))) + Ui.S(2);
+			return (second > half) ? Math.Max(first, Width - second) : half;
+		}
+
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
             using (var pen = new Pen(Ui.Line)) g.DrawLine(pen, 0, 0, Width, 0);
             Ui.DrawText(g, L.T("Icon colour"), Ui.F(8.5f, true), new Rectangle(0, Ui.S(10), Width, Ui.S(18)), Ui.Muted);
             (Color c, string t)[] items = { (Ui.Accent, L.T("transliteration")), (Ui.Blue, L.T("normal typing")), (Ui.Orange, L.T("excluded")), (Ui.Grey, L.T("off")) };
-            int half = Width / 2, s = Ui.S(18);
+            int column = SecondColumn(items.Select(i => i.t).ToArray()), s = Ui.S(18);
             for (int i = 0; i < items.Length; i++)
             {
-                int x = i % 2 * half, y = Ui.S(34) + i / 2 * Ui.S(24);
+                int x = i % 2 * column, y = Ui.S(34) + i / 2 * Ui.S(24);
+                int room =((i % 2 == 0) ? column : Width - column) - s - Ui.S(8);
                 Ui.Tile(g, new Rectangle(x, y, s, s), items[i].c, Color.White, Ui.Logo, Ui.F(7.5f, true));
-                Ui.DrawText(g, items[i].t, Ui.F(8.5f), new Rectangle(x + s + Ui.S(8), y, half - s - Ui.S(8), s), Ui.Text);
+                Ui.DrawText(g, items[i].t, Ui.F(8.5f), new Rectangle(x + s + Ui.S(8), y, room, s), Ui.Text);
             }
         }
     }

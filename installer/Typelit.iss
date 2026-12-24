@@ -163,7 +163,7 @@ fi.TaskAutostart=Käynnistä Typelit Windowsin mukana
 fi.TaskPerApp=Muista syöttökieli erikseen kullekin sovellukselle (Windowsin asetus)
 fi.GroupWindows=Windowsin asetukset:
 fi.Launch=Käynnistä Typelit
-fi.LicenseName=Typelitn käyttöoikeus
+fi.LicenseName=Typelitin käyttöoikeus
 fi.TaskAdmin=Toimi myös järjestelmänvalvojana suoritettavissa sovelluksissa (Typelit käynnistyy järjestelmänvalvojan oikeuksin kirjautumisen yhteydessä)
 cs.TaskAutostart=Spouštět Typelit se systémem Windows
 cs.TaskPerApp=Pamatovat si jazyk zadávání zvlášť pro každou aplikaci (nastavení Windows)
@@ -195,18 +195,18 @@ bg.GroupWindows=Настройки на Windows:
 bg.Launch=Стартиране на Typelit
 bg.LicenseName=Лиценз на Typelit
 bg.TaskAdmin=Работа и в приложения, стартирани като администратор (Typelit се стартира с права на администратор при влизане)
-tr.TaskAutostart=Typelit'yı Windows ile birlikte başlat
+tr.TaskAutostart=Typelit'i Windows ile birlikte başlat
 tr.TaskPerApp=Giriş dilini her uygulama için ayrı hatırla (Windows ayarı)
 tr.GroupWindows=Windows ayarları:
-tr.Launch=Typelit'yı başlat
+tr.Launch=Typelit'i başlat
 tr.LicenseName=Typelit lisansı
 tr.TaskAdmin=Yönetici olarak çalıştırılan uygulamalarda da çalış (Typelit oturum açılırken yönetici haklarıyla başlar)
-hy.TaskAutostart=Գործարկել Typelit-ն Windows-ի հետ
+hy.TaskAutostart=Գործարկել Typelit-ը Windows-ի հետ
 hy.TaskPerApp=Հիշել մուտքագրման լեզուն առանձին յուրաքանչյուր ծրագրի համար (Windows-ի կարգավորում)
 hy.GroupWindows=Windows-ի կարգավորումներ:
-hy.Launch=Գործարկել Typelit-ն
+hy.Launch=Գործարկել Typelit-ը
 hy.LicenseName=Typelit-ի լիցենզիա
-hy.TaskAdmin=Աշխատել նաև ադմինիստրատորի անունից գործարկված ծրագրերում (Typelit-ն մուտք գործելիս գործարկվում է ադմինիստրատորի իրավունքներով)
+hy.TaskAdmin=Աշխատել նաև ադմինիստրատորի անունից գործարկված ծրագրերում (Typelit-ը մուտք գործելիս գործարկվում է ադմինիստրատորի իրավունքներով)
 
 [Tasks]
 Name: "autostart"; Description: "{cm:TaskAutostart}"

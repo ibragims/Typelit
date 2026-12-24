@@ -31,10 +31,7 @@ static class L
     public static IEnumerable<string> Folders()
     {
         yield return Path.Combine(AppContext.BaseDirectory, "Lang");
-        var data = Environment.GetEnvironmentVariable("TYPELIT_DATA") is { Length: > 0 } d
-            ? d
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Typelit");
-        yield return Path.Combine(data, "Lang");
+        yield return Path.Combine(AppSettings.DataDir, "Lang");
     }
 
     public static List<UiLanguage> Load(IEnumerable<string> folders)

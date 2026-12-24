@@ -88,20 +88,22 @@ sealed class WelcomeForm : Form
                     L.F("{0}: turn transliteration on and off", s.ToggleHotkey),
                     L.F("{0}: next language for this layout", s.SwitchHotkey),
                     L.F("{0}: convert selected text", s.ConvertHotkey),
-                    L.T("Esc: undo the last combination, for example s h Esc → «сх»"),
+                    L.T("Esc: undo the last combination, for example in Russian: s h Esc → «сх»"),
                 });
                 break;
             default:
                 _title.Text = L.T("The icon shows what is on");
-                _body.Text = L.T("Green K: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray for the panel; the cheat sheet with all letters is in Settings → General.");
+                _body.Text = L.T("Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray for the panel; the cheat sheet with all letters is in Settings → General.");
                 var settings = new UiButton(L.T("Open settings"), ButtonKind.Secondary, Ui.IconGear);
                 settings.Click += (_, _) => { Close(); _openSettings(); };
                 _extra.Controls.Add(settings);
                 break;
         }
+        _body.Top = Math.Max(_title.Top + Ui.S(40), _title.Bottom + Ui.S(10));
         _extra.Top = _body.Bottom + Ui.S(20);
         _back.Visible = _step > 0;
         _next.Text = _step == Steps - 1 ? L.T("Done") : L.T("Next");
+        _next.FitWidth();
         _next.Location = new Point(ClientSize.Width - Ui.S(32) - _next.Width, _next.Top);
         _back.Location = new Point(_next.Left - Ui.S(8) - _back.Width, _next.Top);
         if (IsHandleCreated) Ui.Theme(this);

@@ -8,7 +8,11 @@ static class Updates
 {
     public const string Repo = "ibragims/Typelit";
 
+#if STORE
+	public static bool Enabled => false;
+#else
     public static bool Enabled => Repo.Length > 0;
+#endif
 
     public sealed record Release(string Version, string Url);
 

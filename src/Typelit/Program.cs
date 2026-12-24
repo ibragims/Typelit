@@ -32,6 +32,9 @@ static class Program
             return 0;
         }
 
+#if STORE
+		if(!AppSettings.Exists) new AppSettings { UiLanguage = L.Normalize(StoreApp.SystemLanguage) }.Save();
+#endif
         L.Set(AppSettings.Load().UiLanguage);
 
         Mutex mutex;

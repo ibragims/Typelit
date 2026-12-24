@@ -88,7 +88,6 @@ sealed class SettingsForm : Form
     {
         var side = new Panel { Dock = DockStyle.Left, Width = Ui.S(244), BackColor = Ui.Side, Padding = new Padding(Ui.S(12), Ui.S(12), Ui.S(12), Ui.S(16)) };
         var stack = new Stack { Gap = Ui.S(4), Dock = DockStyle.Fill };
-        _statusCard.Height = Ui.S(66);
         stack.Controls.Add(_statusCard);
         stack.Controls.Add(new Panel { Height = Ui.S(8), BackColor = Color.Transparent });
         string[] names = { L.T("Layouts"), L.T("Languages and rules"), L.T("Exclusions"), L.T("General") };
@@ -551,7 +550,7 @@ sealed class SettingsForm : Form
     {
         var page = new Stack();
         page.Controls.Add(Header(L.T("Exclusions"),
-            L.T("Typelit never translates in these apps: games, terminals, password managers. The tray icon turns orange there.")));
+            L.T("Transliteration is off in the apps you add here, such as games, terminals and password managers. The tray icon turns orange there.")));
         page.Controls.Add(_exclCard);
         FillExclusions();
 
@@ -681,7 +680,7 @@ sealed class SettingsForm : Form
         }
         AddKey(L.T("Turn transliteration on and off"), L.T("Click the field and press the keys. Right Alt (AltGr) does not count."), _s.ToggleHotkey,
             v => { _s.ToggleHotkey = v; Commit(); });
-        AddKey(L.T("Convert selected text"), L.T("Latin ⇄ Cyrillic in any app. Backspace clears the keys."), _s.ConvertHotkey,
+        AddKey(L.T("Convert selected text"), L.T("Latin ⇄ the chosen alphabet in any app. Backspace removes the shortcut."), _s.ConvertHotkey,
             v => { _s.ConvertHotkey = v; Commit(); });
         AddKey(L.T("Switch language"), L.T("Next language for the current layout. Pick the languages on the Layouts page."), _s.SwitchHotkey,
             v => { _s.SwitchHotkey = v; Commit(); });
@@ -704,8 +703,7 @@ sealed class SettingsForm : Form
         }
         else
         {
-            Add(_autostart, L.T("Start with Windows"), L.T("Typelit starts when you sign in"), AppSettings.Autostart,
-                v => { try { AppSettings.Autostart = v; } catch (Exception ex) { Log.Error("autostart", ex); } });
+            Add(_autostart, L.T("Start with Windows"), L.T("Typelit starts when you sign in"), AppSettings.Autostart, SetAutostart);
         }
         Add(_escape, L.T("Escape undoes the last combination"), L.T("s h Esc → «сх», a sign then Esc → the sign itself"), _s.UseEscape,
             v => { _s.UseEscape = v; Commit(); });
@@ -758,10 +756,30 @@ sealed class SettingsForm : Form
         page.Controls.Add(transfer);
         page.Controls.Add(Hint(Caret.IsElevated
             ? L.T("Typelit runs with administrator rights, so it also works in apps run as administrator.")
+#if STORE
+			: L.T("In apps run as administrator, Windows does not let Typelit read the keys.")));
+#else
             : L.T("In apps run as administrator, Windows does not let Typelit read the keys. To fix this, run the installer again and tick «Also work in apps run as administrator».")));
+#endif
         page.Controls.Add(BuildAbout());
         return page;
     }
+
+	/// <summary>
+	/// Turns starting with Windows on or off. The Store build shows the state Windows kept and opens its startup settings when Windows refuses to turn it on.
+	/// </summary>
+	/// <param name="enabled">Whether Typelit should start at sign-in.</param>
+	void SetAutostart(bool enabled)
+	{
+		try { AppSettings.Autostart = enabled; }
+		catch(Exception ex){ Log.Error("autostart", ex); }
+#if STORE
+		var actual = AppSettings.Autostart;
+		if(actual == enabled) return;
+		_autostart.Checked = actual;
+		if(enabled) OpenUri("ms-settings:startupapps");
+#endif
+	}
 
     void ExportSettings()
     {
@@ -786,7 +804,7 @@ sealed class SettingsForm : Form
         SettingsTransfer.Package package;
         try { package = SettingsTransfer.Read(dlg.FileName); }
         catch (Exception ex) { Log.Error("import", ex); MessageBox.Show(this, L.F("This file cannot be read: {0}", ex.Message), "Typelit"); return; }
-        var ask = L.F("Replace your settings with the ones from {0}? It also brings {1} language files; files you have now are kept as .bak copies.", Path.GetFileName(dlg.FileName), package.Languages.Count);
+        var ask = L.F("Replace your settings with the ones from {0}? Language files in it: {1}. Only language files that get overwritten are kept as .bak copies; your current settings are not backed up.", Path.GetFileName(dlg.FileName), package.Languages.Count);
         if (MessageBox.Show(this, ask, "Typelit", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK) return;
         try
         {
@@ -805,8 +823,9 @@ sealed class SettingsForm : Form
     {
         var card = new Card { Padding = new Padding(Ui.S(16), Ui.S(14), Ui.S(16), Ui.S(14)), Gap = Ui.S(6) };
         card.Controls.Add(new TextBlock(L.F("About · Typelit {0}", Ui.Version), Ui.F(10.5f, true), Ui.Text));
-        card.Controls.Add(new TextBlock(L.T("Typelit turns Latin letters into Cyrillic as you type, in any Windows app: privet → привет. It works on any layout and picks the keys for ь and ъ to suit your keyboard."), Ui.F(9.5f), Ui.Muted));
+        card.Controls.Add(new TextBlock(L.T("Typelit turns Latin letters into another alphabet as you type, in any Windows app: privet → привет. It works on any layout and picks the keys for ь and ъ to suit your keyboard."), Ui.F(9.5f), Ui.Muted));
         card.Controls.Add(new TextBlock(L.T("© 2026 IbraGims. All rights reserved.\nFree software. Not for sale."), Ui.F(9.5f, true), Ui.Text));
+        card.Controls.Add(new TextBlock(L.F("Ingush translation and corrections: {0}", "Sapraliev Mikail"), Ui.F(9.5f), Ui.Muted));
         var links = new Row { Height = Ui.S(30) };
         var license = new UiButton(L.T("License agreement"), ButtonKind.Link);
         license.Click += (_, _) =>
@@ -841,13 +860,38 @@ sealed class StatusCard : Control
         SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.SupportsTransparentBackColor | ControlStyles.ResizeRedraw, true);
         BackColor = Color.Transparent;
         AccessibleRole = AccessibleRole.StaticText;
+        Height = Ui.S(66);
     }
+
+	int TextLeft => Ui.S(12 + 40 + 12);
+	int TextRoom => Width - TextLeft - Ui.S(8);
+	int TitleHeight => Math.Max(Ui.S(20), Ui.TextHeight(_title, Ui.F(10f, true), TextRoom));
+
+	/// <summary>
+	/// Makes the card tall enough for a title that needs more than one line.
+	/// </summary>
+	void Fit()
+	{
+		int want = Ui.S(66) + TitleHeight - Ui.S(20);
+		if(Height != want) Height = want;
+	}
+
+	/// <summary>
+	/// Refits the card when its width changes.
+	/// </summary>
+	/// <param name="e">The event data.</param>
+	protected override void OnResize(EventArgs e)
+	{
+		base.OnResize(e);
+		Fit();
+	}
 
     public void Set(Color color, string title, string sub)
     {
         if (color == _color && title == _title && sub == _sub) return;
         _color = color; _title = title; _sub = sub;
         AccessibleName = title + ". " + sub;
+        Fit();
         Invalidate();
     }
 
@@ -857,9 +901,9 @@ sealed class StatusCard : Control
         Ui.FillRound(g, new RectangleF(0, 0, Width, Height), Ui.S(10), Ui.Surface, Ui.Border);
         int t = Ui.S(40);
         Ui.Tile(g, new Rectangle(Ui.S(12), (Height - t) / 2, t, t), _color, Color.White, Ui.Logo, Ui.F(14f, true));
-        int x = Ui.S(12) + t + Ui.S(12);
-        Ui.DrawText(g, _title, Ui.F(10f, true), new Rectangle(x, Ui.S(12), Width - x - Ui.S(8), Ui.S(20)), Ui.Text);
-        Ui.DrawText(g, _sub, Ui.F(8.5f), new Rectangle(x, Ui.S(33), Width - x - Ui.S(8), Ui.S(18)), Ui.Muted);
+        int th = TitleHeight;
+        Ui.DrawText(g, _title, Ui.F(10f, true), new Rectangle(TextLeft, Ui.S(12), TextRoom, th), Ui.Text, wrap: th > Ui.S(20));
+        Ui.DrawText(g, _sub, Ui.F(8.5f), new Rectangle(TextLeft, Ui.S(13) + th, TextRoom, Ui.S(18)), Ui.Muted);
     }
 }
 

@@ -50,7 +50,12 @@ public sealed class AppSettings
 
     static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
 
-    public static string DataDir => Environment.GetEnvironmentVariable("TYPELIT_DATA") is { Length: > 0 } d ? d : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Typelit");
+#if STORE
+	static string DefaultDataDir => StoreApp.DataDir;
+#else
+	static string DefaultDataDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Typelit");
+#endif
+    public static string DataDir => Environment.GetEnvironmentVariable("TYPELIT_DATA") is { Length: > 0 } d ? d : DefaultDataDir;
     public static string LayoutsDir => Path.Combine(DataDir, "Layouts");
     static string FilePath => Path.Combine(DataDir, "settings.json");
 
@@ -77,6 +82,13 @@ public sealed class AppSettings
         File.WriteAllText(FilePath, JsonSerializer.Serialize(this, Json));
     }
 
+#if STORE
+	public static bool Autostart
+	{
+		get => StoreApp.Autostart;
+		set => StoreApp.Autostart = value;
+	}
+#else
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     const string RunName = "Typelit";
 
@@ -94,12 +106,16 @@ public sealed class AppSettings
             else k.DeleteValue(RunName, false);
         }
     }
+#endif
 }
 
 static class AdminStart
 {
     public const string TaskName = "Typelit";
 
+#if STORE
+	public static bool Installed => false;
+#else
     public static bool Installed
     {
         get
@@ -112,6 +128,7 @@ static class AdminStart
             catch { return false; }
         }
     }
+#endif
 }
 
 static class Log

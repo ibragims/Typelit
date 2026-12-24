@@ -101,7 +101,7 @@ sealed class Core : IDisposable
         words.Add(word);
         _engine.Learned = words.ToHashSet(StringComparer.OrdinalIgnoreCase);
         try { Settings.Save(); } catch (Exception ex) { Log.Error("save learned", ex); }
-        Log.Write($"learned: {word} ({layout.FileName})");
+        Log.Write($"learned a word ({layout.FileName})");
     }
 
     void ParseHotkeys()
