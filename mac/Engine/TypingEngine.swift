@@ -36,6 +36,12 @@ final class TypingEngine {
         !learned.isEmpty && learned.contains((before + s).lowercased())
     }
 
+    /// Handles a typed character: extends the unfinished combination, starts a new one or lets the character through.
+    ///
+    /// - Parameters:
+    ///   - c: Typed character.
+    ///   - capsLock: Whether Caps Lock is on.
+    /// - Returns: The change to make in the active window.
     func onChar(_ c: Character, capsLock: Bool) -> EngineAction {
         guard let layout = layout else {
             reset()
@@ -44,12 +50,12 @@ final class TypingEngine {
         caps = capsLock
         let one = String(c)
         let s2 = src + one
-        if !src.isEmpty && layout.isPrefix(s2) && !blocked(s2) { return replace(s2) }
+        if !src.isEmpty && layout.isPrefix(s2, capsLock: capsLock) && !blocked(s2) { return replace(s2) }
 
-        let carried = c.isLetter || layout.isPrefix(one) ? before + src : ""
+        let carried = c.isLetter || layout.isPrefix(one, capsLock: capsLock) ? before + src : ""
         reset()
         before = carried
-        if !layout.isPrefix(one) {
+        if !layout.isPrefix(one, capsLock: capsLock) {
             before = c.isLetter ? before + one : ""
             return .pass
         }
@@ -68,6 +74,9 @@ final class TypingEngine {
         return action
     }
 
+    /// Handles Escape: undoes the unfinished combination. A single key gives the text that its rule sets for Escape, or else the key itself, and the letters of a longer combination are converted one by one and reported as learned.
+    ///
+    /// - Returns: The change to make in the active window, or no change when there is nothing to undo.
     func onEscape() -> EngineAction {
         guard let layout = layout, !src.isEmpty else {
             reset()
@@ -75,7 +84,7 @@ final class TypingEngine {
         }
         let text: String
         if src.count == 1 {
-            text = layout.find(src)?.escapeResult ?? src
+            text = layout.find(src, capsLock: caps)?.escapeResult ?? src
         } else {
             text = src.map { layout.translate(String($0), capsLock: caps) }.joined()
             learn?((before + src).lowercased())

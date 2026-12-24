@@ -12,6 +12,12 @@
     <Compile Include="..\..\src\Typelit\TypingEngine.cs" Link="TypingEngine.cs" />
     <Compile Include="..\..\src\Typelit\Hotkey.cs" Link="Hotkey.cs" />
     <Compile Include="..\..\src\Typelit\Settings.cs" Link="Settings.cs" />
+    <Compile Include="..\..\src\Typelit\SettingsTransfer.cs" Link="SettingsTransfer.cs" />
+    <Compile Include="..\..\src\Typelit\AdminTask.cs" Link="AdminTask.cs" />
+    <Compile Include="..\..\src\Typelit\Core.cs" Link="Core.cs" />
+    <Compile Include="..\..\src\Typelit\BundledLanguages.cs" Link="BundledLanguages.cs" />
+    <Compile Include="..\..\src\Typelit\Native.cs" Link="Native.cs" />
+    <Compile Include="..\..\src\Typelit\KeyboardKinds.cs" Link="KeyboardKinds.cs" />
     <Compile Include="..\..\src\Typelit\L*.cs" Exclude="..\..\src\Typelit\Layout*.cs" LinkBase="L" />
   </ItemGroup>
 </Project>

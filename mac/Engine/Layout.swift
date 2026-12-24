@@ -88,16 +88,45 @@ final class Layout {
 
     private func key(_ s: String) -> String { exactCase ? s : Layout.norm(s) }
 
-    func isPrefix(_ src: String) -> Bool {
-        prefixes.contains(key(src)) || (exactCase && prefixes.contains(Layout.norm(src)))
+    /// Undoes the effect of Caps Lock when case matters in this language, so that a key gives the same letter with Caps Lock on and off.
+    ///
+    /// - Parameters:
+    ///   - s: Typed text.
+    ///   - capsLock: Whether Caps Lock is on.
+    /// - Returns: The text as it would be without Caps Lock, or the same text when case does not matter.
+    private func withoutCaps(_ s: String, _ capsLock: Bool) -> String {
+        guard exactCase && capsLock else { return s }
+        return s.map { ($0.isUppercase) ? $0.lowercased() : $0.uppercased() }.joined()
     }
 
-    func find(_ src: String) -> Rule? {
-        if let r = map[key(src)] { return r }
+    /// Tells whether a rule starts with the typed text or equals it.
+    ///
+    /// - Parameters:
+    ///   - src: Typed text.
+    ///   - capsLock: Whether Caps Lock is on.
+    /// - Returns: True when the text is, or can still become, a combination.
+    func isPrefix(_ src: String, capsLock: Bool = false) -> Bool {
+        prefixes.contains(key(withoutCaps(src, capsLock))) || (exactCase && prefixes.contains(Layout.norm(src)))
+    }
+
+    /// Finds the rule for a complete combination. When case matters and there is no exact match, the lower-case rule is used.
+    ///
+    /// - Parameters:
+    ///   - src: Typed combination.
+    ///   - capsLock: Whether Caps Lock is on.
+    /// - Returns: The rule, or nil when there is none.
+    func find(_ src: String, capsLock: Bool = false) -> Rule? {
+        if let r = map[key(withoutCaps(src, capsLock))] { return r }
         if exactCase, let r = map[Layout.norm(src)] { return r }
         return nil
     }
 
+    /// Converts Latin text to the alphabet of this language, always taking the longest matching combination.
+    ///
+    /// - Parameters:
+    ///   - src: Text to convert.
+    ///   - capsLock: Whether Caps Lock is on. It also gives capitals for combinations that start with a sign, and does not change the letters when case matters.
+    /// - Returns: The converted text; characters without a rule stay as they are.
     func translate(_ src: String, capsLock: Bool = false) -> String {
         let chars = Array(src)
         var out = ""
@@ -107,7 +136,7 @@ final class Layout {
             var len = min(maxLen, chars.count - i)
             while len >= 1 {
                 let piece = String(chars[i..<(i + len)])
-                if let rule = find(piece) {
+                if let rule = find(piece, capsLock: capsLock) {
                     out += exactCase ? rule.result : Layout.applyCase(rule.result, piece, capsLock)
                     i += len
                     matched = true
@@ -123,16 +152,24 @@ final class Layout {
         return out
     }
 
+    /// Gives a letter the case of the combination that was typed for it. The Armenian և has no capital of its own and becomes Եվ or ԵՎ, and the palochka Ӏ stays a capital, as it is written in every word.
+    ///
+    /// - Parameters:
+    ///   - result: Letter or letters from the rule.
+    ///   - piece: Combination as it was typed.
+    ///   - capsLock: Whether Caps Lock is on. It makes all letters of the result capitals when a single key gives several letters, and changes the case when the combination starts with a sign.
+    /// - Returns: The result in the matching case.
     static func applyCase(_ result: String, _ piece: String, _ capsLock: Bool) -> String {
         guard let first = piece.first, !result.isEmpty else { return result }
         if first.isLetter {
             if first.isUppercase {
-                let allUpper = piece.count > 1 && piece.allSatisfy { !$0.isLetter || $0.isUppercase }
+                let allUpper = (piece.count > 1 || capsLock) && piece.allSatisfy { !$0.isLetter || $0.isUppercase }
+                if result == "և" { return (allUpper) ? "ԵՎ" : "Եվ" }
                 return allUpper ? result.uppercased() : result.prefix(1).uppercased() + result.dropFirst()
             }
             return result
         }
-        if capsLock && result.count == 1, let r = result.first, r.isLetter {
+        if capsLock && result.count == 1 && result != "Ӏ", let r = result.first, r.isLetter {
             return r.isUppercase ? result.lowercased() : result.uppercased()
         }
         return result

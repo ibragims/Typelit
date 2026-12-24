@@ -46,6 +46,12 @@ final class TypelitController: IMKInputController {
         if let client = sender as? IMKTextInput { commit(client) } else { engine.reset() }
     }
 
+    /// Handles a key press or a mouse click in the active app. Shortcuts and the numeric keypad only end the unfinished combination, so that digits typed there stay digits.
+    ///
+    /// - Parameters:
+    ///   - event: Event to handle.
+    ///   - sender: Text input of the active app.
+    /// - Returns: True when the event must not reach the app.
     override func handle(_ event: NSEvent!, client sender: Any!) -> Bool {
         guard let event = event, let client = sender as? IMKTextInput else { return false }
         if event.type != .keyDown {
@@ -53,10 +59,10 @@ final class TypelitController: IMKInputController {
             return false
         }
         prepareLayout(force: false)
-        guard engine.layout != nil else { return false }
+        guard let layout = engine.layout else { return false }
 
         let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
-        if flags.contains(.command) || flags.contains(.control) {
+        if flags.contains(.command) || flags.contains(.control) || flags.contains(.numericPad) {
             commit(client)
             return false
         }
@@ -73,10 +79,12 @@ final class TypelitController: IMKInputController {
             return false
         }
 
-        let c = keyboard == "AZERTY" ? (KeyMap.azerty(String(typed)).first ?? typed) : typed
+        let capsLock = flags.contains(.capsLock)
+        let key = (keyboard == "AZERTY") ? (KeyMap.azerty(String(typed)).first ?? typed) : typed
+        let c = (layout.exactCase) ? KeyMap.shiftUndoesCaps(key, capsLock: capsLock, shift: flags.contains(.shift)) : key
         let oldSrc = engine.pendingSource
         let oldOut = engine.pendingOutput
-        let a = engine.onChar(c, capsLock: flags.contains(.capsLock))
+        let a = engine.onChar(c, capsLock: capsLock)
 
         if !a.swallow {
             if oldOut.isEmpty { return false }
@@ -130,6 +138,9 @@ final class TypelitController: IMKInputController {
         menu.addItem(item)
     }
 
+    /// Gives the engine the language of the current input mode and the words learned for it, including the ones learned in other apps meanwhile.
+    ///
+    /// - Parameter force: Whether to look again when the engine already has a language.
     private func prepareLayout(force: Bool) {
         if !force && engine.layout != nil { return }
         if modeId.isEmpty, let id = Languages.currentModeId() { modeId = id }
@@ -138,10 +149,8 @@ final class TypelitController: IMKInputController {
             return
         }
         let layout = base.forKeyboard(keyboard)
-        if layout !== engine.layout {
-            engine.setLayout(layout)
-            engine.learned = Languages.shared.learned(layout.fileName)
-        }
+        engine.setLayout(layout)
+        engine.learned = Languages.shared.learned(layout.fileName)
     }
 
     private func isText(_ c: Character) -> Bool {

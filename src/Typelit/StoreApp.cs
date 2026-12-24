@@ -25,8 +25,7 @@ static class StoreApp
 	/// Reads whether Windows starts the package at sign-in.
 	/// </summary>
 	/// <returns>True when the startup task is enabled by the user or by policy.</returns>
-	static async Task<bool> ReadAutostartAsync()
-	{
+	static async Task<bool> ReadAutostartAsync(){
 		var task = await StartupTask.GetAsync(StartupTaskId);
 		return IsEnabled(task);
 	}
@@ -36,8 +35,7 @@ static class StoreApp
 	/// </summary>
 	/// <param name="enabled">Whether the package should start at sign-in.</param>
 	/// <returns>A task that completes when Windows has handled the request.</returns>
-	static async Task WriteAutostartAsync(bool enabled)
-	{
+	static async Task WriteAutostartAsync(bool enabled){
 		var task = await StartupTask.GetAsync(StartupTaskId);
 		if(IsEnabled(task) == enabled) return;
 		if(enabled) await task.RequestEnableAsync();

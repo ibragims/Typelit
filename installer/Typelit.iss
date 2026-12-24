@@ -210,7 +210,7 @@ hy.TaskAdmin=Աշխատել նաև ադմինիստրատորի անունից �
 
 [Tasks]
 Name: "autostart"; Description: "{cm:TaskAutostart}"
-Name: "adminstart"; Description: "{cm:TaskAdmin}"; Flags: unchecked
+Name: "adminstart"; Description: "{cm:TaskAdmin}"; Flags: unchecked; Check: InProgramFiles
 Name: "perapp"; Description: "{cm:TaskPerApp}"; GroupDescription: "{cm:GroupWindows}"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
@@ -255,6 +255,12 @@ var
 begin
   Result := FindFirst(ExpandConstant('{commonpf64}\dotnet\shared\Microsoft.WindowsDesktop.App\10.*'), FindRec);
   if Result then FindClose(FindRec);
+end;
+
+{ Tells whether the chosen folder is in Program Files, where only administrators can replace the program. }
+function InProgramFiles: Boolean;
+begin
+  Result := Pos(Lowercase(ExpandConstant('{commonpf64}\')), Lowercase(ExpandFileName(WizardDirValue))) = 1;
 end;
 
 procedure InitializeWizard;

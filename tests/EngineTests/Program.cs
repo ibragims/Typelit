@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 using System.Text;
 using Typelit;
 
-var layoutsDir = args.Length > 0 ? args[0] : Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Layouts");
+var layoutsDir =(args.Length > 0) ? args[0] : Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Layouts");
 var ru = Layout.Load(Path.Combine(layoutsDir, "russian.lzu"));
 var ua = Layout.Load(Path.Combine(layoutsDir, "ukrainian.lzu"));
 var bg = Layout.Load(Path.Combine(layoutsDir, "bulgarian.lzu"));
@@ -12,28 +12,40 @@ var ge = Layout.Load(Path.Combine(layoutsDir, "georgian.lzu"));
 var hy = Layout.Load(Path.Combine(layoutsDir, "armenian.lzu"));
 int failed = 0, passed = 0;
 
-string Type(Layout layout, string keys, bool caps = false, ISet<string>? learned = null, List<string>? learnedOut = null)
-{
-    var engine = new TypingEngine();
-    engine.SetLayout(layout);
-    if (learned != null) engine.Learned = learned;
-    if (learnedOut != null) engine.Learn += learnedOut.Add;
-    var box = new StringBuilder();
-    foreach (var k in keys)
-    {
-        var a = k == '\x1b' ? engine.OnEscape() : engine.OnChar(k, caps);
-        if (!a.Swallow) { if (k != '\x1b') box.Append(k); continue; }
-        box.Length -= a.Backspaces;
-        box.Append(a.Text);
-    }
-    return box.ToString();
+/// <summary>
+/// Types keys into a new engine and returns what a text box would contain.
+/// </summary>
+/// <param name="layout">Language to type in.</param>
+/// <param name="keys">Keys to press, with Escape written as its control character.</param>
+/// <param name="caps">Whether Caps Lock is on.</param>
+/// <param name="learned">Words in which combinations are switched off, or null for none.</param>
+/// <param name="learnedOut">Receives the words that the engine reports as learned, or null.</param>
+/// <returns>The resulting text.</returns>
+string Type(Layout layout, string keys, bool caps = false, ISet<string>? learned = null, List<string>? learnedOut = null){
+	var engine = new TypingEngine();
+	engine.SetLayout(layout);
+	if(learned != null) engine.Learned = learned;
+	if(learnedOut != null) engine.Learn += learnedOut.Add;
+	var box = new StringBuilder();
+	foreach(var k in keys){
+		var a =(k == '\x1b') ? engine.OnEscape() : engine.OnChar(k, caps);
+		if(!a.Swallow){ if(k != '\x1b') box.Append(k); continue; }
+		box.Length -= a.Backspaces;
+		box.Append(a.Text);
+	}
+	return box.ToString();
 }
 
-void Check(string name, string actual, string expected)
-{
-    if (actual == expected) { passed++; return; }
-    failed++;
-    Console.WriteLine($"FAIL {name}: expected \"{expected}\", got \"{actual}\"");
+/// <summary>
+/// Counts a passed test, or reports a failed one.
+/// </summary>
+/// <param name="name">Name of the test.</param>
+/// <param name="actual">Value that the code produced.</param>
+/// <param name="expected">Value that it should have produced.</param>
+void Check(string name, string actual, string expected){
+	if(actual == expected){ passed++; return; }
+	failed++;
+	Console.WriteLine($"FAIL {name}: expected \"{expected}\", got \"{actual}\"");
 }
 
 Check("простое слово", Type(ru, "privet"), "привет");
@@ -61,6 +73,7 @@ Check("украинский ї є", Type(ua, "yijeg"), "їєґ");
 Check("болгарский", Type(bg, "Zdravej, Bylgariya"), "Здравей, България");
 Check("болгарский щ", Type(bg, "shtastie"), "щастие");
 Check("болгарский ьо", Type(bg, "shofyor"), "шофьор");
+Check("болгарский йо", Type(bg, "Jordan rajon"), "Йордан район");
 Check("болгарский AZERTY ь", Type(bg.ForKeyboard("AZERTY"), "²"), "ь");
 Check("сербский", Type(sr, "Zdravo, Beograde"), "Здраво, Београде");
 Check("сербский љ њ ђ", Type(sr, "ljubav njiva Djordje"), "љубав њива Ђорђе");
@@ -73,16 +86,21 @@ Check("грузинский Shift: T = თ, t = ტ", Type(ge, "Tbilisi tyuila")
 Check("грузинский საქართველო", Type(ge, "saqarTvelo"), "საქართველო");
 Check("грузинский ჩ წ ყ ჭ შ ძ ღ ჟ", Type(ge, "CwyWSZRJ"), "ჩწყჭშძღჟ");
 Check("грузинский: Shift без пары = та же буква", Type(ge, "Madloba"), "მადლობა");
-Check("грузинский не делает заглавных", Type(ge, "Gamarjoba", caps: true), "გამარჯობა");
+Check("грузинский: Caps Lock не меняет букв", Type(ge, "GAMARJOBA", caps: true), "გამარჯობა");
+Check("грузинский: Shift при Caps Lock", Type(ge, "tBILISI", caps: true), "თბილისი");
+Check("грузинский: Escape при Caps Lock", Type(ge, "G\x1b", caps: true), "G");
 Check("грузинский обратно", ge.Reverse("თბილისი"), "Tbilisi");
 var geCopy = Path.Combine(Path.GetTempPath(), "typelit-ge-test.lzu");
 ge.Save(geCopy);
-Check("грузинский: #Case exact сохраняется", Layout.Load(geCopy).ExactCase ? "да" : "нет", "да");
+Check("грузинский: #Case exact сохраняется",(Layout.Load(geCopy).ExactCase) ? "да" : "нет", "да");
 File.Delete(geCopy);
 Check("армянский", Type(hy, "barev"), "բարև");
 Check("армянский заглавные", Type(hy, "Hayyastan, Erevan"), "Հայաստան, Երևան");
 Check("армянский ճ ծ ռ", Type(hy, "tchanaparh tsarr"), "ճանապարհ ծառ");
 Check("армянский թ ու յ", Type(hy, "shnorhakaluthyyun"), "շնորհակալություն");
+Check("армянский և: заглавные", Type(hy, "Ev EV"), "Եվ ԵՎ");
+Check("армянский Caps Lock", Type(hy, "EREVAN TUN", caps: true), "ԵՐԵՎԱՆ ՏՈՒՆ");
+Check("армянский: Shift на ու", Type(hy, "Urbat"), "Ուրբատ");
 Check("армянский Ch", Type(hy, "Chkah"), "Չկահ");
 var ce = Layout.Load(Path.Combine(layoutsDir, "chechen-ingush.lzu"));
 Check("чеченский Нохчийн", Type(ce, "Noxchijn"), "Нохчийн");
@@ -93,6 +111,8 @@ Check("чеченский заглавная КӀ", Type(ce, "Kqant"), "КӀан
 Check("ингушский/чеченский: название", ce.Name, "ГӀалгӀай / Нохчийн");
 Check("палочка на 1", Type(ce, "k1ant g1alg1aj"), "кӀант гӀалгӀай");
 Check("палочка на & (AZERTY)", Type(ce.ForKeyboard("AZERTY"), "k&ant"), "кӀант");
+Check("палочка при Caps Lock: одна и та же", Type(ce, "K1ANT KQANT", caps: true), "КӀАНТ КӀАНТ");
+Check("палочка на & при Caps Lock", Type(ce.ForKeyboard("AZERTY"), "K&ANT", caps: true), "КӀАНТ");
 Check("цифра 1 через Escape", Type(ce, "1\x1b"), "1");
 Check("сочетания для шпаргалки", ce.ForKeyboard("AZERTY").Combos.Count + " " + string.Join(" ", ce.Combos.Select(c => c.Typed + "=" + c.Letter)), "8 kq=кӀ gq=гӀ hq=хӀ tq=тӀ pq=пӀ cq=цӀ chq=чӀ kh=кх");
 var quick = new AppSettings();
@@ -108,7 +128,8 @@ Check("быстрая смена: сочетание по умолчанию", n
 var el = Layout.Load(Path.Combine(layoutsDir, "greek.lzu"));
 Check("греческий", Type(el, "kalhme'ra"), "καλημέρα");
 Check("греческий заглавные и ς", Type(el, "Ellhnikoc logoc"), "Ελληνικος λογος");
-Check("греческий θ ξ ψ χ", Type(el, "theksapsichi"), "θεξαψιχι");
+Check("греческий θ ξ ψ χ", Type(el, "qeksapsichi"), "θεξαψιχι");
+Check("греческий τη", Type(el, "thn Qelw qelw"), "την Θελω θελω");
 Check("греческий ευχαριστώ", Type(el, "eyxaristw'"), "ευχαριστώ");
 var learnedWords = new List<string>();
 Check("Escape разделяет dj", Type(sr, "odj\u001bek", learnedOut: learnedWords), "одјек");
@@ -123,11 +144,11 @@ hintEngine.OnChar('s', false);
 Check("подсказка после s", string.Join(" ", hintEngine.Continuations().Select(c => "s" + c.More + "=" + c.Result)), "sh=ш sx=щ shh=щ");
 Check("сочетание клавиш читается", Hotkey.Parse("Ctrl+Alt+K").ToString(), "Ctrl+Alt+K");
 Check("сочетание с Shift", Hotkey.Parse("ctrl+alt+shift+k").ToString(), "Ctrl+Alt+Shift+K");
-Check("одна буква без Ctrl/Alt не годится", Hotkey.Parse("K").IsSet ? "да" : "нет", "нет");
+Check("одна буква без Ctrl/Alt не годится",(Hotkey.Parse("K").IsSet) ? "да" : "нет", "нет");
 Check("F-клавиша годится одна", Hotkey.Parse("F9").ToString(), "F9");
 Check("Scroll Lock годится", Hotkey.Parse("Scroll Lock").ToString(), "Scroll Lock");
-Check("сочетание совпадает", Hotkey.Parse("Ctrl+Alt+K").Matches(0x4B, true, true, false, false) ? "да" : "нет", "да");
-Check("лишний Shift не совпадает", Hotkey.Parse("Ctrl+Alt+K").Matches(0x4B, true, true, true, false) ? "да" : "нет", "нет");
+Check("сочетание совпадает",(Hotkey.Parse("Ctrl+Alt+K").Matches(0x4B, true, true, false, false)) ? "да" : "нет", "да");
+Check("лишний Shift не совпадает",(Hotkey.Parse("Ctrl+Alt+K").Matches(0x4B, true, true, true, false)) ? "да" : "нет", "нет");
 Check("казахский ғ ң ө ұ ү", Type(kz, "aghash zhangbyr oezen wl uej"), "ағаш жаңбыр өзен ұл үй");
 Check("казахский и", Type(kz, "iiyt"), "иыт");
 Check("казахский AZERTY ь", Type(kz.ForKeyboard("AZERTY"), "mat²"), "мать");
@@ -154,7 +175,7 @@ Check("QWERTZ: # = ь", Type(ruQz, "mat#"), "мать");
 Check("другая клавиатура = QWERTY", Type(ru.ForKeyboard(""), "mat'"), "мать");
 Check("буквы общие для всех", Type(ruAz, "zhuk") + Type(ruQz, "zhuk"), "жукжук");
 Check("Reverse на AZERTY", ruAz.Reverse("мать объ"), "mat² obù");
-Check("шпаргалка AZERTY без '", ruAz.EffectiveRules.Any(r => r.Source == "'") ? "есть" : "нет", "нет");
+Check("шпаргалка AZERTY без '",(ruAz.EffectiveRules.Any(r => r.Source == "'")) ? "есть" : "нет", "нет");
 
 var tmp = Path.Combine(Path.GetTempPath(), "typelit-test.lzu");
 var copy = Layout.Load(Path.Combine(layoutsDir, "russian.lzu"));
@@ -164,27 +185,156 @@ Check("сохранение: число правил", reloaded.Rules.Count.ToSt
 Check("сохранение: разделы", string.Join(",", reloaded.Rules.Select(r => r.Keyboard).Distinct()), ",AZERTY,QWERTY,QWERTZ");
 File.Delete(tmp);
 
+var dataDir = Path.Combine(Path.GetTempPath(), "typelit-test-" + Guid.NewGuid().ToString("N"));
+Environment.SetEnvironmentVariable("TYPELIT_DATA", dataDir);
+var settingsFile = Path.Combine(dataDir, "settings.json");
+Check("настроек нет: значения по умолчанию", AppSettings.Load().ToggleHotkey, "Ctrl+Alt+K");
+new AppSettings { Bindings = new() { ["4090409"] = "greek.lzu" }, Exclusions = new() { "keepass" }, UiLanguage = "ru" }.Save();
+var stored = AppSettings.Load();
+Check("настройки: сохранение и чтение", $"{stored.Bindings["4090409"]} {stored.Exclusions[0]} {stored.UiLanguage}", "greek.lzu keepass ru");
+Check("настройки: временный файл не остаётся", string.Join(",", Directory.GetFiles(dataDir).Select(Path.GetFileName)), "settings.json");
+
+/// <summary>
+/// Reads the settings while the file is in use by another program.
+/// </summary>
+/// <param name="milliseconds">Time after which the file is released.</param>
+/// <returns>Number of languages chosen in the settings, or the kind of error.</returns>
+string LoadWhileLocked(int milliseconds){
+	var opened = new FileStream(settingsFile, FileMode.Open, FileAccess.Read, FileShare.None);
+	var release = Task.Run(async() => { await Task.Delay(milliseconds); opened.Dispose(); });
+	try { return AppSettings.Load().Bindings.Count.ToString(); }
+	catch(IOException){ return "IOException"; }
+	finally { release.Wait(); }
+}
+Check("настройки ненадолго заняты: читаются", LoadWhileLocked(400), "1");
+Check("настройки заняты надолго: ошибка, а не пустые настройки", LoadWhileLocked(4000), "IOException");
+Check("настройки заняты: файл цел", AppSettings.Load().Bindings.Count.ToString(), "1");
+
+File.WriteAllText(settingsFile, "{\"Bindings\":{\"a\":");
+Check("настройки повреждены: значения по умолчанию", AppSettings.Load().Bindings.Count.ToString(), "0");
+Check("настройки повреждены: копия .bad", File.ReadAllText(settingsFile + ".bad"), "{\"Bindings\":{\"a\":");
+File.WriteAllText(settingsFile, "{\"Bindings\":null,\"ToggleHotkey\":null,\"ConvertHotkey\":null,\"SwitchHotkey\":null,\"Learned\":null,\"SkippedVersion\":null,\"Exclusions\":null,\"UiLanguage\":null}");
+stored = AppSettings.Load().Clone();
+Check("настройки с null: значения по умолчанию", $"{stored.Bindings.Count} {stored.ToggleHotkey} {stored.Learned.Count} {stored.Exclusions.Count} {stored.UiLanguage}", "0 Ctrl+Alt+K 0 0 en");
+
+var exported = Path.Combine(dataDir, "test.typelit");
+
+/// <summary>
+/// Reads an exported file with the given contents.
+/// </summary>
+/// <param name="json">Contents of the file.</param>
+/// <returns>The kind of error, or a summary of the settings that were read.</returns>
+string Import(string json){
+	File.WriteAllText(exported, json);
+	try
+	{
+		var s = SettingsTransfer.Read(exported).Settings.Clone();
+		return $"{string.Join(",", s.Bindings.Keys)}; {string.Join(",", s.Exclusions)}; {string.Join(",", s.QuickLanguages ?? new())}; {string.Join(",", s.Learned.Select(kv => kv.Key + ":" + string.Join("+", kv.Value)))}";
+	}
+	catch(Exception ex){ return ex.GetType().Name; }
+}
+Check("импорт с null внутри", Import("{\"Format\":1,\"Settings\":{\"Bindings\":{\"a\":null,\"b\":\"greek.lzu\"},\"Exclusions\":[null,\"\",\"keepass\"],\"QuickLanguages\":[null,\"greek.lzu\"],\"Learned\":{\"a.lzu\":null,\"b.lzu\":[\"sh\",null],\"B.lzu\":[\"SH\",\"zh\"]}},\"Languages\":null}"), "b; keepass; greek.lzu; a.lzu:,b.lzu:sh+zh");
+Check("импорт без настроек", Import("{\"Format\":1,\"Settings\":null}"), "InvalidDataException");
+Check("импорт с пустым языком", Import("{\"Format\":1,\"Settings\":{},\"Languages\":{\"a.lzu\":null}}"), "InvalidDataException");
+Check("импорт с чужим путём", Import("{\"Format\":1,\"Settings\":{},\"Languages\":{\"..\\\\a.lzu\":\"\"}}"), "InvalidDataException");
+SettingsTransfer.Export(exported, new AppSettings { Exclusions = new() { "keepass" } });
+SettingsTransfer.Apply(SettingsTransfer.Read(exported));
+Check("экспорт и импорт", AppSettings.Load().Exclusions[0], "keepass");
+
+Directory.CreateDirectory(AppSettings.LayoutsDir);
+foreach(var f in Directory.GetFiles(layoutsDir, "*.lzu")) File.Copy(f, Path.Combine(AppSettings.LayoutsDir, Path.GetFileName(f)));
+var windowsLayout =(IntPtr)0x04090409;
+
+/// <summary>
+/// Presses the switch key several times without listening to the keyboard.
+/// </summary>
+/// <param name="core">Core to use.</param>
+/// <param name="times">Number of presses.</param>
+/// <returns>The languages of the Windows layout from the first to the last, without file extensions.</returns>
+string SwitchTimes(Core core, int times){
+	var method = typeof(Core).GetMethod("SwitchLanguage", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+	var seen = new List<string> { core.Settings.Bindings[Native.HklKey(windowsLayout)] };
+	for(int i = 0; i < times; i++){
+		method.Invoke(core, new object[] { windowsLayout });
+		seen.Add(core.Settings.Bindings[Native.HklKey(windowsLayout)]);
+	}
+	return string.Join(" ", seen.Select(Path.GetFileNameWithoutExtension));
+}
+using var switching = new Core(new AppSettings { Bindings = new() { [Native.HklKey(windowsLayout)] = "chechen-ingush.lzu" } });
+Check("быстрая смена: исходный язык возвращается", SwitchTimes(switching, 4), "chechen-ingush russian chechen-ingush russian chechen-ingush");
+Check("быстрая смена: список запоминается", string.Join(",", switching.Settings.QuickLanguages!), "chechen-ingush.lzu,russian.lzu");
+using var single = new Core(new AppSettings { Bindings = new() { [Native.HklKey(windowsLayout)] = "russian.lzu" } });
+var round = SwitchTimes(single, single.Layouts.Count).Split(' ');
+Check("быстрая смена: один язык - по кругу все", $"{round.Distinct().Count()} {round[^1]}", $"{single.Layouts.Count} russian");
+
+var greekFile = Path.Combine(AppSettings.LayoutsDir, "greek.lzu");
+var bulgarianFile = Path.Combine(AppSettings.LayoutsDir, "bulgarian.lzu");
+var greekText = File.ReadAllText(greekFile);
+var bulgarianText = File.ReadAllText(bulgarianFile);
+var oldGreek = greekText.Replace("q = θ (th остаётся τη), ", "").Replace("q = θ", "th = θ");
+var oldBulgarian = bulgarianText.Replace("yo = ьо", "yo = ьо\r\njo = ьо");
+File.WriteAllText(greekFile, oldGreek.Replace("\r\n", "\n"));
+File.WriteAllText(bulgarianFile, oldBulgarian);
+File.Delete(Path.Combine(AppSettings.LayoutsDir, "serbian.lzu"));
+BundledLanguages.Prepare(layoutsDir);
+Check("доставка: старый греческий заменён",(File.ReadAllText(greekFile) == greekText) ? "да" : "нет", "да");
+Check("доставка: старый болгарский заменён",(File.ReadAllText(bulgarianFile) == bulgarianText) ? "да" : "нет", "да");
+Check("доставка: недостающий язык добавлен", Directory.GetFiles(AppSettings.LayoutsDir).Length.ToString(), Directory.GetFiles(layoutsDir, "*.lzu").Length.ToString());
+File.WriteAllText(greekFile, oldGreek + "j = ξ\r\n");
+BundledLanguages.Prepare(layoutsDir);
+Check("доставка: свои правки не тронуты", File.ReadAllText(greekFile), oldGreek + "j = ξ\r\n");
+File.WriteAllText(greekFile, oldGreek);
+using(new FileStream(greekFile, FileMode.Open, FileAccess.Read, FileShare.None)) BundledLanguages.Prepare(layoutsDir);
+Check("доставка: занятый файл пропускается", File.ReadAllText(greekFile), oldGreek);
+
+var ownId =(uint)Environment.ProcessId;
+var ownName = System.Diagnostics.Process.GetCurrentProcess().ProcessName;
+Check("имя программы", single.ProcessName(1, ownId), ownName);
+typeof(Core).GetField("_named", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.SetValue(single,((IntPtr)1, ownId, "closed"));
+Check("имя программы: то же окно не читается заново", single.ProcessName(1, ownId), "closed");
+Check("имя программы: новое окно с тем же номером процесса", single.ProcessName(2, ownId), ownName);
+Directory.Delete(dataDir, true);
+
+var programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+Check("автозапуск от администратора: Program Files",(AdminTask.InProgramFiles(Path.Combine(programFiles, "Typelit", "Typelit.exe"))) ? "да" : "нет", "да");
+Check("автозапуск от администратора: другая папка",(AdminTask.InProgramFiles(@"D:\Typelit\Typelit.exe")) ? "да" : "нет", "нет");
+Check("автозапуск от администратора: похожее имя",(AdminTask.InProgramFiles(programFiles + @"2\Typelit.exe")) ? "да" : "нет", "нет");
+Check("автозапуск от администратора: выход через ..",(AdminTask.InProgramFiles(programFiles + @"\..\Typelit\Typelit.exe")) ? "да" : "нет", "нет");
+
 var srcDir = Path.Combine(layoutsDir, "..", "src", "Typelit");
-var used = Directory.GetFiles(srcDir, "*.cs")
-    .Where(f => !Path.GetFileName(f).StartsWith("L."))
-    .SelectMany(f => Regex.Matches(File.ReadAllText(f), @"L\.[TF]\(""((?:[^""\\]|\\.)*)""").Select(m => m.Groups[1].Value.Replace("\\n", "\n").Replace("\\\"", "\"")))
-    .Distinct().ToList();
-Check("в коде есть тексты интерфейса", used.Count > 50 ? "ok" : used.Count.ToString(), "ok");
+var used = Directory.GetFiles(srcDir, "*.cs").Where(f => !Path.GetFileName(f).StartsWith("L.")).SelectMany(f => Regex.Matches(File.ReadAllText(f), @"L\.[TF]\(""((?:[^""\\]|\\.)*)""").Select(m => m.Groups[1].Value.Replace("\\n", "\n").Replace("\\\"", "\""))).Distinct().ToList();
+Check("в коде есть тексты интерфейса",(used.Count > 50) ? "ok" : used.Count.ToString(), "ok");
+
+/// <summary>
+/// Lists the numbered placeholders in a text in sorted order.
+/// </summary>
+/// <param name="s">Text to search.</param>
+/// <returns>The placeholders, separated by commas.</returns>
 string Holes(string s) => string.Join(",", Regex.Matches(s, @"\{\d+\}").Select(m => m.Value).OrderBy(x => x));
 var langDir = Path.Combine(layoutsDir, "..", "Lang");
 var uiLanguages = L.Load(new[] { langDir });
 Check("файлы языков интерфейса читаются", string.Join(" | ", L.LoadErrors), "");
 Check("все файлы языков интерфейса загружены", uiLanguages.Count.ToString(), Directory.GetFiles(langDir, "*.json").Length.ToString());
 Check("в en.json все тексты", string.Join(" | ", used.Where(k => !System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(langDir, "en.json"))).RootElement.GetProperty("strings").TryGetProperty(k, out _))), "");
-foreach (var (code, table) in uiLanguages.Where(l => l.Code != "en").Select(l => (l.Code, l.Strings)))
-{
-    var missing = used.Where(k => !table.ContainsKey(k)).ToList();
-    Check($"интерфейс {code}: все тексты переведены", string.Join(" | ", missing), "");
-    var unused = table.Keys.Where(k => !used.Contains(k)).ToList();
-    Check($"интерфейс {code}: нет лишних текстов", string.Join(" | ", unused), "");
-    var holes = table.Where(kv => Holes(kv.Key) != Holes(kv.Value)).Select(kv => kv.Key).ToList();
-    Check($"интерфейс {code}: {{0}} {{1}} на месте", string.Join(" | ", holes), "");
+foreach(var(code, table) in uiLanguages.Where(l => l.Code != "en").Select(l =>(l.Code, l.Strings))){
+	var missing = used.Where(k => !table.ContainsKey(k)).ToList();
+	Check($"интерфейс {code}: все тексты переведены", string.Join(" | ", missing), "");
+	var unused = table.Keys.Where(k => !used.Contains(k)).ToList();
+	Check($"интерфейс {code}: нет лишних текстов", string.Join(" | ", unused), "");
+	var holes = table.Where(kv => Holes(kv.Key) != Holes(kv.Value)).Select(kv => kv.Key).ToList();
+	Check($"интерфейс {code}: {{0}} {{1}} на месте", string.Join(" | ", holes), "");
 }
 
 Console.WriteLine($"{passed} passed, {failed} failed");
-return failed == 0 ? 0 : 1;
+return(failed == 0) ? 0 : 1;
+
+namespace Typelit
+{
+	/// <summary>
+	/// Stands in for the window helpers, of which the tests need only the version.
+	/// </summary>
+	static class Ui
+	{
+		public static string Version => "0.0.0";
+	}
+}
