@@ -199,7 +199,7 @@ public sealed class Layout
 	}
 
 	/// <summary>
-	/// Loads a language from an .lzu file. Lines that are not valid rules are skipped, and a missing name or code is derived from the file name or the name.
+	/// Loads a language from an .lzu file. Lines that are not valid rules are skipped, a result may contain spaces, text after // at the end of a rule is ignored, and a missing name or code is derived from the file name or the name.
 	/// </summary>
 	/// <param name="path">Path of the file.</param>
 	/// <returns>The loaded language, ready to use.</returns>
@@ -224,8 +224,10 @@ public sealed class Layout
 			}
 			var parts = line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
 			if(parts.Length < 3 || parts[1] != "=") continue;
-			var rule = new Rule { Source = parts[0], Result = parts[2], Keyboard = section };
-			if(parts.Length >= 5 && parts[3] == "|") rule.EscapeResult = parts[4];
+			var rest = parts.Skip(3).TakeWhile(p => !p.StartsWith("//")).ToList();
+			var rule = new Rule { Source = parts[0], Result = string.Join(' ', rest.TakeWhile(p => p != "|").Prepend(parts[2])), Keyboard = section };
+			var escape = string.Join(' ', rest.SkipWhile(p => p != "|").Skip(1));
+			if(escape.Length > 0) rule.EscapeResult = escape;
 			layout.Rules.Add(rule);
 		}
 		if(string.IsNullOrWhiteSpace(layout.Name)) layout.Name = Path.GetFileNameWithoutExtension(path);

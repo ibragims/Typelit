@@ -149,6 +149,9 @@ Check("F-клавиша годится одна", Hotkey.Parse("F9").ToString(),
 Check("Scroll Lock годится", Hotkey.Parse("Scroll Lock").ToString(), "Scroll Lock");
 Check("сочетание совпадает",(Hotkey.Parse("Ctrl+Alt+K").Matches(0x4B, true, true, false, false)) ? "да" : "нет", "да");
 Check("лишний Shift не совпадает",(Hotkey.Parse("Ctrl+Alt+K").Matches(0x4B, true, true, true, false)) ? "да" : "нет", "нет");
+Check("сочетание с \\: обычная клавиша",(Hotkey.Parse(new Hotkey(true, true, false, false, Keys.OemPipe).ToString()).Matches(0xDC, true, true, false, false)) ? "да" : "нет", "да");
+Check("сочетание с \\: клавиша европейской клавиатуры",(Hotkey.Parse(new Hotkey(true, true, false, false, Keys.OemBackslash).ToString()).Matches(0xE2, true, true, false, false)) ? "да" : "нет", "да");
+Check("сочетание с \\: другая клавиша",(Hotkey.Parse("Ctrl+Alt+\\").Matches(0xDD, true, true, false, false)) ? "да" : "нет", "нет");
 Check("казахский ғ ң ө ұ ү", Type(kz, "aghash zhangbyr oezen wl uej"), "ағаш жаңбыр өзен ұл үй");
 Check("казахский и", Type(kz, "iiyt"), "иыт");
 Check("казахский AZERTY ь", Type(kz.ForKeyboard("AZERTY"), "mat²"), "мать");
@@ -183,6 +186,13 @@ copy.Save(tmp);
 var reloaded = Layout.Load(tmp);
 Check("сохранение: число правил", reloaded.Rules.Count.ToString(), copy.Rules.Count.ToString());
 Check("сохранение: разделы", string.Join(",", reloaded.Rules.Select(r => r.Keyboard).Distinct()), ",AZERTY,QWERTY,QWERTZ");
+File.WriteAllText(tmp, "a = б в\nc = г д | e f\nh = ж // note\ni = |");
+var spaced = Layout.Load(tmp);
+spaced.Save(tmp);
+spaced = Layout.Load(tmp);
+Check("пробел в результате правила", Type(spaced, "a"), "б в");
+Check("пробел в тексте после Escape", Type(spaced, "c\x1b"), "e f");
+Check("пояснение после правила", Type(spaced, "hi"), "ж|");
 File.Delete(tmp);
 
 var dataDir = Path.Combine(Path.GetTempPath(), "typelit-test-" + Guid.NewGuid().ToString("N"));
@@ -213,7 +223,7 @@ Check("настройки заняты: файл цел", AppSettings.Load().Bin
 File.WriteAllText(settingsFile, "{\"Bindings\":{\"a\":");
 Check("настройки повреждены: значения по умолчанию", AppSettings.Load().Bindings.Count.ToString(), "0");
 Check("настройки повреждены: копия .bad", File.ReadAllText(settingsFile + ".bad"), "{\"Bindings\":{\"a\":");
-File.WriteAllText(settingsFile, "{\"Bindings\":null,\"ToggleHotkey\":null,\"ConvertHotkey\":null,\"SwitchHotkey\":null,\"Learned\":null,\"SkippedVersion\":null,\"Exclusions\":null,\"UiLanguage\":null}");
+File.WriteAllText(settingsFile, "{\"Bindings\":null,\"ToggleHotkey\":null,\"ConvertHotkey\":null,\"SwitchHotkey\":null,\"Learned\":null,\"SkippedVersion\":\"3.0.1\",\"Exclusions\":null,\"UiLanguage\":null}");
 stored = AppSettings.Load().Clone();
 Check("настройки с null: значения по умолчанию", $"{stored.Bindings.Count} {stored.ToggleHotkey} {stored.Learned.Count} {stored.Exclusions.Count} {stored.UiLanguage}", "0 Ctrl+Alt+K 0 0 en");
 
@@ -266,6 +276,26 @@ Check("быстрая смена: список запоминается", string
 using var single = new Core(new AppSettings { Bindings = new() { [Native.HklKey(windowsLayout)] = "russian.lzu" } });
 var round = SwitchTimes(single, single.Layouts.Count).Split(' ');
 Check("быстрая смена: один язык - по кругу все", $"{round.Distinct().Count()} {round[^1]}", $"{single.Layouts.Count} russian");
+
+/// <summary>
+/// Presses F9, set as the key that turns transliteration on and off, without listening to the keyboard.
+/// </summary>
+/// <param name="core">Core to use, with a language for the active window.</param>
+/// <param name="messages">Keyboard messages to send for the key.</param>
+/// <returns>Whether transliteration is on after each message, and whether all messages were hidden.</returns>
+string PressF9(Core core, params int[] messages){
+	var method = typeof(Core).GetMethod("HandleKey", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+	bool hidden = true;
+	var seen = new List<string>();
+	foreach(var m in messages){
+		hidden &=(bool)method.Invoke(core, new object[] { m, new Native.KBDLLHOOKSTRUCT { vkCode = 0x78 } })!;
+		seen.Add((core.Enabled) ? "+" : "-");
+	}
+	return string.Concat(seen) + " " + hidden;
+}
+using var holding = new Core(new AppSettings { ToggleHotkey = "F9", Bindings = new() { [Native.HklKey(Native.ForegroundLayout(out _, out _))] = "russian.lzu" } });
+Check("удержание сочетания срабатывает один раз", PressF9(holding, Native.WM_KEYDOWN, Native.WM_KEYDOWN, Native.WM_KEYDOWN, 0x0101), "---- True");
+Check("после отпускания сочетание срабатывает снова", PressF9(holding, Native.WM_KEYDOWN, Native.WM_KEYDOWN, 0x0101), "+++ True");
 
 var greekFile = Path.Combine(AppSettings.LayoutsDir, "greek.lzu");
 var bulgarianFile = Path.Combine(AppSettings.LayoutsDir, "bulgarian.lzu");

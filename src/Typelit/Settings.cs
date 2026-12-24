@@ -19,7 +19,6 @@ public sealed class AppSettings
 	public bool CursorHint { get; set; } = true;
 	public bool SwitchSound { get; set; }
 	public bool CheckUpdates { get; set; } = true;
-	public string SkippedVersion { get; set; } = "";
 	public DateTime LastUpdateCheck { get; set; }
 	public List<string> Exclusions { get; set; } = new();
 	public bool FirstRunDone { get; set; }
@@ -42,7 +41,6 @@ public sealed class AppSettings
 		CursorHint = CursorHint,
 		SwitchSound = SwitchSound,
 		CheckUpdates = CheckUpdates,
-		SkippedVersion = SkippedVersion,
 		LastUpdateCheck = LastUpdateCheck,
 		Exclusions = new(Exclusions),
 		FirstRunDone = FirstRunDone,
@@ -81,7 +79,6 @@ public sealed class AppSettings
 		SwitchHotkey ??= defaults.SwitchHotkey;
 		QuickLanguages = QuickLanguages?.Where(f => !string.IsNullOrWhiteSpace(f)).ToList();
 		Learned =(Learned ?? new()).GroupBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.SelectMany(kv => kv.Value ?? new()).Where(w => !string.IsNullOrWhiteSpace(w)).Distinct(StringComparer.OrdinalIgnoreCase).ToList(), StringComparer.OrdinalIgnoreCase);
-		SkippedVersion ??= defaults.SkippedVersion;
 		Exclusions =(Exclusions ?? new()).Where(e => !string.IsNullOrWhiteSpace(e)).ToList();
 		UiLanguage ??= defaults.UiLanguage;
 	}

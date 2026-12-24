@@ -16,15 +16,19 @@ final class Languages {
         baseDir = support.appendingPathComponent("Typelit", isDirectory: true)
         userDir = baseDir.appendingPathComponent("Layouts", isDirectory: true)
         try? FileManager.default.createDirectory(at: userDir, withIntermediateDirectories: true)
-        copyMissing()
+        prepareBundled()
     }
 
-    private func copyMissing() {
+    /// Copies the bundled languages that the user does not have yet to the languages folder and replaces the ones that are unchanged copies of an older release. A file that the user has edited is left alone.
+    private func prepareBundled() {
         guard let bundled = Bundle.main.resourceURL?.appendingPathComponent("Layouts"),
               let files = try? FileManager.default.contentsOfDirectory(at: bundled, includingPropertiesForKeys: nil) else { return }
         for f in files where f.pathExtension == "lzu" {
             let dest = userDir.appendingPathComponent(f.lastPathComponent)
-            if !FileManager.default.fileExists(atPath: dest.path) { try? FileManager.default.copyItem(at: f, to: dest) }
+            if FileManager.default.fileExists(atPath: dest.path) {
+                guard let current = try? String(contentsOf: dest, encoding: .utf8), BundledLanguages.isOutdated(current) else { continue }
+            }
+            try? Data(contentsOf: f).write(to: dest, options: .atomic)
         }
     }
 
@@ -39,7 +43,7 @@ final class Languages {
         guard id.hasPrefix(Languages.modePrefix) else { return nil }
         let file = String(id.dropFirst(Languages.modePrefix.count)) + ".lzu"
         if let l = cache[file] { return l }
-        copyMissing()
+        prepareBundled()
         let user = userDir.appendingPathComponent(file).path
         let bundled = Bundle.main.resourceURL?.appendingPathComponent("Layouts").appendingPathComponent(file).path
         let path = FileManager.default.fileExists(atPath: user) ? user : bundled

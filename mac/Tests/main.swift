@@ -138,6 +138,22 @@ check("другая клавиатура = QWERTY", type(ru.forKeyboard(""), "ma
 check("буквы общие для всех", type(ruAz, "zhuk") + type(ruQz, "zhuk"), "жукжук")
 check("шпаргалка AZERTY без '", ruAz.effectiveRules.contains { $0.source == "'" } ? "есть" : "нет", "нет")
 
+let spacedPath = NSTemporaryDirectory() + "typelit-test-\(ProcessInfo.processInfo.processIdentifier).lzu"
+try! "a = б в\nc = г д | e f\nh = ж // note\ni = |".write(toFile: spacedPath, atomically: true, encoding: .utf8)
+let spaced = Layout.load(spacedPath)!
+try? FileManager.default.removeItem(atPath: spacedPath)
+check("пробел в результате правила", type(spaced, "a"), "б в")
+check("пробел в тексте после Escape", type(spaced, "c\u{1b}"), "e f")
+check("пояснение после правила", type(spaced, "hi"), "ж|")
+
+let greekText = try! String(contentsOfFile: el.filePath, encoding: .utf8)
+let bulgarianText = try! String(contentsOfFile: bg.filePath, encoding: .utf8)
+let oldGreek = greekText.replacingOccurrences(of: "q = θ (th остаётся τη), ", with: "").replacingOccurrences(of: "q = θ", with: "th = θ")
+let oldBulgarian = bulgarianText.replacingOccurrences(of: "yo = ьо", with: "yo = ьо\r\njo = ьо")
+check("доставка: старые версии узнаны", "\(BundledLanguages.isOutdated(oldGreek)) \(BundledLanguages.isOutdated(oldBulgarian))", "true true")
+check("доставка: новые версии не трогаются", "\(BundledLanguages.isOutdated(greekText)) \(BundledLanguages.isOutdated(bulgarianText))", "false false")
+check("доставка: свои правки не тронуты", String(BundledLanguages.isOutdated(oldGreek + "j = ξ\r\n")), "false")
+
 var learnedWords: [String] = []
 check("Escape разделяет dj", type(sr, "odj\u{1b}ek", learnedOut: { learnedWords.append($0) }), "одјек")
 check("Escape запоминает слово", learnedWords.joined(separator: ","), "odj")

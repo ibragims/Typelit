@@ -80,7 +80,7 @@ sealed class TrayApp : ApplicationContext
 			var s = _core.Settings;
 			s.LastUpdateCheck = DateTime.Now;
 			s.Save();
-			if(r == null || !Updates.IsNewer(r.Version) || r.Version == s.SkippedVersion) return;
+			if(r == null || !Updates.IsNewer(r.Version)) return;
 			_updateUrl = r.Url;
 			ShowBalloon(L.F("Typelit {0} is available. Click here to open the download page.", r.Version));
 		}
@@ -140,19 +140,19 @@ sealed class TrayApp : ApplicationContext
 	}
 
 	/// <summary>
-	/// Replaces the settings window with a new one at the same place.
+	/// Replaces the settings window with a new one at the same place, which stays maximized or minimized.
 	/// </summary>
 	/// <param name="old">Window to replace.</param>
 	/// <param name="page">Page to show.</param>
 	void ReopenSettings(SettingsForm old, int page){
-		var bounds = old.Bounds;
-		var maximized = old.WindowState == FormWindowState.Maximized;
+		var state = old.WindowState;
+		var bounds =(state == FormWindowState.Normal) ? old.Bounds : old.RestoreBounds;
 		old.Close();
 		ShowSettings(page);
 		if(_settingsForm == null) return;
 		_settingsForm.StartPosition = FormStartPosition.Manual;
 		_settingsForm.Bounds = bounds;
-		if(maximized) _settingsForm.WindowState = FormWindowState.Maximized;
+		_settingsForm.WindowState = state;
 	}
 
 	/// <summary>
@@ -175,7 +175,7 @@ sealed class TrayApp : ApplicationContext
 		_lastFg = fg;
 		if(st.Key == _shownKey) return;
 		_shownKey = st.Key;
-		_tray.Icon = GetIcon((st.Key.StartsWith("on:")) ? "on" : st.Key, Ui.Logo, st.Color);
+		_tray.Icon = GetIcon((st.Key.StartsWith("on:")) ? "on" : st.Key, st.Color);
 		var tip = st.Tooltip;
 		_tray.Text =(tip.Length > 63) ? tip[..63] : tip;
 	}
@@ -184,25 +184,23 @@ sealed class TrayApp : ApplicationContext
 	/// Returns the tray icon for a status and remembers it.
 	/// </summary>
 	/// <param name="key">Identifier of the status.</param>
-	/// <param name="label">Letter to draw when there is no ready icon.</param>
 	/// <param name="back">Colour of the status.</param>
 	/// <returns>The shared icon.</returns>
-	Icon GetIcon(string key, string label, Color back){
+	Icon GetIcon(string key, Color back){
 		if(_icons.TryGetValue(key, out var ic)) return ic;
 		int size = SystemInformation.SmallIconSize.Width;
-		ic =((label == Ui.Logo && Brand.NameOf(back) is { } name) ? Brand.TrayIcon(name, size) : null) ?? MakeIcon(label, back, size);
+		ic =((Brand.NameOf(back) is { } name) ? Brand.TrayIcon(name, size) : null) ?? MakeIcon(back, size);
 		_icons[key] = ic;
 		return ic;
 	}
 
 	/// <summary>
-	/// Draws an icon with a letter on a rounded square.
+	/// Draws an icon with the letter of Typelit on a rounded square.
 	/// </summary>
-	/// <param name="label">Text to draw.</param>
 	/// <param name="back">Colour of the square.</param>
 	/// <param name="size">Width and height in pixels.</param>
 	/// <returns>A new icon.</returns>
-	public static Icon MakeIcon(string label, Color back, int size){
+	public static Icon MakeIcon(Color back, int size){
 		using var bmp = new Bitmap(size, size);
 		using(var g = Graphics.FromImage(bmp)){
 			g.SmoothingMode = SmoothingMode.AntiAlias;
@@ -211,10 +209,9 @@ sealed class TrayApp : ApplicationContext
 			using var path = RoundedRect(new RectangleF(0, 0, size - 1, size - 1), size / 5f);
 			using var brush = new SolidBrush(back);
 			g.FillPath(brush, path);
-			float fontSize =(label.Length > 1) ? size * 0.42f : size * 0.6f;
-			using var font = new Font("Segoe UI", fontSize, FontStyle.Bold, GraphicsUnit.Pixel);
+			using var font = new Font("Segoe UI", size * 0.6f, FontStyle.Bold, GraphicsUnit.Pixel);
 			using var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-			g.DrawString(label, font, Brushes.White, new RectangleF(0, 1, size, size), sf);
+			g.DrawString(Ui.Logo, font, Brushes.White, new RectangleF(0, 1, size, size), sf);
 		}
 		var h = bmp.GetHicon();
 		try

@@ -152,7 +152,7 @@ static class Ui
 	static Icon? _appIcon;
 	public const string Logo = "T";
 
-	public static Icon AppIcon => _appIcon ??= Brand.Icon(Brand.AppName) ?? TrayApp.MakeIcon(Logo, Blue, 32);
+	public static Icon AppIcon => _appIcon ??= Brand.Icon(Brand.AppName) ?? TrayApp.MakeIcon(Blue, 32);
 
 	/// <summary>
 	/// Creates the outline of a rectangle with rounded corners.
@@ -244,15 +244,15 @@ static class Ui
 		TextRenderer.MeasureText(text, font, new Size(int.MaxValue, int.MaxValue), TextFormatFlags.SingleLine | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix).Width;
 
 	/// <summary>
-	/// Sets the Windows 11 look of a window. Versions of Windows that do not know it ignore this.
+	/// Gives a window the Windows 11 look with rounded corners. Versions of Windows that do not know it ignore this.
 	/// </summary>
 	/// <param name="f">Window to change.</param>
 	/// <param name="caption">Colour of the title bar, or null for the default one.</param>
-	/// <param name="round">Whether the window gets rounded corners.</param>
-	public static void Style(Form f, Color? caption = null, bool round = true){
+	public static void Style(Form f, Color? caption = null){
 		try
 		{
-			if(round){ int v = 2; Native.DwmSetWindowAttribute(f.Handle, 33, ref v, 4); }
+			int corners = 2;
+			Native.DwmSetWindowAttribute(f.Handle, 33, ref corners, 4);
 			if(Dark){ int v = 1; Native.DwmSetWindowAttribute(f.Handle, 20, ref v, 4); }
 			if(caption is { } c){ int v = c.R |(c.G << 8) |(c.B << 16); Native.DwmSetWindowAttribute(f.Handle, 35, ref v, 4); }
 		}
@@ -610,7 +610,7 @@ class ToggleSwitch : Control
 /// <summary>
 /// Looks that a button can have.
 /// </summary>
-enum ButtonKind { Primary, Secondary, Ghost, Nav, Chip, Tile, Link }
+enum ButtonKind { Primary, Secondary, Ghost, Nav, Link }
 
 /// <summary>
 /// Button in the style of Typelit.
@@ -620,7 +620,6 @@ class UiButton : Control, IButtonControl
 	bool _hover, _down, _selected;
 	public ButtonKind Kind { get; }
 	public Ui.IconPainter? Icon { get; set; }
-	public Color DotColor { get; set; } = Ui.Accent;
 	public DialogResult DialogResult { get; set; }
 
 	/// <summary>
@@ -633,19 +632,19 @@ class UiButton : Control, IButtonControl
 		SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.SupportsTransparentBackColor | ControlStyles.Selectable | ControlStyles.ResizeRedraw, true);
 		BackColor = Color.Transparent;
 		Kind = kind; Text = text; Icon = icon;
-		Font =(kind is ButtonKind.Primary or ButtonKind.Link) ? Ui.F(9.5f, true) : (kind == ButtonKind.Tile) ? Ui.F(9f) : Ui.F(9.5f);
+		Font =(kind is ButtonKind.Primary or ButtonKind.Link) ? Ui.F(9.5f, true) : Ui.F(9.5f);
 		Cursor = Cursors.Hand;
 		TabStop = true;
 		AccessibleRole = AccessibleRole.PushButton;
 		AccessibleName = text;
-		Height = kind switch { ButtonKind.Nav => Ui.S(40), ButtonKind.Tile => Ui.S(58), ButtonKind.Chip => Ui.S(38), _ => Ui.S(36) };
+		Height = Ui.S((kind == ButtonKind.Nav) ? 40 : 36);
 		FitWidth();
 	}
 
 	public bool Selected
 	{
 		get => _selected;
-		set { _selected = value; Font =(Kind is ButtonKind.Nav or ButtonKind.Chip) ? Ui.F((Kind == ButtonKind.Chip) ? 9.5f : 10f, value) : Font; Invalidate(); }
+		set { _selected = value; Font =(Kind == ButtonKind.Nav) ? Ui.F(10f, value) : Font; Invalidate(); }
 	}
 
 	/// <summary>
@@ -654,7 +653,7 @@ class UiButton : Control, IButtonControl
 	public void FitWidth(){
 		int w = Ui.TextWidth(Text, Font) + Ui.S((Kind == ButtonKind.Link) ? 4 : 28);
 		if(Icon != null && Kind is ButtonKind.Primary or ButtonKind.Secondary or ButtonKind.Ghost) w += Ui.S(22);
-		Width =(Kind == ButtonKind.Tile) ? Ui.S(140) : w;
+		Width = w;
 	}
 
 	/// <summary>
@@ -756,12 +755,6 @@ class UiButton : Control, IButtonControl
 				else if(_hover) Ui.FillRound(g, r, rad, Ui.Hover);
 				if(_selected) fg = Ui.Accent;
 				break;
-			case ButtonKind.Chip:
-				Ui.FillRound(g, r, rad,(_selected) ? Ui.AccentSoft : (_hover) ? Ui.SurfaceHover : Ui.Surface,(_selected) ? Ui.Accent : Ui.Border);
-				break;
-			case ButtonKind.Tile:
-				Ui.FillRound(g, r, Ui.S(10),(_down) ? Ui.Hover : (_hover) ? Ui.SurfaceHover : Ui.Surface, Ui.Border);
-				break;
 		}
 
 		int pad = Ui.S(12), icon = Ui.S(18);
@@ -770,18 +763,6 @@ class UiButton : Control, IButtonControl
 			Icon?.Invoke(g, new RectangleF(pad,(Height - icon) / 2f, icon, icon), fg);
 			text = new Rectangle(pad + icon + Ui.S(12), 0, Width - pad * 2 - icon - Ui.S(12), Height);
 			Ui.DrawText(g, Text, Font, text, fg);
-		}
-		else if(Kind == ButtonKind.Chip){
-			int d = Ui.S(8);
-			using(var b = new SolidBrush((_selected) ? DotColor : Ui.Dot)){
-				g.SmoothingMode = SmoothingMode.AntiAlias;
-				g.FillEllipse(b, Ui.S(10),(Height - d) / 2f, d, d);
-			}
-			Ui.DrawText(g, Text, Font, new Rectangle(Ui.S(26), 0, Width - Ui.S(32), Height), fg);
-		}
-		else if(Kind == ButtonKind.Tile){
-			Icon?.Invoke(g, new RectangleF((Width - icon) / 2f, Ui.S(9), icon, icon), fg);
-			Ui.DrawText(g, Text, Font, new Rectangle(0, Ui.S(31), Width, Ui.S(20)), fg, center: true);
 		}
 		else
 		{

@@ -27,7 +27,6 @@ static class SettingsTransfer
 	/// <param name="settings">Settings to export.</param>
 	public static void Export(string path, AppSettings settings){
 		var package = new Package { Version = Ui.Version, Settings = settings.Clone() };
-		package.Settings.SkippedVersion = "";
 		if(Directory.Exists(AppSettings.LayoutsDir))
 			foreach(var f in Directory.GetFiles(AppSettings.LayoutsDir, "*.lzu"))
 				package.Languages[Path.GetFileName(f)] = File.ReadAllText(f);

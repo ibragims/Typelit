@@ -14,7 +14,7 @@ public readonly record struct Hotkey(bool Ctrl, bool Alt, bool Shift, bool Win, 
 	public bool IsSet => Key != Keys.None;
 
 	/// <summary>
-	/// Tells whether a key press is exactly this combination.
+	/// Tells whether a key press is exactly this combination. Both keys that can carry the backslash count as the same key.
 	/// </summary>
 	/// <param name="vk">Virtual key code of the pressed key.</param>
 	/// <param name="ctrl">Whether Ctrl is held.</param>
@@ -23,7 +23,14 @@ public readonly record struct Hotkey(bool Ctrl, bool Alt, bool Shift, bool Win, 
 	/// <param name="win">Whether the Windows key is held.</param>
 	/// <returns>True when the combination is set and the press matches it.</returns>
 	public bool Matches(uint vk, bool ctrl, bool alt, bool shift, bool win) =>
-		IsSet &&(uint)Key == vk && Ctrl == ctrl && Alt == alt && Shift == shift && Win == win;
+		IsSet && OneBackslash(Key) == OneBackslash((Keys)vk) && Ctrl == ctrl && Alt == alt && Shift == shift && Win == win;
+
+	/// <summary>
+	/// Replaces the additional backslash key of European keyboards with the ordinary one, because both have the same name in the settings.
+	/// </summary>
+	/// <param name="k">Key to replace.</param>
+	/// <returns>The ordinary backslash key for either of them, otherwise the same key.</returns>
+	static Keys OneBackslash(Keys k) =>(k == Keys.OemBackslash) ? Keys.OemPipe : k;
 
 	/// <summary>
 	/// Tells whether a key only modifies other keys.
@@ -124,7 +131,7 @@ public readonly record struct Hotkey(bool Ctrl, bool Alt, bool Shift, bool Win, 
 			"," => Keys.Oemcomma,
 			"." => Keys.OemPeriod,
 			"/" => Keys.OemQuestion,
-			"\\" => Keys.OemBackslash,
+			"\\" => Keys.OemPipe,
 			_ => Keys.None,
 		};
 		if(symbol != Keys.None) return symbol;

@@ -877,7 +877,7 @@ sealed class SettingsForm : Form
 		buttons.Controls.Add(forget);
 		if(Updates.Enabled){
 			var check = new UiButton(L.T("Check now"), ButtonKind.Secondary);
-			check.Click += async(_, _) => await Updates.CheckAsync(this, true);
+			check.Click += async(_, _) => await Updates.CheckAsync(this);
 			buttons.Controls.Add(check);
 		}
 		page.Controls.Add(buttons);

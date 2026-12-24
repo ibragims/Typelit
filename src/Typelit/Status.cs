@@ -8,10 +8,9 @@ namespace Typelit;
 /// <param name="Title">Main text.</param>
 /// <param name="Subtitle">Explanation under the main text.</param>
 /// <param name="Layout">Language in use, or null for normal typing.</param>
-/// <param name="Hkl">Windows layout of the window.</param>
-/// <param name="LayoutName">Name of that Windows layout.</param>
+/// <param name="LayoutName">Name of the Windows layout of the window.</param>
 /// <param name="Keyboard">Keyboard kind, or an empty string when it is unknown.</param>
-sealed record Status(string Key, Color Color, string Title, string Subtitle, Layout? Layout, IntPtr Hkl, string LayoutName, string Keyboard){
+sealed record Status(string Key, Color Color, string Title, string Subtitle, Layout? Layout, string LayoutName, string Keyboard){
 	/// <summary>
 	/// Describes the current status.
 	/// </summary>
@@ -28,12 +27,12 @@ sealed record Status(string Key, Color Color, string Title, string Subtitle, Lay
 		var where = name +((kb.Length > 0) ? " · " + kb : "");
 
 		if(excluded)
-			return new("excl", Ui.Orange, L.T("Excluded app"), L.F("{0}.exe: Typelit stays silent here", core.LastWindowProcess), layout, hkl, name, kb);
+			return new("excl", Ui.Orange, L.T("Excluded app"), L.F("{0}.exe: Typelit stays silent here", core.LastWindowProcess), layout, name, kb);
 		if(layout == null)
-			return new("none", Ui.Blue, L.T("Normal typing"), where, null, hkl, name, kb);
+			return new("none", Ui.Blue, L.T("Normal typing"), where, null, name, kb);
 		if(!core.Enabled)
-			return new("off", Ui.Grey, L.T("Transliteration off"), L.F("{0}: turn on", core.Toggle.ToString()), layout, hkl, name, kb);
-		return new("on:" + layout.FileName + kb, Ui.Accent, L.T("Transliteration on"), layout.Name + " · " + name, layout, hkl, name, kb);
+			return new("off", Ui.Grey, L.T("Transliteration off"), L.F("{0}: turn on", core.Toggle.ToString()), layout, name, kb);
+		return new("on:" + layout.FileName + kb, Ui.Accent, L.T("Transliteration on"), layout.Name + " · " + name, layout, name, kb);
 	}
 
 	/// <summary>

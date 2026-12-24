@@ -49,21 +49,20 @@ static class Updates
 		Version.TryParse(version, out var v) && Version.TryParse(Ui.Version, out var mine) && v > mine;
 
 	/// <summary>
-	/// Looks for a new version and offers to open its download page.
+	/// Looks for a new version and offers to open its download page. Failures and the lack of a new version are shown as well.
 	/// </summary>
 	/// <param name="owner">Window that the messages belong to.</param>
-	/// <param name="manual">Whether the user asked for the check and also wants to hear about failures and that there is nothing new.</param>
 	/// <returns>A task that completes when the check is done and its messages are closed.</returns>
-	public static async Task CheckAsync(IWin32Window owner, bool manual){
+	public static async Task CheckAsync(IWin32Window owner){
 		Release? r;
 		try { r = await LatestAsync(); }
 		catch(Exception ex){
 			Log.Error("update check", ex);
-			if(manual) MessageBox.Show(owner, L.F("Could not check for updates: {0}", ex.Message), "Typelit");
+			MessageBox.Show(owner, L.F("Could not check for updates: {0}", ex.Message), "Typelit");
 			return;
 		}
 		if(r == null || !IsNewer(r.Version)){
-			if(manual) MessageBox.Show(owner, L.F("You have the latest version ({0}).", Ui.Version), "Typelit");
+			MessageBox.Show(owner, L.F("You have the latest version ({0}).", Ui.Version), "Typelit");
 			return;
 		}
 		if(MessageBox.Show(owner, L.F("Typelit {0} is available. Open the download page?", r.Version), "Typelit", MessageBoxButtons.YesNo) == DialogResult.Yes)

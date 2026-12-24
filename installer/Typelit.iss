@@ -243,7 +243,8 @@ Filename: "{app}\{#AppExe}"; Parameters: "--admin-task off"; Flags: runhidden wa
 
 [Code]
 const
-  DotNetUrl = 'https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe';
+  DotNetUrl = 'https://download.microsoft.com/download/91e2a7be-db21-4df0-be3e-56aa8b96af02/5fe82fec-2fb4-4a85-871a-859550d33f4c/windowsdesktop-runtime-10.0.16-win-x64.exe';
+  DotNetSha256 = 'cb64d47d25e65b95d9a33acacabc8742bf432db2cc687e0642765566fc3a3fd3';
   DotNetFile = 'windowsdesktop-runtime-10-win-x64.exe';
 
 var
@@ -273,7 +274,7 @@ begin
   Result := True;
   if (CurPageID <> wpReady) or DotNetInstalled then exit;
   DownloadPage.Clear;
-  DownloadPage.Add(DotNetUrl, DotNetFile, '');
+  DownloadPage.Add(DotNetUrl, DotNetFile, DotNetSha256);
   DownloadPage.Show;
   try
     try

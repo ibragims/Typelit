@@ -175,6 +175,10 @@ final class Layout {
         return result
     }
 
+    /// Loads a language from an .lzu file. Lines that are not valid rules are skipped, a result may contain spaces, and text after // at the end of a rule is ignored.
+    ///
+    /// - Parameter path: Path of the file.
+    /// - Returns: The loaded language, or nil when the file cannot be read.
     static func load(_ path: String) -> Layout? {
         guard var text = try? String(contentsOfFile: path, encoding: .utf8) else { return nil }
         if text.hasPrefix("\u{FEFF}") { text.removeFirst() }
@@ -201,8 +205,10 @@ final class Layout {
             }
             let parts = line.split(whereSeparator: { $0.isWhitespace }).map(String.init)
             if parts.count < 3 || parts[1] != "=" { continue }
-            let escape = parts.count >= 5 && parts[3] == "|" ? parts[4] : nil
-            layout.rules.append(Rule(source: parts[0], result: parts[2], escapeResult: escape, keyboard: section))
+            let rest = parts[3...].prefix { !$0.hasPrefix("//") }
+            let result = ([parts[2]] + rest.prefix { $0 != "|" }).joined(separator: " ")
+            let escape = rest.drop { $0 != "|" }.dropFirst().joined(separator: " ")
+            layout.rules.append(Rule(source: parts[0], result: result, escapeResult: (escape.isEmpty) ? nil : escape, keyboard: section))
         }
         if layout.name.trimmingCharacters(in: .whitespaces).isEmpty {
             layout.name = ((path as NSString).lastPathComponent as NSString).deletingPathExtension

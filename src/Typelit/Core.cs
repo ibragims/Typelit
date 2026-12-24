@@ -25,6 +25,7 @@ sealed class Core : IDisposable
 
 	bool _lshift, _rshift, _lctrl, _rctrl, _lalt, _ralt, _lwin, _rwin, _caps;
 	readonly HashSet<uint> _swallowedUps = new();
+	uint _heldHotkey;
 
 	IntPtr _lastHwnd;
 	bool _lastExcluded;
@@ -67,8 +68,6 @@ sealed class Core : IDisposable
 	Hotkey _toggle, _convert, _switch;
 
 	public Hotkey Toggle => _toggle;
-	public Hotkey Convert => _convert;
-	public Hotkey Switch => _switch;
 
 	/// <summary>
 	/// Switches to new settings at once.
@@ -305,7 +304,7 @@ sealed class Core : IDisposable
 	}
 
 	/// <summary>
-	/// Decides what to do with a key press: follows the modifier keys, runs the key combinations and passes characters to the engine.
+	/// Decides what to do with a key press: follows the modifier keys, runs the key combinations and passes characters to the engine. A combination runs once, however long its key is held.
 	/// </summary>
 	/// <param name="msg">Keyboard message.</param>
 	/// <param name="k">Event data.</param>
@@ -314,6 +313,8 @@ sealed class Core : IDisposable
 		if(k.dwExtraInfo == OurMarker) return false;
 		bool down = msg is WM_KEYDOWN or WM_SYSKEYDOWN;
 		uint vk = k.vkCode;
+		if(down && vk == _heldHotkey) return true;
+		if(down || vk == _heldHotkey) _heldHotkey = 0;
 
 		switch(vk){
 			case VK_LSHIFT: _lshift = down; return false;
@@ -347,17 +348,17 @@ sealed class Core : IDisposable
 		LastActiveLayout = layout;
 
 		if(!altGr && _convert.Matches(vk, ctrl, alt, shift, win)){
-			_swallowedUps.Add(vk);
+			HoldHotkey(vk);
 			ConvertSelectionRequested?.Invoke();
 			return true;
 		}
 		if(!altGr && _toggle.Matches(vk, ctrl, alt, shift, win)){
-			_swallowedUps.Add(vk);
+			HoldHotkey(vk);
 			SetEnabled(!Enabled);
 			return true;
 		}
 		if(!altGr && _switch.Matches(vk, ctrl, alt, shift, win)){
-			_swallowedUps.Add(vk);
+			HoldHotkey(vk);
 			SwitchLanguage(hkl);
 			return true;
 		}
@@ -377,6 +378,15 @@ sealed class Core : IDisposable
 		var ch = CharFor(vk, k.scanCode, shift, hkl);
 		if(ch == null){ ResetEngine(); return false; }
 		return Apply(_engine.OnChar(ch.Value, _caps), vk);
+	}
+
+	/// <summary>
+	/// Remembers the main key of a combination that has just run, so that its repeats and its release stay hidden.
+	/// </summary>
+	/// <param name="vk">Virtual key code of the key.</param>
+	void HoldHotkey(uint vk){
+		_heldHotkey = vk;
+		_swallowedUps.Add(vk);
 	}
 
 	/// <summary>
