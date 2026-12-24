@@ -6,7 +6,7 @@ namespace Typelit;
 
 static class Updates
 {
-    public const string Repo = "";
+    public const string Repo = "ibragims/Typelit";
 
     public static bool Enabled => Repo.Length > 0;
 

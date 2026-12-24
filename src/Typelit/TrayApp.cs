@@ -45,18 +45,28 @@ sealed class TrayApp : ApplicationContext
 
         _tray.BalloonTipClicked += (_, _) => { if (_updateUrl != null) Updates.Open(_updateUrl); };
         _tray.BalloonTipClosed += (_, _) => _updateUrl = null;
-        if (Updates.Enabled) _ui.BeginInvoke(async () => { await Task.Delay(30000); await AutoCheckUpdates(); });
+        if (Updates.Enabled) _ui.BeginInvoke(WatchUpdates);
     }
 
     string? _updateUrl;
 
+    async void WatchUpdates()
+    {
+        await Task.Delay(TimeSpan.FromSeconds(30));
+        while (!_ui.IsDisposed)
+        {
+            await AutoCheckUpdates();
+            await Task.Delay(TimeSpan.FromHours(1));
+        }
+    }
+
     async Task AutoCheckUpdates()
     {
-        var s = _core.Settings;
-        if (!s.CheckUpdates || DateTime.Now - s.LastUpdateCheck < TimeSpan.FromDays(1)) return;
+        if (!_core.Settings.CheckUpdates || DateTime.Now - _core.Settings.LastUpdateCheck < TimeSpan.FromDays(1)) return;
         try
         {
             var r = await Updates.LatestAsync();
+            var s = _core.Settings;
             s.LastUpdateCheck = DateTime.Now;
             s.Save();
             if (r == null || !Updates.IsNewer(r.Version) || r.Version == s.SkippedVersion) return;
