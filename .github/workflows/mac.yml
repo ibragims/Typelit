@@ -24,5 +24,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Typelit-mac
-          path: dist/Typelit-mac-*.zip
+          path: dist/Typelit-mac-*
           retention-days: 30
+
+      - name: Check installer
+        run: |
+          printf '<plist version="1.0"><array><dict><key>choiceIdentifier</key><string>chechen-ingush</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>1</integer></dict></array></plist>' > "$RUNNER_TEMP/choices.xml"
+          installer -pkg dist/Typelit-mac-*.pkg -target CurrentUserHomeDirectory -applyChoiceChangesXML "$RUNNER_TEMP/choices.xml"
+          diff -r mac/build/Typelit.app "$HOME/Library/Input Methods/Typelit.app"
+          codesign --verify --deep --strict "$HOME/Library/Input Methods/Typelit.app"
+          grep -E 'Typelit registered|Register failed|Enabled |Could not enable' /var/log/install.log
+          grep -q 'Typelit registered' /var/log/install.log

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+	<title>Typelit</title>
+	<options customize="always" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+	<domains enable_anywhere="false" enable_currentUserHome="true" enable_localSystem="false"/>
+	<volume-check>
+		<allowed-os-versions>
+			<os-version min="11.0"/>
+		</allowed-os-versions>
+	</volume-check>
+	<welcome file="welcome.html" mime-type="text/html"/>
+	<conclusion file="conclusion.html" mime-type="text/html"/>
+	<choices-outline>
+		<line choice="app"/>
+		<line choice="russian"/>
+		<line choice="chechen-ingush"/>
+		<line choice="armenian"/>
+		<line choice="belarusian"/>
+		<line choice="bulgarian"/>
+		<line choice="georgian"/>
+		<line choice="greek"/>
+		<line choice="kazakh"/>
+		<line choice="serbian"/>
+		<line choice="ukrainian"/>
+	</choices-outline>
+	<choice id="app" title="Typelit" start_enabled="false" start_selected="true">
+		<pkg-ref id="com.ibragims.pkg.Typelit"/>
+	</choice>
+	<choice id="russian" title="Русский" start_selected="true">
+		<pkg-ref id="com.ibragims.pkg.Typelit.russian"/>
+	</choice>
+	<choice id="chechen-ingush" title="ГӀалгӀай / Нохчийн" start_selected="false">
+		<pkg-ref id="com.ibragims.pkg.Typelit.chechen-ingush"/>
+	</choice>
+	<choice id="armenian" title="Հայերեն" start_selected="false">
+		<pkg-ref id="com.ibragims.pkg.Typelit.armenian"/>
+	</choice>
+	<choice id="belarusian" title="Беларуская" start_selected="false">
+		<pkg-ref id="com.ibragims.pkg.Typelit.belarusian"/>
+	</choice>
+	<choice id="bulgarian" title="Български" start_selected="false">
+		<pkg-ref id="com.ibragims.pkg.Typelit.bulgarian"/>
+	</choice>
+	<choice id="georgian" title="ქართული" start_selected="false">
+		<pkg-ref id="com.ibragims.pkg.Typelit.georgian"/>
+	</choice>
+	<choice id="greek" title="Ελληνικά" start_selected="false">
+		<pkg-ref id="com.ibragims.pkg.Typelit.greek"/>
+	</choice>
+	<choice id="kazakh" title="Қазақша" start_selected="false">
+		<pkg-ref id="com.ibragims.pkg.Typelit.kazakh"/>
+	</choice>
+	<choice id="serbian" title="Српски" start_selected="false">
+		<pkg-ref id="com.ibragims.pkg.Typelit.serbian"/>
+	</choice>
+	<choice id="ukrainian" title="Українська" start_selected="false">
+		<pkg-ref id="com.ibragims.pkg.Typelit.ukrainian"/>
+	</choice>
+	<pkg-ref id="com.ibragims.pkg.Typelit">Typelit.pkg</pkg-ref>
+	<pkg-ref id="com.ibragims.pkg.Typelit.russian">russian.pkg</pkg-ref>
+	<pkg-ref id="com.ibragims.pkg.Typelit.chechen-ingush">chechen-ingush.pkg</pkg-ref>
+	<pkg-ref id="com.ibragims.pkg.Typelit.armenian">armenian.pkg</pkg-ref>
+	<pkg-ref id="com.ibragims.pkg.Typelit.belarusian">belarusian.pkg</pkg-ref>
+	<pkg-ref id="com.ibragims.pkg.Typelit.bulgarian">bulgarian.pkg</pkg-ref>
+	<pkg-ref id="com.ibragims.pkg.Typelit.georgian">georgian.pkg</pkg-ref>
+	<pkg-ref id="com.ibragims.pkg.Typelit.greek">greek.pkg</pkg-ref>
+	<pkg-ref id="com.ibragims.pkg.Typelit.kazakh">kazakh.pkg</pkg-ref>
+	<pkg-ref id="com.ibragims.pkg.Typelit.serbian">serbian.pkg</pkg-ref>
+	<pkg-ref id="com.ibragims.pkg.Typelit.ukrainian">ukrainian.pkg</pkg-ref>
+</installer-gui-script>

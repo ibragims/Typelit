@@ -39,3 +39,26 @@ rm -f "$ZIP"
 ditto -c -k --keepParent "$APP" "$ZIP"
 echo "App: mac/$APP"
 echo "Zip: dist/Typelit-mac-$VERSION.zip"
+
+echo "== Installer"
+PKGS="$OUT/pkgs"
+SCRIPTS="$OUT/scripts"
+PKG="$ROOT/dist/Typelit-mac-$VERSION.pkg"
+mkdir -p "$PKGS" "$SCRIPTS/app" "$OUT/pkgroot"
+cp -R "$APP" "$OUT/pkgroot/"
+install -m 755 Installer/preinstall.sh "$SCRIPTS/app/preinstall"
+install -m 755 Installer/postinstall.sh "$SCRIPTS/app/postinstall"
+pkgbuild --analyze --root "$OUT/pkgroot" "$OUT/component.plist"
+plutil -replace 0.BundleIsRelocatable -bool NO "$OUT/component.plist"
+pkgbuild --root "$OUT/pkgroot" --component-plist "$OUT/component.plist" --install-location "/Library/Input Methods" --scripts "$SCRIPTS/app" --identifier com.ibragims.pkg.Typelit --version "$VERSION" "$PKGS/Typelit.pkg"
+for file in "$ROOT"/Layouts/*.lzu; do
+	name=$(basename "$file" .lzu)
+	grep -q ">$name.pkg<" Installer/distribution.xml
+	mkdir -p "$SCRIPTS/$name"
+	install -m 755 Installer/postinstall.sh "$SCRIPTS/$name/postinstall"
+	printf '%s' "$name" > "$SCRIPTS/$name/language"
+	pkgbuild --nopayload --scripts "$SCRIPTS/$name" --identifier "com.ibragims.pkg.Typelit.$name" --version "$VERSION" "$PKGS/$name.pkg"
+done
+rm -f "$PKG"
+productbuild --distribution Installer/distribution.xml --resources Installer/Resources --package-path "$PKGS" "$PKG"
+echo "Installer: dist/Typelit-mac-$VERSION.pkg"
