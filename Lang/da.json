@@ -12,7 +12,6 @@
     "Transliteration on": "Translitteration til",
     "Windows layout": "Windows-layout",
     "Transliteration": "Translitteration",
-    "Settings": "Indstillinger",
     "Exit": "Afslut",
     "Icon colour": "Ikonfarve",
     "transliteration": "translitteration",
@@ -143,7 +142,7 @@
     "{0}: convert selected text": "{0}: konvertér markeret tekst",
     "Esc: undo the last combination, for example in Russian: s h Esc → «сх»": "Esc: fortryd den seneste kombination, for eksempel på russisk: s h Esc → «сх»",
     "The icon shows what is on": "Ikonet viser, hvad der er slået til",
-    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray for the panel; the cheat sheet with all letters is in Settings → General.": "Grøn: translitteration er slået til. Blå: normal indtastning. Orange: denne app er udelukket. Grå: slået fra. Klik på ikonet i proceslinjen for panelet; snydearket med alle bogstaver findes under Indstillinger → Generelt.",
+    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Grøn: translitteration er slået til. Blå: normal indtastning. Orange: denne app er udelukket. Grå: slået fra. Klik på ikonet i proceslinjen for at åbne indstillingerne; snydearket med alle bogstaver findes under Indstillinger → Generelt.",
     "Open settings": "Åbn indstillinger",
     "Done": "Færdig",
     "Step {0} of {1}": "Trin {0} af {1}"

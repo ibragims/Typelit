@@ -113,7 +113,7 @@ sealed class WelcomeForm : Form
 				break;
 			default:
 				_title.Text = L.T("The icon shows what is on");
-				_body.Text = L.T("Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray for the panel; the cheat sheet with all letters is in Settings → General.");
+				_body.Text = L.T("Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.");
 				var settings = new UiButton(L.T("Open settings"), ButtonKind.Secondary, Ui.IconGear);
 				settings.Click +=(_, _) => { Close(); _openSettings(); };
 				_extra.Controls.Add(settings);

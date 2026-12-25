@@ -13,7 +13,8 @@ sealed class SettingsForm : Form
 	readonly AppSettings _s;
 	readonly System.Windows.Forms.Timer _statusTimer = new() { Interval = 400 };
 
-	readonly StatusCard _statusCard = new();
+	readonly StatusCard _statusCard;
+	readonly Action _exit;
 	readonly UiButton[] _nav = new UiButton[4];
 	readonly Stack[] _pages = new Stack[4];
 
@@ -52,8 +53,11 @@ sealed class SettingsForm : Form
 	/// </summary>
 	/// <param name="core">Running core whose settings are edited.</param>
 	/// <param name="tab">Page to show; a number out of range gives the nearest page.</param>
-	public SettingsForm(Core core, int tab){
+	/// <param name="exit">Ends Typelit.</param>
+	public SettingsForm(Core core, int tab, Action exit){
 		_core = core;
+		_exit = exit;
+		_statusCard = new StatusCard(core);
 		_s = core.Settings.Clone();
 		_s.FirstRunDone = true;
 
@@ -73,8 +77,8 @@ sealed class SettingsForm : Form
 		_pages[2] = BuildExclusionsPage();
 		_pages[3] = BuildGeneralPage();
 
-		var content = new Panel { Dock = DockStyle.Fill, BackColor = Ui.Window, Padding = new Padding(Ui.S(32), Ui.S(26), Ui.S(32), Ui.S(24)) };
-		foreach(var p in _pages){ p.Dock = DockStyle.Fill; p.Visible = false; content.Controls.Add(p); }
+		var content = new Panel { Dock = DockStyle.Fill, BackColor = Ui.Window };
+		foreach(var p in _pages){ p.Dock = DockStyle.Fill; p.Visible = false; p.Padding = new Padding(Ui.S(24), Ui.S(16), Ui.S(24), Ui.S(20)); content.Controls.Add(p); }
 		_pages[0].AutoScroll = _pages[2].AutoScroll = _pages[3].AutoScroll = true;
 
 		Controls.Add(content);
@@ -82,12 +86,11 @@ sealed class SettingsForm : Form
 		content.BringToFront();
 
 		ShowPage(Math.Clamp(tab, 0, 3));
-		_statusTimer.Tick +=(_, _) => RefreshStatus();
+		_statusTimer.Tick +=(_, _) => _statusCard.Sync();
 		_statusTimer.Start();
 		_saveTimer.Tick +=(_, _) => { _saveTimer.Stop(); SaveLanguage(); };
 		FormClosing +=(_, _) => FlushSave();
 		FormClosed +=(_, _) => { _statusTimer.Dispose(); _saveTimer.Dispose(); };
-		RefreshStatus();
 	}
 
 	/// <summary>
@@ -109,14 +112,12 @@ sealed class SettingsForm : Form
 	}
 
 	/// <summary>
-	/// Creates the side bar with the status, the page buttons and the version.
+	/// Creates the side bar with the page buttons, the version and the exit button.
 	/// </summary>
 	/// <returns>The side bar.</returns>
 	Control BuildSideBar(){
 		var side = new Panel { Dock = DockStyle.Left, Width = Ui.S(244), BackColor = Ui.Side, Padding = new Padding(Ui.S(12), Ui.S(12), Ui.S(12), Ui.S(16)) };
 		var stack = new Stack { Gap = Ui.S(4), Dock = DockStyle.Fill };
-		stack.Controls.Add(_statusCard);
-		stack.Controls.Add(new Panel { Height = Ui.S(8), BackColor = Color.Transparent });
 		string[] names = { L.T("Layouts"), L.T("Languages and rules"), L.T("Exclusions"), L.T("General") };
 		Ui.IconPainter[] icons = { Ui.IconKeyboard, Ui.IconLetters, Ui.IconBlock, Ui.IconSliders };
 		foreach(int i in new[] { 3, 0, 1, 2 }){
@@ -126,10 +127,20 @@ sealed class SettingsForm : Form
 			stack.Controls.Add(_nav[i]);
 		}
 
-		var info = new TextBlock(L.F("{0}: on / off", _core.Toggle.ToString()) + "\n" + L.T("Changes are saved at once") + "\n" +
-			L.F("Version {0}", Ui.Version), Ui.F(8.5f))
-		{ Dock = DockStyle.Bottom };
+		var info = new TextBlock(L.F("{0}: on / off", _core.Toggle.ToString()) + "\n" + L.T("Changes are saved at once"), Ui.F(8.5f)) { Dock = DockStyle.Bottom };
+		var foot = new Panel { Dock = DockStyle.Bottom, Height = Ui.S(34), BackColor = Color.Transparent };
+		var version = new TextBlock(L.F("Version {0}", Ui.Version), Ui.F(8.5f));
+		var exit = new UiButton(L.T("Exit"), ButtonKind.Ghost) { Height = Ui.S(30) };
+		exit.Click +=(_, _) => _exit();
+		foot.Controls.Add(version);
+		foot.Controls.Add(exit);
+		foot.Layout +=(_, _) =>
+		{
+			exit.Location = new Point(foot.Width - exit.Width,(foot.Height - exit.Height) / 2);
+			version.SetBounds(0,(foot.Height - version.Height) / 2, exit.Left, version.Height);
+		};
 		side.Controls.Add(info);
+		side.Controls.Add(foot);
 		side.Controls.Add(stack);
 		stack.BringToFront();
 		return side;
@@ -149,14 +160,6 @@ sealed class SettingsForm : Form
 		}
 		if(i == 0) FillBindings();
 		Ui.Theme(_pages[i]);
-	}
-
-	/// <summary>
-	/// Shows the current status in the side bar.
-	/// </summary>
-	void RefreshStatus(){
-		var st = Status.Of(_core);
-		_statusCard.Set(st.Color, st.Title, st.Subtitle);
 	}
 
 	/// <summary>
@@ -206,7 +209,7 @@ sealed class SettingsForm : Form
 			_core.ApplySettings(_s.Clone());
 		}
 		catch(Exception ex){ Log.Error("save settings", ex); MessageBox.Show(this, L.F("Could not save: {0}", ex.Message), "Typelit"); }
-		RefreshStatus();
+		_statusCard.Sync();
 	}
 
 	/// <summary>
@@ -373,6 +376,13 @@ sealed class SettingsForm : Form
 		bar.Controls.Add(new Panel { Tag = "fill", BackColor = Color.Transparent, Height = 1 });
 		bar.Controls.Add(add);
 		bar.Controls.Add(del);
+		bar.Resize +=(_, _) =>
+		{
+			int box = Ui.S(170), name = Ui.S(150);
+			int missing = Math.Max(0, box + name + _langCode.Width + add.Width + del.Width + bar.Gap * 5 - bar.Width);
+			_langBox.Width = box - missing / 2;
+			_langName.Width = name - missing + missing / 2;
+		};
 		page.Controls.Add(bar);
 
 		var columns = new Panel { Tag = "fill", BackColor = Color.Transparent };
@@ -767,12 +777,13 @@ sealed class SettingsForm : Form
 	}
 
 	/// <summary>
-	/// Creates the page with the interface language, the key combinations and the other options.
+	/// Creates the page with the status, the interface language, the key combinations and the other options.
 	/// </summary>
 	/// <returns>The page.</returns>
 	Stack BuildGeneralPage(){
 		var page = new Stack();
 		page.Controls.Add(Header(L.T("General"), ""));
+		page.Controls.Add(_statusCard);
 
 		var langCard = new Card();
 		var langBox = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = Ui.S(180), AccessibleName = L.T("Interface language") };
@@ -875,11 +886,6 @@ sealed class SettingsForm : Form
 			forget.Text = L.F("Forget learned words ({0})", 0);
 		};
 		buttons.Controls.Add(forget);
-		if(Updates.Enabled){
-			var check = new UiButton(L.T("Check now"), ButtonKind.Secondary);
-			check.Click += async(_, _) => await Updates.CheckAsync(this);
-			buttons.Controls.Add(check);
-		}
 		page.Controls.Add(buttons);
 
 		var transfer = new Row();
@@ -889,6 +895,11 @@ sealed class SettingsForm : Form
 		import.Click +=(_, _) => ImportSettings();
 		transfer.Controls.Add(export);
 		transfer.Controls.Add(import);
+		if(Updates.Enabled){
+			var check = new UiButton(L.T("Check now"), ButtonKind.Secondary);
+			check.Click += async(_, _) => await Updates.CheckAsync(this);
+			transfer.Controls.Add(check);
+		}
 		page.Controls.Add(transfer);
 		page.Controls.Add(Hint((Caret.IsElevated) ? L.T("Typelit runs with administrator rights, so it also works in apps run as administrator.")
 #if STORE
@@ -965,9 +976,9 @@ sealed class SettingsForm : Form
 		var card = new Card { Padding = new Padding(Ui.S(16), Ui.S(14), Ui.S(16), Ui.S(14)), Gap = Ui.S(6) };
 		card.Controls.Add(new TextBlock(L.F("About · Typelit {0}", Ui.Version), Ui.F(10.5f, true), Ui.Text));
 		card.Controls.Add(new TextBlock(L.T("Typelit turns Latin letters into another alphabet as you type, in any Windows app: privet → привет. It works on any layout and picks the keys for ь and ъ to suit your keyboard."), Ui.F(9.5f), Ui.Muted));
-		card.Controls.Add(new TextBlock(L.T("© 2026 IbraGims. All rights reserved.\nFree software. Not for sale."), Ui.F(9.5f, true), Ui.Text));
-		card.Controls.Add(new TextBlock(L.F("Ingush translation and corrections: {0}", "Sapraliev Mikail"), Ui.F(9.5f), Ui.Muted));
-		var links = new Row { Height = Ui.S(30) };
+		card.Controls.Add(new TextBlock(L.T("© 2026 IbraGims. All rights reserved.\nFree software. Not for sale.").Replace('\n', ' '), Ui.F(9.5f), Ui.Text));
+		card.Controls.Add(new TextBlock(L.F("Ingush translation and corrections: {0}", "Sapraliev Mikail"), Ui.F(9.5f), Ui.Text));
+		var links = new Row { LineHeight = Ui.S(30) };
 		var license = new UiButton(L.T("License agreement"), ButtonKind.Link);
 		license.Click +=(_, _) =>
 		{
@@ -991,75 +1002,6 @@ sealed class SettingsForm : Form
 	static void OpenUri(string uri){
 		try { Process.Start(new ProcessStartInfo(uri) { UseShellExecute = true }); }
 		catch(Exception ex){ Log.Error("open " + uri, ex); }
-	}
-}
-
-/// <summary>
-/// Card in the side bar that shows the current status.
-/// </summary>
-sealed class StatusCard : Control
-{
-	Color _color = Ui.Accent;
-	string _title = "", _sub = "";
-
-	/// <summary>
-	/// Creates an empty card.
-	/// </summary>
-	public StatusCard(){
-		SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.SupportsTransparentBackColor | ControlStyles.ResizeRedraw, true);
-		BackColor = Color.Transparent;
-		AccessibleRole = AccessibleRole.StaticText;
-		Height = Ui.S(66);
-	}
-
-	int TextLeft => Ui.S(12 + 40 + 12);
-	int TextRoom => Width - TextLeft - Ui.S(8);
-	int TitleHeight => Math.Max(Ui.S(20), Ui.TextHeight(_title, Ui.F(10f, true), TextRoom));
-	int SubHeight => Math.Max(Ui.S(18), Ui.TextHeight(_sub, Ui.F(8.5f), TextRoom));
-
-	/// <summary>
-	/// Makes the card tall enough for a title or a status line that needs more than one line.
-	/// </summary>
-	void Fit(){
-		int want = Ui.S(66) + TitleHeight - Ui.S(20) + SubHeight - Ui.S(18);
-		if(Height != want) Height = want;
-	}
-
-	/// <summary>
-	/// Refits the card when its width changes.
-	/// </summary>
-	/// <param name="e">The event data.</param>
-	protected override void OnResize(EventArgs e){
-		base.OnResize(e);
-		Fit();
-	}
-
-	/// <summary>
-	/// Shows another status when something changed.
-	/// </summary>
-	/// <param name="color">Colour of the status.</param>
-	/// <param name="title">Main text.</param>
-	/// <param name="sub">Status line under the title.</param>
-	public void Set(Color color, string title, string sub){
-		if(color == _color && title == _title && sub == _sub) return;
-		_color = color; _title = title; _sub = sub;
-		AccessibleName = title + ". " + sub;
-		Fit();
-		Invalidate();
-	}
-
-	/// <summary>
-	/// Draws the card with the icon, the title and the status line.
-	/// </summary>
-	/// <param name="e">The paint data.</param>
-	protected override void OnPaint(PaintEventArgs e){
-		var g = e.Graphics;
-		Ui.FillRound(g, new RectangleF(0, 0, Width, Height), Ui.S(10), Ui.Surface, Ui.Border);
-		int t = Ui.S(40);
-		Ui.Tile(g, new Rectangle(Ui.S(12),(Height - t) / 2, t, t), _color, Color.White, Ui.Logo, Ui.F(14f, true));
-		int th = TitleHeight, sh = SubHeight;
-		Ui.DrawText(g, _title, Ui.F(10f, true), new Rectangle(TextLeft, Ui.S(12), TextRoom, th), Ui.Text, wrap: th > Ui.S(20));
-		Ui.DrawText(g, _sub, Ui.F(8.5f), new Rectangle(TextLeft, Ui.S(13) + th, TextRoom, sh), Ui.Muted, wrap: sh > Ui.S(18));
 	}
 }
 

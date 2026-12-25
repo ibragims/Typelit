@@ -12,7 +12,6 @@
     "Transliteration on": "Transliteració activada",
     "Windows layout": "distribució de Windows",
     "Transliteration": "Transliteració",
-    "Settings": "Configuració",
     "Exit": "Surt",
     "Icon colour": "Color de la icona",
     "transliteration": "transliteració",
@@ -143,7 +142,7 @@
     "{0}: convert selected text": "{0}: converteix el text seleccionat",
     "Esc: undo the last combination, for example in Russian: s h Esc → «сх»": "Esc: desfà l'última combinació, per exemple en rus: s h Esc → «сх»",
     "The icon shows what is on": "La icona mostra què està activat",
-    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray for the panel; the cheat sheet with all letters is in Settings → General.": "Verd: transliteració activada. Blau: escriptura normal. Taronja: aquesta aplicació està exclosa. Gris: desactivat. Feu clic a la icona de la safata per obrir el tauler; la guia ràpida amb totes les lletres és a Configuració → General.",
+    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Verd: transliteració activada. Blau: escriptura normal. Taronja: aquesta aplicació està exclosa. Gris: desactivat. Feu clic a la icona de la safata per obrir la configuració; la guia ràpida amb totes les lletres és a Configuració → General.",
     "Open settings": "Obre la configuració",
     "Done": "Fet",
     "Step {0} of {1}": "Pas {0} de {1}"

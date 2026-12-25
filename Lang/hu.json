@@ -12,7 +12,6 @@
     "Transliteration on": "Átírás bekapcsolva",
     "Windows layout": "Windows-kiosztás",
     "Transliteration": "Átírás",
-    "Settings": "Beállítások",
     "Exit": "Kilépés",
     "Icon colour": "Ikonszín",
     "transliteration": "átírás",
@@ -143,7 +142,7 @@
     "{0}: convert selected text": "{0}: kijelölt szöveg átalakítása",
     "Esc: undo the last combination, for example in Russian: s h Esc → «сх»": "Esc: az utolsó kombináció visszavonása, például oroszul: s h Esc → «сх»",
     "The icon shows what is on": "Az ikon mutatja, mi van bekapcsolva",
-    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray for the panel; the cheat sheet with all letters is in Settings → General.": "Zöld: az átírás be van kapcsolva. Kék: normál gépelés. Narancs: ez az alkalmazás ki van zárva. Szürke: kikapcsolva. A panelhez kattintson a tálcán lévő ikonra; az összes betűt tartalmazó puska a Beállítások → Általános részben található.",
+    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Zöld: az átírás be van kapcsolva. Kék: normál gépelés. Narancs: ez az alkalmazás ki van zárva. Szürke: kikapcsolva. A beállítások megnyitásához kattintson a tálcán lévő ikonra; az összes betűt tartalmazó puska a Beállítások → Általános részben található.",
     "Open settings": "Beállítások megnyitása",
     "Done": "Kész",
     "Step {0} of {1}": "{0}/{1}. lépés"

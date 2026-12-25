@@ -12,7 +12,6 @@
     "Transliteration on": "Translitterointi päällä",
     "Windows layout": "Windowsin asettelu",
     "Transliteration": "Translitterointi",
-    "Settings": "Asetukset",
     "Exit": "Lopeta",
     "Icon colour": "Kuvakkeen väri",
     "transliteration": "translitterointi",
@@ -143,7 +142,7 @@
     "{0}: convert selected text": "{0}: muunna valittu teksti",
     "Esc: undo the last combination, for example in Russian: s h Esc → «сх»": "Esc: kumoa viimeisin yhdistelmä, esimerkiksi venäjäksi: s h Esc → «сх»",
     "The icon shows what is on": "Kuvake näyttää, mikä on päällä",
-    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray for the panel; the cheat sheet with all letters is in Settings → General.": "Vihreä: translitterointi on päällä. Sininen: tavallinen kirjoitus. Oranssi: tämä sovellus on ohitettu. Harmaa: pois päältä. Napsauta ilmoitusalueen kuvaketta avataksesi paneelin; lunttilappu kaikkine kirjaimineen on kohdassa Asetukset → Yleiset.",
+    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Vihreä: translitterointi on päällä. Sininen: tavallinen kirjoitus. Oranssi: tämä sovellus on ohitettu. Harmaa: pois päältä. Napsauta ilmoitusalueen kuvaketta avataksesi asetukset; lunttilappu kaikkine kirjaimineen on kohdassa Asetukset → Yleiset.",
     "Open settings": "Avaa asetukset",
     "Done": "Valmis",
     "Step {0} of {1}": "Vaihe {0}/{1}"

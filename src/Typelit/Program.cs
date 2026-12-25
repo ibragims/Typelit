@@ -74,7 +74,6 @@ static class Program
 			var preview = new TrayApp(core);
 			int tab = Array.IndexOf(new[] { "settings", "rules", "exclusions", "general" }, args[1]);
 			if(tab >= 0) preview.ShowSettings(tab);
-			else if(args[1] == "panel") preview.ShowPanelForPreview();
 			else if(args[1].StartsWith("welcome")) WelcomeForm.ShowFor(core,() => preview.ShowSettings(0),(args[1].Length > 7) ? args[1][7] - '1' : 0);
 			else if(args[1] == "general-end"){ preview.ShowSettings(3); preview.SettingsWindow?.ScrollToEnd(); }
 			else if(args[1] == "cheat" &&((args.Length > 2 && core.Layouts.TryGetValue(args[2], out var pick)) ? pick : core.Layouts.Values.FirstOrDefault()) is { } l) CheatSheetForm.ShowFor(l.ForKeyboard("AZERTY"), core.Toggle.ToString());

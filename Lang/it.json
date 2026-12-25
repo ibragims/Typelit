@@ -12,7 +12,6 @@
     "Transliteration on": "Traslitterazione attivata",
     "Windows layout": "layout di Windows",
     "Transliteration": "Traslitterazione",
-    "Settings": "Impostazioni",
     "Exit": "Esci",
     "Icon colour": "Colore dell'icona",
     "transliteration": "traslitterazione",
@@ -143,7 +142,7 @@
     "{0}: convert selected text": "{0}: converti il testo selezionato",
     "Esc: undo the last combination, for example in Russian: s h Esc → «сх»": "Esc: annulla l'ultima combinazione, ad esempio in russo: s h Esc → «сх»",
     "The icon shows what is on": "L'icona mostra cosa è attivo",
-    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray for the panel; the cheat sheet with all letters is in Settings → General.": "Verde: traslitterazione attivata. Blu: digitazione normale. Arancione: questa app è esclusa. Grigio: disattivato. Fate clic sull'icona nell'area di notifica per aprire il pannello; il promemoria con tutte le lettere è in Impostazioni → Generale.",
+    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Verde: traslitterazione attivata. Blu: digitazione normale. Arancione: questa app è esclusa. Grigio: disattivato. Fate clic sull'icona nell'area di notifica per aprire le impostazioni; il promemoria con tutte le lettere è in Impostazioni → Generale.",
     "Open settings": "Apri impostazioni",
     "Done": "Fine",
     "Step {0} of {1}": "Passo {0} di {1}"

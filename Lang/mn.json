@@ -12,7 +12,6 @@
     "Transliteration on": "Галиглал асаалттай",
     "Windows layout": "Windows байрлал",
     "Transliteration": "Галиглал",
-    "Settings": "Тохиргоо",
     "Exit": "Гарах",
     "Icon colour": "Дүрсний өнгө",
     "transliteration": "галиглал",
@@ -143,7 +142,7 @@
     "{0}: convert selected text": "{0}: сонгосон бичвэрийг хөрвүүлэх",
     "Esc: undo the last combination, for example in Russian: s h Esc → «сх»": "Esc: сүүлийн хослолыг буцаах, жишээ нь орос хэлээр: s h Esc → «сх»",
     "The icon shows what is on": "Дүрс юу асаалттайг харуулна",
-    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray for the panel; the cheat sheet with all letters is in Settings → General.": "Ногоон: галиглал асаалттай. Цэнхэр: энгийн бичих. Улбар шар: энэ програм хасагдсан. Саарал: унтраалттай. Самбарыг нээхийн тулд мэдэгдлийн хэсэг дэх дүрс дээр дарна уу; бүх үсэг бүхий сануулга хуудас Тохиргоо → Ерөнхий хэсэгт байна.",
+    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Ногоон: галиглал асаалттай. Цэнхэр: энгийн бичих. Улбар шар: энэ програм хасагдсан. Саарал: унтраалттай. Тохиргоог нээхийн тулд мэдэгдлийн хэсэг дэх дүрс дээр дарна уу; бүх үсэг бүхий сануулга хуудас Тохиргоо → Ерөнхий хэсэгт байна.",
     "Open settings": "Тохиргоо нээх",
     "Done": "Болсон",
     "Step {0} of {1}": "{1}-ийн {0}-р алхам"

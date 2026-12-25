@@ -12,7 +12,6 @@
     "Transliteration on": "Transliterācija ieslēgta",
     "Windows layout": "Windows izkārtojums",
     "Transliteration": "Transliterācija",
-    "Settings": "Iestatījumi",
     "Exit": "Iziet",
     "Icon colour": "Ikonas krāsa",
     "transliteration": "transliterācija",
@@ -143,7 +142,7 @@
     "{0}: convert selected text": "{0}: pārveidot atlasīto tekstu",
     "Esc: undo the last combination, for example in Russian: s h Esc → «сх»": "Esc: atsaukt pēdējo kombināciju, piemēram, krievu valodā: s h Esc → «сх»",
     "The icon shows what is on": "Ikona rāda, kas ir ieslēgts",
-    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray for the panel; the cheat sheet with all letters is in Settings → General.": "Zaļa: transliterācija ieslēgta. Zila: parasta rakstīšana. Oranža: šī lietotne ir izņēmums. Pelēka: izslēgts. Noklikšķiniet uz ikonas teknē, lai atvērtu paneli; špikeris ar visiem burtiem ir sadaļā Iestatījumi → Vispārīgi.",
+    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Zaļa: transliterācija ieslēgta. Zila: parasta rakstīšana. Oranža: šī lietotne ir izņēmums. Pelēka: izslēgts. Noklikšķiniet uz ikonas teknē, lai atvērtu iestatījumus; špikeris ar visiem burtiem ir sadaļā Iestatījumi → Vispārīgi.",
     "Open settings": "Atvērt iestatījumus",
     "Done": "Gatavs",
     "Step {0} of {1}": "{0}. solis no {1}"

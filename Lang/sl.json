@@ -12,7 +12,6 @@
     "Transliteration on": "Prečrkovanje vklopljeno",
     "Windows layout": "razporeditev sistema Windows",
     "Transliteration": "Prečrkovanje",
-    "Settings": "Nastavitve",
     "Exit": "Izhod",
     "Icon colour": "Barva ikone",
     "transliteration": "prečrkovanje",
@@ -143,7 +142,7 @@
     "{0}: convert selected text": "{0}: pretvori izbrano besedilo",
     "Esc: undo the last combination, for example in Russian: s h Esc → «сх»": "Esc: razveljavi zadnjo kombinacijo, na primer v ruščini: s h Esc → «сх»",
     "The icon shows what is on": "Ikona pokaže, kaj je vklopljeno",
-    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray for the panel; the cheat sheet with all letters is in Settings → General.": "Zelena: prečrkovanje je vklopljeno. Modra: običajno tipkanje. Oranžna: ta aplikacija je izključena. Siva: izklopljeno. Kliknite ikono v območju za obvestila za ploščo; plonkec z vsemi črkami je v Nastavitve → Splošno.",
+    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Zelena: prečrkovanje je vklopljeno. Modra: običajno tipkanje. Oranžna: ta aplikacija je izključena. Siva: izklopljeno. Kliknite ikono v območju za obvestila za odpiranje nastavitev; plonkec z vsemi črkami je v Nastavitve → Splošno.",
     "Open settings": "Odpri nastavitve",
     "Done": "Končano",
     "Step {0} of {1}": "Korak {0} od {1}"

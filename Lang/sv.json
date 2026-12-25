@@ -12,7 +12,6 @@
     "Transliteration on": "Translitterering på",
     "Windows layout": "Windows-layout",
     "Transliteration": "Translitterering",
-    "Settings": "Inställningar",
     "Exit": "Avsluta",
     "Icon colour": "Ikonfärg",
     "transliteration": "translitterering",
@@ -143,7 +142,7 @@
     "{0}: convert selected text": "{0}: konvertera markerad text",
     "Esc: undo the last combination, for example in Russian: s h Esc → «сх»": "Esc: ångra den senaste kombinationen, till exempel på ryska: s h Esc → «сх»",
     "The icon shows what is on": "Ikonen visar vad som är på",
-    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray for the panel; the cheat sheet with all letters is in Settings → General.": "Grön: translitterering på. Blå: vanlig inmatning. Orange: den här appen är undantagen. Grå: avstängd. Klicka på ikonen i meddelandefältet för panelen; fusklappen med alla bokstäver finns under Inställningar → Allmänt.",
+    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Grön: translitterering på. Blå: vanlig inmatning. Orange: den här appen är undantagen. Grå: avstängd. Klicka på ikonen i meddelandefältet för att öppna inställningarna; fusklappen med alla bokstäver finns under Inställningar → Allmänt.",
     "Open settings": "Öppna inställningar",
     "Done": "Klar",
     "Step {0} of {1}": "Steg {0} av {1}"

@@ -12,7 +12,6 @@
     "Transliteration on": "Transliteratie aan",
     "Windows layout": "Windows-indeling",
     "Transliteration": "Transliteratie",
-    "Settings": "Instellingen",
     "Exit": "Afsluiten",
     "Icon colour": "Kleur van het pictogram",
     "transliteration": "transliteratie",
@@ -143,7 +142,7 @@
     "{0}: convert selected text": "{0}: geselecteerde tekst omzetten",
     "Esc: undo the last combination, for example in Russian: s h Esc → «сх»": "Esc: laatste combinatie ongedaan maken, bijvoorbeeld in het Russisch: s h Esc → «сх»",
     "The icon shows what is on": "Het pictogram toont wat er aan staat",
-    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray for the panel; the cheat sheet with all letters is in Settings → General.": "Groen: transliteratie staat aan. Blauw: normaal typen. Oranje: deze app is uitgesloten. Grijs: uitgeschakeld. Klik op het pictogram in het systeemvak voor het paneel; het spiekbriefje met alle letters staat in Instellingen → Algemeen.",
+    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Groen: transliteratie staat aan. Blauw: normaal typen. Oranje: deze app is uitgesloten. Grijs: uitgeschakeld. Klik op het pictogram in het systeemvak om de instellingen te openen; het spiekbriefje met alle letters staat in Instellingen → Algemeen.",
     "Open settings": "Instellingen openen",
     "Done": "Klaar",
     "Step {0} of {1}": "Stap {0} van {1}"

@@ -406,7 +406,7 @@ static class Ui
 }
 
 /// <summary>
-/// Panel that places its controls under each other at full width. A control tagged fill takes the remaining height.
+/// Panel that places its controls under each other at full width. A control tagged fill takes the remaining height. A panel that scrolls keeps its right margin wide enough for the scroll bar, so its controls keep their width when the bar appears.
 /// </summary>
 class Stack : Panel
 {
@@ -434,7 +434,8 @@ class Stack : Panel
 	/// <param name="e">The event data.</param>
 	protected override void OnLayout(LayoutEventArgs e){
 		var vis = Controls.Cast<Control>().Where(c => c.Visible).ToList();
-		int x = Padding.Left, w = Math.Max(0, ClientSize.Width - Padding.Horizontal), y = Padding.Top;
+		int right =(AutoScroll) ? Math.Max(Padding.Right, SystemInformation.VerticalScrollBarWidth) : Padding.Right;
+		int x = Padding.Left, w = Math.Max(0, Width - Padding.Left - right), y = Padding.Top;
 		var fill = vis.FirstOrDefault(c => "fill".Equals(c.Tag));
 		int offset =(AutoScroll) ? AutoScrollPosition.Y : 0;
 		for(int pass = 0; pass < 4; pass++){
@@ -974,11 +975,13 @@ class Segmented : Control
 }
 
 /// <summary>
-/// Panel that places its controls next to each other. A control tagged fill takes the remaining width.
+/// Panel that places its controls next to each other. A control tagged fill takes the remaining width; without one, controls that do not fit continue on a new line.
 /// </summary>
 class Row : Panel
 {
+	int _line = Ui.S(36);
 	public int Gap { get; set; } = Ui.S(10);
+	public int LineHeight { get => _line; set { _line = value; Height = value; } }
 
 	/// <summary>
 	/// Creates an empty transparent row.
@@ -986,11 +989,11 @@ class Row : Panel
 	public Row(){
 		SetStyle(ControlStyles.SupportsTransparentBackColor | ControlStyles.OptimizedDoubleBuffer, true);
 		BackColor = Color.Transparent;
-		Height = Ui.S(36);
+		Height = _line;
 	}
 
 	/// <summary>
-	/// Places the controls from left to right, centred vertically.
+	/// Places the controls from left to right, centred vertically in their line, and adjusts the height to the number of lines.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnLayout(LayoutEventArgs e){
@@ -998,11 +1001,16 @@ class Row : Panel
 		var fill = vis.FirstOrDefault(c => "fill".Equals(c.Tag));
 		if(fill != null)
 			fill.Width = Math.Max(0, Width - Padding.Horizontal - vis.Where(c => c != fill).Sum(c => c.Width) - Gap *(vis.Count - 1));
-		int x = Padding.Left;
+		int x = Padding.Left, y = 0;
 		foreach(var c in vis){
-			c.Location = new Point(x,(Height - c.Height) / 2);
+			if(fill == null && x > Padding.Left && x + c.Width > Width - Padding.Right){
+				x = Padding.Left;
+				y += _line + Gap;
+			}
+			c.Location = new Point(x, y +(_line - c.Height) / 2);
 			x += c.Width + Gap;
 		}
+		if(Height != y + _line) Height = y + _line;
 	}
 }
 

@@ -12,7 +12,6 @@
     "Transliteration on": "Transliterimi aktiv",
     "Windows layout": "paraqitje e Windows",
     "Transliteration": "Transliterim",
-    "Settings": "Cilësimet",
     "Exit": "Dil",
     "Icon colour": "Ngjyra e ikonës",
     "transliteration": "transliterim",
@@ -143,7 +142,7 @@
     "{0}: convert selected text": "{0}: konverto tekstin e përzgjedhur",
     "Esc: undo the last combination, for example in Russian: s h Esc → «сх»": "Esc: zhbëj kombinimin e fundit, për shembull në rusisht: s h Esc → «сх»",
     "The icon shows what is on": "Ikona tregon çfarë është aktive",
-    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray for the panel; the cheat sheet with all letters is in Settings → General.": "E gjelbër: transliterimi aktiv. Blu: shkrim normal. Portokalli: ky aplikacion është i përjashtuar. Gri: joaktiv. Klikoni ikonën në zonën e njoftimeve për panelin; përmbledhja me të gjitha shkronjat është te Cilësimet → Të përgjithshme.",
+    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "E gjelbër: transliterimi aktiv. Blu: shkrim normal. Portokalli: ky aplikacion është i përjashtuar. Gri: joaktiv. Klikoni ikonën në zonën e njoftimeve për të hapur cilësimet; përmbledhja me të gjitha shkronjat është te Cilësimet → Të përgjithshme.",
     "Open settings": "Hap cilësimet",
     "Done": "U krye",
     "Step {0} of {1}": "Hapi {0} nga {1}"

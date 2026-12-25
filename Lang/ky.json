@@ -12,7 +12,6 @@
     "Transliteration on": "Транслитерация күйүк",
     "Windows layout": "Windows жайгашуусу",
     "Transliteration": "Транслитерация",
-    "Settings": "Параметрлер",
     "Exit": "Чыгуу",
     "Icon colour": "Белгинин түсү",
     "transliteration": "транслитерация",
@@ -143,7 +142,7 @@
     "{0}: convert selected text": "{0}: тандалган текстти айландыруу",
     "Esc: undo the last combination, for example in Russian: s h Esc → «сх»": "Esc: акыркы айкалышты жокко чыгаруу, мисалы орусча: s h Esc → «сх»",
     "The icon shows what is on": "Сөлөкөт эмне күйүк экенин көрсөтөт",
-    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray for the panel; the cheat sheet with all letters is in Settings → General.": "Жашыл: транслитерация күйүк. Көк: кадимки терүү. Кызгылт сары: бул программа четтетилген. Боз: өчүрүлгөн. Панель үчүн тапшырмалар тилкесиндеги сөлөкөттү басыңыз; бардык тамгалар менен эскертме Параметрлер → Жалпы бөлүмүндө.",
+    "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Жашыл: транслитерация күйүк. Көк: кадимки терүү. Кызгылт сары: бул программа четтетилген. Боз: өчүрүлгөн. Параметрлерди ачуу үчүн тапшырмалар тилкесиндеги сөлөкөттү басыңыз; бардык тамгалар менен эскертме Параметрлер → Жалпы бөлүмүндө.",
     "Open settings": "Параметрлерди ачуу",
     "Done": "Даяр",
     "Step {0} of {1}": "{0}/{1}-кадам"

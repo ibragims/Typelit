@@ -5,19 +5,18 @@ using System.Drawing.Text;
 namespace Typelit;
 
 /// <summary>
-/// Runs Typelit from the tray: shows the icon, the panel, the hints and the windows.
+/// Runs Typelit from the tray: shows the icon, the hints and the windows.
 /// </summary>
 sealed class TrayApp : ApplicationContext
 {
 	readonly Core _core;
 	readonly NotifyIcon _tray;
+	readonly ContextMenuStrip _menu = new() { Font = Ui.F(9.5f), ShowImageMargin = false };
 	readonly System.Windows.Forms.Timer _timer;
 	readonly Dictionary<string, Icon> _icons = new();
 	readonly Control _ui = new();
 	string _shownKey = "";
 	SettingsForm? _settingsForm;
-	TrayFlyout? _flyout;
-	DateTime _flyoutClosed;
 	bool _converting;
 	readonly HintWindow _hint = new();
 	readonly System.Windows.Forms.Timer _hintTimer = new() { Interval = 4000 };
@@ -33,8 +32,9 @@ sealed class TrayApp : ApplicationContext
 		_core = core;
 		_ui.CreateControl();
 
-		_tray = new NotifyIcon { Visible = true, Text = "Typelit" };
-		_tray.MouseUp +=(_, e) => { if(e.Button is MouseButtons.Left or MouseButtons.Right) ToggleFlyout(); };
+		FillMenu();
+		_tray = new NotifyIcon { Visible = true, Text = "Typelit", ContextMenuStrip = _menu };
+		_tray.MouseUp +=(_, e) => { if(e.Button == MouseButtons.Left) ShowSettings(); };
 
 		_core.StateChanged += UpdateIcon;
 		_core.StateChanged +=() => _ui.BeginInvoke(() => { if(_settingsForm is { IsDisposed: false } form) form.TakeLanguages(); });
@@ -96,14 +96,12 @@ sealed class TrayApp : ApplicationContext
 		_tray.ShowBalloonTip(5000, "Typelit", text, icon);
 
 	/// <summary>
-	/// Opens the panel at the tray, or closes it. A click that has just closed the panel does not open it again.
+	/// Fills the menu of the tray icon in the current interface language.
 	/// </summary>
-	void ToggleFlyout(){
-		if(_flyout is { IsDisposed: false }){ _flyout.Close(); return; }
-		if((DateTime.Now - _flyoutClosed).TotalMilliseconds < 300) return;
-		_flyout = new TrayFlyout(_core, this);
-		_flyout.FormClosed +=(_, _) => { _flyoutClosed = DateTime.Now; _flyout = null; };
-		_flyout.ShowAtTray();
+	void FillMenu(){
+		_menu.Items.Clear();
+		_menu.Items.Add(L.T("Open settings")).Click +=(_, _) => ShowSettings();
+		_menu.Items.Add(L.T("Exit")).Click +=(_, _) => _ui.BeginInvoke(Exit);
 	}
 
 	/// <summary>
@@ -112,7 +110,7 @@ sealed class TrayApp : ApplicationContext
 	public void Exit() => ExitThread();
 
 	/// <summary>
-	/// Closes the panel and reopens the settings in the new colours when Windows switches between light and dark.
+	/// Reopens the settings in the new colours when Windows switches between light and dark.
 	/// </summary>
 	/// <param name="sender">Source of the event.</param>
 	/// <param name="e">The event data.</param>
@@ -121,19 +119,18 @@ sealed class TrayApp : ApplicationContext
 		_ui.BeginInvoke(() =>
 		{
 			if(!Ui.RefreshTheme()) return;
-			_flyout?.Close();
 			if(_settingsForm is not { IsDisposed: false } old) return;
 			ReopenSettings(old, old.CurrentPage);
 		});
 	}
 
 	/// <summary>
-	/// Updates the icon and reopens the settings after the interface language has changed.
+	/// Updates the icon and its menu and reopens the settings after the interface language has changed.
 	/// </summary>
 	void OnLanguageChanged(){
 		_shownKey = "";
 		UpdateIcon();
-		_flyout?.Close();
+		FillMenu();
 		CheatSheetForm.CloseOpen();
 		if(_settingsForm is not { IsDisposed: false } old) return;
 		ReopenSettings(old, 3);
@@ -153,14 +150,6 @@ sealed class TrayApp : ApplicationContext
 		_settingsForm.StartPosition = FormStartPosition.Manual;
 		_settingsForm.Bounds = bounds;
 		_settingsForm.WindowState = state;
-	}
-
-	/// <summary>
-	/// Opens the panel and keeps it open when it loses the focus.
-	/// </summary>
-	public void ShowPanelForPreview(){
-		ToggleFlyout();
-		_flyout!.KeepOpen = true;
 	}
 
 	/// <summary>
@@ -251,7 +240,7 @@ sealed class TrayApp : ApplicationContext
 			_settingsForm.Activate();
 			return;
 		}
-		_settingsForm = new SettingsForm(_core, tab);
+		_settingsForm = new SettingsForm(_core, tab, Exit);
 		_settingsForm.Show();
 		_settingsForm.Activate();
 	}
@@ -333,12 +322,12 @@ sealed class TrayApp : ApplicationContext
 		_timer.Dispose();
 		_hintTimer.Dispose();
 		_hint.Dispose();
-		_flyout?.Close();
 		_settingsForm?.Close();
 		CheatSheetForm.CloseOpen();
 		_core.Dispose();
 		_tray.Visible = false;
 		_tray.Dispose();
+		_menu.Dispose();
 		foreach(var i in _icons.Values) i.Dispose();
 		_icons.Clear();
 		_ui.Dispose();
