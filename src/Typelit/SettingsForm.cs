@@ -122,7 +122,7 @@ sealed class SettingsForm : Form
 		var stack = new Stack { Gap = Ui.S(4), Dock = DockStyle.Fill };
 		string[] names = { L.T("Layouts"), L.T("Languages and rules"), L.T("Exclusions"), L.T("General"), L.T("Dictionaries"), L.T("Shortcuts") };
 		Ui.IconPainter[] icons = { Ui.IconKeyboard, Ui.IconLetters, Ui.IconBlock, Ui.IconSliders, Ui.IconBook, Ui.IconKey };
-		foreach(int i in new[] { 3, 5, 0, 1, 4, 2 }){
+		foreach(int i in new[] { 3, 0, 1, 4, 2, 5 }){
 			int page = i;
 			_nav[i] = new UiButton(names[i], ButtonKind.Nav, icons[i]);
 			_nav[i].Click +=(_, _) => ShowPage(page);

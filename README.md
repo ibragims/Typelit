@@ -1,7 +1,7 @@
 # Typelit
 
 **Бесплатный транслит на лету для Windows.** Печатаешь латиницей - получаешь кириллицу, прямо при наборе и в любой программе: в браузере, почте, мессенджере, Word.
-`privet` → «привет», `zhuk` → «жук», `shchuka` → «щука».
+`privet` → «привет», `zhuk` → «жук», `chashka` → «чашка».
 
 <p align="left">
   <img src="docs/screenshots/light-general.png" width="380" alt="Настройки Typelit">
@@ -25,6 +25,8 @@ Typelit - это переводчик **букв**, а не слов. Нет р�
 | ![Раскладки](docs/screenshots/light-settings.png) | ![Тёмная тема](docs/screenshots/dark-settings.png) |
 | **Языки и правила** | **Общие настройки** |
 | ![Языки и правила](docs/screenshots/light-rules.png) | ![Общие настройки](docs/screenshots/light-general.png) |
+| **Словари** | **Сочетания клавиш** |
+| ![Словари](docs/screenshots/light-dictionaries.png) | ![Сочетания клавиш](docs/screenshots/light-shortcuts.png) |
 | **Шпаргалка** | **Первый запуск** |
 | ![Шпаргалка](docs/screenshots/light-cheat.png) | ![Первый запуск](docs/screenshots/light-welcome1.png) |
 
