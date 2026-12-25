@@ -148,17 +148,18 @@
     "Step {0} of {1}": "Samm {0}/{1}",
     "Dictionaries": "Sõnastikud",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit kontrollib iga lõpetatud sõna ja näitab kursori kõrval, kuidas seda kirjutatakse. Teie tekst ei muutu ja miski, mida tipite, ei lahku sellest arvutist.",
-    "Add a word to the dictionary": "Lisa sõna sõnastikku",
-    "Press these keys while the hint is showing if the word is correct.": "Vajutage neid klahve vihje nähtaval olles, kui sõna on õige.",
     "Download": "Laadi alla",
     "Update": "Uuenda",
     "Source": "Allikas",
-    "My words, one per line": "Minu sõnad, üks real",
     "Author: {0} · Licence: {1}": "Autor: {0} · Litsents: {1}",
     "Not downloaded · {0} MB": "Pole alla laaditud · {0} MB",
     "Downloading…": "Allalaadimine…",
     "Could not download the dictionary: {0}": "Sõnastiku allalaadimine ebaõnnestus: {0}",
     "{0}: not in the dictionary": "{0}: pole sõnastikus",
-    "{0}: add to the dictionary": "{0}: lisa sõnastikku"
+    "Words for the selected text": "Sõnad valitud teksti jaoks",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Valige sõna ja vajutage neid klahve, seejärel valige sõnastikust asendus.",
+    "{0}: spelled correctly": "{0}: õigesti kirjutatud",
+    "Select one word first": "Valige kõigepealt üks sõna",
+    "{0}: no dictionary is turned on": "{0}: ükski sõnastik pole sisse lülitatud"
   }
 }

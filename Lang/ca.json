@@ -148,17 +148,18 @@
     "Step {0} of {1}": "Pas {0} de {1}",
     "Dictionaries": "Diccionaris",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit comprova cada paraula acabada i mostra al costat del cursor com s'escriu. El vostre text no canvia i res del que escriviu no surt d'aquest ordinador.",
-    "Add a word to the dictionary": "Afegeix una paraula al diccionari",
-    "Press these keys while the hint is showing if the word is correct.": "Premeu aquestes tecles mentre es vegi el suggeriment si la paraula és correcta.",
     "Download": "Baixa",
     "Update": "Actualitza",
     "Source": "Font",
-    "My words, one per line": "Les meves paraules, una per línia",
     "Author: {0} · Licence: {1}": "Autor: {0} · Llicència: {1}",
     "Not downloaded · {0} MB": "No s'ha baixat · {0} MB",
     "Downloading…": "S'està baixant…",
     "Could not download the dictionary: {0}": "No s'ha pogut baixar el diccionari: {0}",
     "{0}: not in the dictionary": "{0}: no és al diccionari",
-    "{0}: add to the dictionary": "{0}: afegeix al diccionari"
+    "Words for the selected text": "Paraules per al text seleccionat",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Seleccioneu una paraula i premeu aquestes tecles; després trieu-ne el reemplaçament del diccionari.",
+    "{0}: spelled correctly": "{0}: ben escrit",
+    "Select one word first": "Primer seleccioneu una sola paraula",
+    "{0}: no dictionary is turned on": "{0}: no hi ha cap diccionari activat"
   }
 }

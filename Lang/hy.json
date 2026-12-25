@@ -148,17 +148,18 @@
     "Step {0} of {1}": "Քայլ {0}՝ {1}-ից",
     "Dictionaries": "Բառարաններ",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit-ը ստուգում է յուրաքանչյուր ավարտված բառ և կուրսորի կողքին ցույց է տալիս դրա ճիշտ գրությունը։ Ձեր տեքստը չի փոխվում, և ձեր գրածը դուրս չի գալիս այս համակարգչից։",
-    "Add a word to the dictionary": "Բառարանում բառ ավելացնել",
-    "Press these keys while the hint is showing if the word is correct.": "Սեղմեք այս ստեղները, քանի դեռ հուշումը երևում է, եթե բառը ճիշտ է։",
     "Download": "Ներբեռնել",
     "Update": "Թարմացնել",
     "Source": "Աղբյուր",
-    "My words, one per line": "Իմ բառերը՝ յուրաքանչյուր տողում մեկը",
     "Author: {0} · Licence: {1}": "Հեղինակ՝ {0} · Լիցենզիա՝ {1}",
     "Not downloaded · {0} MB": "Ներբեռնված չէ · {0} ՄԲ",
     "Downloading…": "Ներբեռնվում է…",
     "Could not download the dictionary: {0}": "Չհաջողվեց ներբեռնել բառարանը՝ {0}",
     "{0}: not in the dictionary": "{0}՝ բառարանում չկա",
-    "{0}: add to the dictionary": "{0}՝ ավելացնել բառարանում"
+    "Words for the selected text": "Բառեր ընտրված տեքստի համար",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Ընտրեք բառը և սեղմեք այս ստեղները, ապա ընտրեք դրա փոխարինումը բառարանից։",
+    "{0}: spelled correctly": "{0}՝ ճիշտ է գրված",
+    "Select one word first": "Նախ ընտրեք մեկ բառ",
+    "{0}: no dictionary is turned on": "{0}՝ բառարանը միացված չէ"
   }
 }

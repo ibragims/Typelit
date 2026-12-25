@@ -148,17 +148,18 @@
     "Step {0} of {1}": "Adım {0} / {1}",
     "Dictionaries": "Sözlükler",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit bitirdiğiniz her sözcüğü denetler ve imlecin yanında doğru yazılışını gösterir. Metniniz değişmez ve yazdığınız hiçbir şey bu bilgisayardan çıkmaz.",
-    "Add a word to the dictionary": "Sözlüğe sözcük ekle",
-    "Press these keys while the hint is showing if the word is correct.": "Sözcük doğruysa ipucu görünürken bu tuşlara basın.",
     "Download": "İndir",
     "Update": "Güncelle",
     "Source": "Kaynak",
-    "My words, one per line": "Sözcüklerim, her satıra bir tane",
     "Author: {0} · Licence: {1}": "Yazar: {0} · Lisans: {1}",
     "Not downloaded · {0} MB": "İndirilmedi · {0} MB",
     "Downloading…": "İndiriliyor…",
     "Could not download the dictionary: {0}": "Sözlük indirilemedi: {0}",
     "{0}: not in the dictionary": "{0}: sözlükte yok",
-    "{0}: add to the dictionary": "{0}: sözlüğe ekle"
+    "Words for the selected text": "Seçili metin için sözcükler",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Bir sözcük seçip bu tuşlara basın, ardından sözlükten yerine geçecek olanı seçin.",
+    "{0}: spelled correctly": "{0}: doğru yazılmış",
+    "Select one word first": "Önce tek bir sözcük seçin",
+    "{0}: no dictionary is turned on": "{0}: açık sözlük yok"
   }
 }

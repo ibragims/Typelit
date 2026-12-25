@@ -148,17 +148,18 @@
     "Step {0} of {1}": "Krok {0} z {1}",
     "Dictionaries": "Slovníky",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit zkontroluje každé dokončené slovo a vedle kurzoru ukáže, jak se píše. Váš text se nemění a nic z toho, co píšete, neopouští tento počítač.",
-    "Add a word to the dictionary": "Přidat slovo do slovníku",
-    "Press these keys while the hint is showing if the word is correct.": "Stiskněte tyto klávesy, dokud je nápověda vidět, pokud je slovo správně.",
     "Download": "Stáhnout",
     "Update": "Aktualizovat",
     "Source": "Zdroj",
-    "My words, one per line": "Moje slova, jedno na řádek",
     "Author: {0} · Licence: {1}": "Autor: {0} · Licence: {1}",
     "Not downloaded · {0} MB": "Nestaženo · {0} MB",
     "Downloading…": "Stahování…",
     "Could not download the dictionary: {0}": "Slovník se nepodařilo stáhnout: {0}",
     "{0}: not in the dictionary": "{0}: není ve slovníku",
-    "{0}: add to the dictionary": "{0}: přidat do slovníku"
+    "Words for the selected text": "Slova pro vybraný text",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Vyberte slovo a stiskněte tyto klávesy, pak zvolte náhradu ze slovníku.",
+    "{0}: spelled correctly": "{0}: napsáno správně",
+    "Select one word first": "Nejprve vyberte jedno slovo",
+    "{0}: no dictionary is turned on": "{0}: není zapnutý žádný slovník"
   }
 }

@@ -24,8 +24,9 @@ sealed class TrayApp : ApplicationContext
 	readonly HintWindow _spelling = new();
 	readonly System.Windows.Forms.Timer _spellingTimer = new() { Interval = 6000 };
 	readonly Dictionary<string, Task<SpellChecker>> _checkers = new();
-	(string Id, string Word) _unknown;
 	int _spellingTurn;
+	readonly ChoiceWindow _choices = new();
+	(IntPtr Window, string Before, string After) _selection;
 	bool? _wasOn;
 	IntPtr _lastFg;
 
@@ -49,7 +50,10 @@ sealed class TrayApp : ApplicationContext
 		_core.StateChanged +=() => _ui.BeginInvoke(LoadCheckers);
 		_core.WordTyped += CheckWord;
 		_core.CaretMoved += HideSpelling;
-		_core.AddWordRequested +=() => _ui.BeginInvoke(AddWord);
+		_core.CaretMoved += HideChoices;
+		_core.SuggestRequested += RequestSuggest;
+		_choices.VisibleChanged +=(_, _) => _core.ListKey =(_choices.Visible) ? _choices.Press : null;
+		_choices.Chosen +=word => _ui.BeginInvoke(() => Insert(word));
 		Dictionaries.Changed += OnDictionaryChanged;
 		_hintTimer.Tick +=(_, _) => HideHint();
 		_spellingTimer.Tick +=(_, _) => HideSpelling();
@@ -174,6 +178,7 @@ sealed class TrayApp : ApplicationContext
 		if(_wasOn is { } was && was != on && fg == _lastFg && _core.Settings.SwitchSound) Sounds.Play(on);
 		_wasOn = on;
 		_lastFg = fg;
+		if(_choices.Visible && fg != _selection.Window) _choices.Hide();
 		if(st.Key == _shownKey) return;
 		_shownKey = st.Key;
 		_tray.Icon = GetIcon((st.Key.StartsWith("on:")) ? "on" : st.Key, st.Color);
@@ -332,14 +337,26 @@ sealed class TrayApp : ApplicationContext
 	});
 
 	/// <summary>
+	/// Finds the dictionary that belongs to a language.
+	/// </summary>
+	/// <param name="layout">Language to look up.</param>
+	/// <returns>The dictionary, or null when there is none for the language.</returns>
+	static DictionaryInfo? DictionaryOf(Layout layout) => Dictionaries.Known.FirstOrDefault(d => d.Layout.Equals(layout.FileName, StringComparison.OrdinalIgnoreCase));
+
+	/// <summary>
+	/// Finds the checker for a language.
+	/// </summary>
+	/// <param name="layout">Language to look up.</param>
+	/// <returns>The checker, which may still be loading, or null when no dictionary is turned on for the language.</returns>
+	Task<SpellChecker>? CheckerOf(Layout layout) =>(DictionaryOf(layout) is { } info) ? _checkers.GetValueOrDefault(info.Id) : null;
+
+	/// <summary>
 	/// Checks a finished word outside the keyboard hook and shows the right spelling when the dictionary does not know it.
 	/// </summary>
 	/// <param name="layout">Language of the word.</param>
 	/// <param name="word">The finished word.</param>
 	void CheckWord(Layout layout, string word){
-		var info = Dictionaries.Known.FirstOrDefault(d => d.Layout.Equals(layout.FileName, StringComparison.OrdinalIgnoreCase));
-		if(info == null || !_checkers.TryGetValue(info.Id, out var loading)) return;
-		if(_core.Settings.OwnWords.TryGetValue(info.Id, out var own) && own.Contains(word, StringComparer.OrdinalIgnoreCase)) return;
+		if(DictionaryOf(layout) is not { } info || CheckerOf(layout) is not { } loading) return;
 		int turn = ++_spellingTurn;
 		_ui.BeginInvoke(async() =>
 		{
@@ -350,7 +367,7 @@ sealed class TrayApp : ApplicationContext
 					var checker = await loading;
 					return(checker.Knows(word)) ? null : checker.Suggest(word, 3);
 				});
-				if(found != null && turn == _spellingTurn &&(found.Count > 0 || !info.Partial)) ShowSpelling(info.Id, word, found);
+				if(found != null && turn == _spellingTurn &&(found.Count > 0 || !info.Partial)) ShowSpelling(word, found);
 			}
 			catch(Exception ex){ Log.Error("spelling", ex); }
 		});
@@ -359,15 +376,19 @@ sealed class TrayApp : ApplicationContext
 	/// <summary>
 	/// Shows the right spellings of an unknown word above the caret, except in a password field.
 	/// </summary>
-	/// <param name="id">Identifier of the dictionary.</param>
 	/// <param name="word">The unknown word.</param>
 	/// <param name="found">Its likely spellings, which can be empty.</param>
-	void ShowSpelling(string id, string word, List<string> found){
+	void ShowSpelling(string word, List<string> found){
 		if(Caret.Find() is not { } caret || Caret.InPasswordField()) return;
-		var text =(found.Count > 0) ? $"{word} → {string.Join(" · ", found)}" : L.F("{0}: not in the dictionary", word);
-		if(_core.AddWord.IsSet) text += "\n" + L.F("{0}: add to the dictionary", _core.AddWord.ToString());
-		_unknown =(id, word);
-		_core.CanAddWord = true;
+		ShowSpellingText((found.Count > 0) ? $"{word} → {string.Join(" · ", found)}" : L.F("{0}: not in the dictionary", word), caret);
+	}
+
+	/// <summary>
+	/// Shows a text about spelling above the caret for a few seconds.
+	/// </summary>
+	/// <param name="text">Text to show.</param>
+	/// <param name="caret">Caret in screen coordinates.</param>
+	void ShowSpellingText(string text, Rectangle caret){
 		_spelling.ShowText(text, caret, true);
 		_spellingTimer.Stop();
 		_spellingTimer.Start();
@@ -378,22 +399,8 @@ sealed class TrayApp : ApplicationContext
 	/// </summary>
 	void HideSpelling(){
 		_spellingTurn++;
-		_core.CanAddWord = false;
 		_spellingTimer.Stop();
 		if(_spelling.Visible) _spelling.Hide();
-	}
-
-	/// <summary>
-	/// Adds the word in the spelling hint to the user's own words.
-	/// </summary>
-	void AddWord(){
-		if(!_core.CanAddWord) return;
-		HideSpelling();
-		var words = _core.Settings.OwnWords;
-		if(!words.TryGetValue(_unknown.Id, out var own)) words[_unknown.Id] = own = new List<string>();
-		own.Add(_unknown.Word);
-		try { _core.Settings.Save(); }
-		catch(Exception ex){ Log.Error("save own words", ex); }
 	}
 
 	/// <summary>
@@ -411,6 +418,65 @@ sealed class TrayApp : ApplicationContext
 	}
 
 	/// <summary>
+	/// Starts looking up the selected word unless the selection is still being read or converted.
+	/// </summary>
+	void RequestSuggest(){
+		if(_converting) return;
+		_converting = true;
+		_ui.BeginInvoke(async() =>
+		{
+			try { await SuggestAsync(); }
+			catch(Exception ex){ Log.Error("words for the selection", ex); }
+			finally { _converting = false; }
+		});
+	}
+
+	/// <summary>
+	/// Shows the words of the dictionary that the selected word can be replaced with, or tells why there are none.
+	/// </summary>
+	/// <returns>A task that completes when the list or the message is on the screen.</returns>
+	async Task SuggestAsync(){
+		HideSpelling();
+		var layout = _core.CurrentLayout(out bool excluded);
+		if(layout == null || excluded) return;
+		var window = Native.GetForegroundWindow();
+		if(await SelectionConverter.ReadAsync() is not { } text || Native.GetForegroundWindow() != window) return;
+		var caret = Caret.Find() ?? new Rectangle(Cursor.Position, new Size(1, Ui.S(18)));
+		if(CheckerOf(layout) is not { } loading){ ShowSpellingText(L.F("{0}: no dictionary is turned on", layout.Name), caret); return; }
+		if(WordTracker.Single(text) is not { } found){ ShowSpellingText(L.T("Select one word first"), caret); return; }
+		var words = await Task.Run(async() =>
+		{
+			var checker = await loading;
+			return(checker.Knows(found.Word)) ? null : checker.Suggest(found.Word, 5, true);
+		});
+		if(Native.GetForegroundWindow() != window) return;
+		if(words == null) ShowSpellingText(L.F("{0}: spelled correctly", found.Word), caret);
+		else if(words.Count == 0) ShowSpellingText(L.F("{0}: not in the dictionary", found.Word), caret);
+		else
+		{
+			_selection =(window, found.Before, found.After);
+			_choices.ShowWords(words, caret);
+		}
+	}
+
+	/// <summary>
+	/// Closes the list of words when the caret may have moved, but not for a click in the list itself.
+	/// </summary>
+	void HideChoices(){
+		if(_choices.Visible && !_choices.Bounds.Contains(Cursor.Position)) _choices.Hide();
+	}
+
+	/// <summary>
+	/// Types the chosen word over the selected one, with the spaces and signs that were selected around it.
+	/// </summary>
+	/// <param name="word">The chosen word.</param>
+	void Insert(string word){
+		if(Native.GetForegroundWindow() != _selection.Window) return;
+		Native.SendText(0, _selection.Before + word + _selection.After);
+		_core.SkipWord();
+	}
+
+	/// <summary>
 	/// Closes the windows, removes the tray icon and frees everything before Typelit ends.
 	/// </summary>
 	protected override void ExitThreadCore(){
@@ -423,6 +489,7 @@ sealed class TrayApp : ApplicationContext
 		_hint.Dispose();
 		_spellingTimer.Dispose();
 		_spelling.Dispose();
+		_choices.Dispose();
 		_settingsForm?.Close();
 		CheatSheetForm.CloseOpen();
 		_core.Dispose();
@@ -437,7 +504,7 @@ sealed class TrayApp : ApplicationContext
 }
 
 /// <summary>
-/// Converts the selected text of the active window by way of the clipboard.
+/// Reads and converts the selected text of the active window by way of the clipboard.
 /// </summary>
 static class SelectionConverter
 {
@@ -447,9 +514,7 @@ static class SelectionConverter
 	/// <param name="core">Running core that knows the current language.</param>
 	/// <returns>A task that completes when the clipboard has been restored.</returns>
 	public static async Task ConvertAsync(Core core){
-		for(int i = 0; i < 40 && AnyModifierDown(); i++) await Task.Delay(25);
-		if(AnyModifierDown()) return;
-
+		if(!await KeysReleasedAsync()) return;
 		var layout = core.CurrentLayout(out bool excluded);
 		if(layout == null || excluded) return;
 
@@ -458,13 +523,7 @@ static class SelectionConverter
 			return;
 		}
 
-		Native.SendCtrlKey((ushort)'C');
-		var text = "";
-		for(int i = 0; i < 20 && text.Length == 0; i++){
-			await Task.Delay(30);
-			TryClipboard(() => text = Clipboard.GetText());
-		}
-
+		var text = await CopyAsync();
 		if(text.Length > 0){
 			int latin = text.Count(c => c is >= 'a' and <= 'z' or >= 'A' and <= 'Z');
 			int other = text.Count(c => char.IsLetter(c) && c > '\u024F');
@@ -478,8 +537,54 @@ static class SelectionConverter
 			}
 		}
 
+		Restore(saved);
+	}
+
+	/// <summary>
+	/// Copies the selected text and restores the clipboard at once.
+	/// </summary>
+	/// <returns>The text, which is empty when nothing is selected, or null when a modifier key stays held or the clipboard cannot be saved first.</returns>
+	public static async Task<string?> ReadAsync(){
+		if(!await KeysReleasedAsync()) return null;
+		if(SaveClipboard() is not { } saved || !TryClipboard(Clipboard.Clear)){
+			Log.Write("read selection: the clipboard could not be saved");
+			return null;
+		}
+		var text = await CopyAsync();
+		Restore(saved);
+		return text;
+	}
+
+	/// <summary>
+	/// Waits for a moment until the modifier keys of the key combination are released.
+	/// </summary>
+	/// <returns>True when no modifier key is held any more.</returns>
+	static async Task<bool> KeysReleasedAsync(){
+		for(int i = 0; i < 40 && AnyModifierDown(); i++) await Task.Delay(25);
+		return !AnyModifierDown();
+	}
+
+	/// <summary>
+	/// Copies the selected text to the empty clipboard.
+	/// </summary>
+	/// <returns>The text, or an empty string when nothing arrives.</returns>
+	static async Task<string> CopyAsync(){
+		Native.SendCtrlKey((ushort)'C');
+		var text = "";
+		for(int i = 0; i < 20 && text.Length == 0; i++){
+			await Task.Delay(30);
+			TryClipboard(() => text = Clipboard.GetText());
+		}
+		return text;
+	}
+
+	/// <summary>
+	/// Puts the saved contents back on the clipboard.
+	/// </summary>
+	/// <param name="saved">Copy made before the clipboard was used.</param>
+	static void Restore(DataObject saved){
 		bool restored = TryClipboard(() => { if(saved.GetFormats().Length > 0) Clipboard.SetDataObject(saved, true); else Clipboard.Clear(); });
-		if(!restored) Log.Write("convert selection: the clipboard could not be restored");
+		if(!restored) Log.Write("selection: the clipboard could not be restored");
 	}
 
 	/// <summary>

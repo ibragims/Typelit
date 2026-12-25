@@ -137,18 +137,17 @@ Check("армянский և: заглавные", Type(hy, "Ev EV"), "Եվ ԵՎ
 Check("армянский Caps Lock", Type(hy, "EREVAN TUN", caps: true), "ԵՐԵՎԱՆ ՏՈՒՆ");
 Check("армянский: Shift на ու", Type(hy, "Urbat"), "Ուրբատ");
 Check("армянский Ch", Type(hy, "Chkah"), "Չկահ");
-var ce = Layout.Load(Path.Combine(layoutsDir, "chechen-ingush.lzu"));
+var ce = Layout.Load(Path.Combine(layoutsDir, "chechen.lzu"));
 Check("чеченский Нохчийн", Type(ce, "Noxchijn"), "Нохчийн");
 Check("ингушский ГӀалгӀай", Type(ce, "Gqalgqaj"), "ГӀалгӀай");
 Check("чеченский кӀ хӀ тӀ чӀ кх", Type(ce, "kqant hqusam tqa chqara kxo"), "кӀант хӀусам тӀа чӀара кхо");
 Check("чеченский кх через k h", Type(ce, "kho"), "кхо");
 Check("чеченский заглавная КӀ", Type(ce, "Kqant"), "КӀант");
-Check("ингушский/чеченский: название", ce.Name, "ГӀалгӀай / Нохчийн");
 foreach(var(file, name, code) in new[] { ("ingush.lzu", "ГӀалгӀай", "INH"), ("chechen.lzu", "Нохчийн", "CE") }){
 	var separate = Layout.Load(Path.Combine(layoutsDir, file));
 	Check(file + ": название и код", separate.Name + " " + separate.Code, name + " " + code);
 	Check(file + ": набор", Type(separate, "Noxchijn Gqalgqaj k1ant"), "Нохчийн ГӀалгӀай кӀант");
-	Check(file + ": правила как в общем языке", string.Join(" ", separate.Rules.Select(r => r.Keyboard + r.Source + "=" + r.Result + "|" + r.EscapeResult)), string.Join(" ", ce.Rules.Select(r => r.Keyboard + r.Source + "=" + r.Result + "|" + r.EscapeResult)));
+	Check(file + ": одинаковые правила", string.Join(" ", separate.Rules.Select(r => r.Keyboard + r.Source + "=" + r.Result + "|" + r.EscapeResult)), string.Join(" ", ce.Rules.Select(r => r.Keyboard + r.Source + "=" + r.Result + "|" + r.EscapeResult)));
 }
 Check("палочка на 1", Type(ce, "k1ant g1alg1aj"), "кӀант гӀалгӀай");
 Check("палочка на & (AZERTY)", Type(ce.ForKeyboard("AZERTY"), "k&ant"), "кӀант");
@@ -157,9 +156,9 @@ Check("палочка на & при Caps Lock", Type(ce.ForKeyboard("AZERTY"), "
 Check("цифра 1 через Escape", Type(ce, "1\x1b"), "1");
 Check("сочетания для шпаргалки", ce.ForKeyboard("AZERTY").Combos.Count + " " + string.Join(" ", ce.Combos.Select(c => c.Typed + "=" + c.Letter)), "8 kq=кӀ gq=гӀ hq=хӀ tq=тӀ pq=пӀ cq=цӀ chq=чӀ kh=кх");
 var quick = new AppSettings();
-quick.Bindings["0000080C"] = "chechen-ingush.lzu";
-var avail = new List<string> { "russian.lzu", "chechen-ingush.lzu", "greek.lzu" };
-Check("быстрая смена: по умолчанию", string.Join(",", quick.QuickList(avail)), "chechen-ingush.lzu,russian.lzu");
+quick.Bindings["0000080C"] = "ingush.lzu";
+var avail = new List<string> { "russian.lzu", "ingush.lzu", "greek.lzu" };
+Check("быстрая смена: по умолчанию", string.Join(",", quick.QuickList(avail)), "ingush.lzu,russian.lzu");
 quick.QuickLanguages = new() { "greek.lzu", "missing.lzu" };
 Check("быстрая смена: свой список", string.Join(",", quick.QuickList(avail)), "greek.lzu");
 quick.SwitchHotkey = "Ctrl+Alt+J";
@@ -311,9 +310,9 @@ string SwitchTimes(Core core, int times){
 	}
 	return string.Join(" ", seen.Select(Path.GetFileNameWithoutExtension));
 }
-using var switching = new Core(new AppSettings { Bindings = new() { [Native.HklKey(windowsLayout)] = "chechen-ingush.lzu" } });
-Check("быстрая смена: исходный язык возвращается", SwitchTimes(switching, 4), "chechen-ingush russian chechen-ingush russian chechen-ingush");
-Check("быстрая смена: список запоминается", string.Join(",", switching.Settings.QuickLanguages!), "chechen-ingush.lzu,russian.lzu");
+using var switching = new Core(new AppSettings { Bindings = new() { [Native.HklKey(windowsLayout)] = "ingush.lzu" } });
+Check("быстрая смена: исходный язык возвращается", SwitchTimes(switching, 4), "ingush russian ingush russian ingush");
+Check("быстрая смена: список запоминается", string.Join(",", switching.Settings.QuickLanguages!), "ingush.lzu,russian.lzu");
 using var single = new Core(new AppSettings { Bindings = new() { [Native.HklKey(windowsLayout)] = "russian.lzu" } });
 var round = SwitchTimes(single, single.Layouts.Count).Split(' ');
 Check("быстрая смена: один язык - по кругу все", $"{round.Distinct().Count()} {round[^1]}", $"{single.Layouts.Count} russian");
@@ -338,6 +337,27 @@ using var holding = new Core(new AppSettings { ToggleHotkey = "F9", Bindings = n
 Check("удержание сочетания срабатывает один раз", PressF9(holding, Native.WM_KEYDOWN, Native.WM_KEYDOWN, Native.WM_KEYDOWN, 0x0101), "---- True");
 Check("после отпускания сочетание срабатывает снова", PressF9(holding, Native.WM_KEYDOWN, Native.WM_KEYDOWN, 0x0101), "+++ True");
 
+
+/// <summary>
+/// Presses keys while a list of words is open, without listening to the keyboard.
+/// </summary>
+/// <param name="core">Core to use.</param>
+/// <param name="keys">Virtual key codes; each key is pressed twice, as when it is held, and released.</param>
+/// <returns>The keys that the list received and whether every message was hidden.</returns>
+string PressInList(Core core, params uint[] keys){
+	var method = typeof(Core).GetMethod("HandleKey", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+	var seen = new List<string>();
+	bool hidden = true;
+	core.ListKey =(vk, modified) => { seen.Add(vk.ToString("X")); if(vk == 0x0D) core.ListKey = null; return true; };
+	foreach(var vk in keys)
+		foreach(var m in new[] { Native.WM_KEYDOWN, Native.WM_KEYDOWN, 0x0101 })
+			hidden &=(bool)method.Invoke(core, new object[] { m, new Native.KBDLLHOOKSTRUCT { vkCode = vk } })!;
+	return string.Join(" ", seen) + " " + hidden;
+}
+Check("список слов: клавиши не доходят до окна, удержание Enter тоже", PressInList(holding, 0x28, 0x0D), "28 D True");
+foreach(var(text, expected) in new[] { ("галгай", "|галгай|"), (" «кто-то», ", " «|кто-то|», "), ("два слова", "нет"), ("слово\r\n", "нет"), ("", "нет"), (" ... ", "нет"), ("гӀалгӀай ", "|гӀалгӀай| ") })
+	Check($"выделенное слово: '{text.Trim()}'",(WordTracker.Single(text) is { } one) ? $"{one.Before}|{one.Word}|{one.After}" : "нет", expected);
+
 var greekFile = Path.Combine(AppSettings.LayoutsDir, "greek.lzu");
 var bulgarianFile = Path.Combine(AppSettings.LayoutsDir, "bulgarian.lzu");
 var greekText = File.ReadAllText(greekFile);
@@ -352,10 +372,31 @@ Check("доставка: старый греческий заменён",(File.R
 Check("доставка: старый болгарский заменён",(File.ReadAllText(bulgarianFile) == bulgarianText) ? "да" : "нет", "да");
 Check("доставка: недостающий язык добавлен",(File.Exists(Path.Combine(AppSettings.LayoutsDir, "serbian.lzu"))) ? "да" : "нет", "да");
 var sharedFile = Path.Combine(AppSettings.LayoutsDir, "chechen-ingush.lzu");
-Check("доставка: общий язык остаётся у тех, у кого он есть",(File.Exists(sharedFile)) ? "да" : "нет", "да");
+var ingushText = File.ReadAllText(Path.Combine(layoutsDir, "ingush.lzu"));
+
+/// <summary>
+/// Starts with the former common language for Ingush and Chechen and replaces it.
+/// </summary>
+/// <param name="text">Text of the common language file.</param>
+/// <param name="interfaceLanguage">Code of the interface language.</param>
+/// <returns>Whether the file is still there, the language of the layout, the quick languages and the learned words.</returns>
+string Replace(string text, string interfaceLanguage){
+	File.WriteAllText(sharedFile, text);
+	var old = new AppSettings { UiLanguage = interfaceLanguage, Bindings = new() { ["80C080C"] = "chechen-ingush.lzu", ["813"] = "russian.lzu" }, QuickLanguages = new() { "russian.lzu", "chechen-ingush.lzu", "ingush.lzu" } };
+	old.Learned["chechen-ingush.lzu"] = new() { "kq" };
+	BundledLanguages.ReplaceShared(old);
+	return $"{File.Exists(sharedFile)} {old.Bindings["80C080C"]} {old.Bindings["813"]} {string.Join("+", old.QuickLanguages!)} {string.Join("+", old.Learned.Select(l => l.Key + "=" + string.Join(",", l.Value)))}";
+}
+Check("общий язык: заменён ингушским", Replace(ingushText, "ru"), "False ingush.lzu russian.lzu russian.lzu+ingush.lzu ingush.lzu=kq");
+Check("общий язык: заменён чеченским", Replace(ingushText, "ce"), "False chechen.lzu russian.lzu russian.lzu+chechen.lzu+ingush.lzu chechen.lzu=kq");
+Check("общий язык: старая версия без палочки на 1", Replace(ingushText.Replace("1 = Ӏ | 1\r\n", ""), "ru").Split(' ')[0], "False");
+Check("общий язык: со своими правилами остаётся", Replace(ingushText + "zz = жж\r\n", "ru"), "True chechen-ingush.lzu russian.lzu russian.lzu+chechen-ingush.lzu+ingush.lzu chechen-ingush.lzu=kq");
 File.Delete(sharedFile);
-BundledLanguages.Prepare(layoutsDir);
-Check("доставка: новым пользователям общий язык не добавляется", string.Join(",", Directory.GetFiles(layoutsDir, "*.lzu").Select(Path.GetFileName).Where(f => !File.Exists(Path.Combine(AppSettings.LayoutsDir, f!)))), "chechen-ingush.lzu");
+var oldInstall = Path.Combine(dataDir, "old-install");
+Directory.CreateDirectory(oldInstall);
+File.WriteAllText(Path.Combine(oldInstall, "chechen-ingush.lzu"), ingushText);
+BundledLanguages.Prepare(oldInstall);
+Check("общий язык: из старой папки программы не возвращается",(File.Exists(sharedFile)) ? "да" : "нет", "нет");
 File.WriteAllText(greekFile, oldGreek + "j = ξ\r\n");
 BundledLanguages.Prepare(layoutsDir);
 Check("доставка: свои правки не тронуты", File.ReadAllText(greekFile), oldGreek + "j = ξ\r\n");
@@ -410,6 +451,11 @@ foreach(var(id, right, pairs) in new[] {
 	var wordList = SpellChecker.Load(Dictionaries.PathOf(id), true);
 	Check($"проверка {id}: верные слова", string.Join(",", right.Split(' ').Where(w => !wordList.Knows(w))), "");
 	foreach(var(wrong, expected) in pairs) Check($"подсказка {id}: {wrong}",(wordList.Knows(wrong)) ? "верное" :(wordList.Suggest(wrong, 3).Contains(expected)) ? expected : string.Join(",", wordList.Suggest(wrong, 3)), expected);
+	var capitals = pairs[0].Item1.ToUpperInvariant();
+	Check($"слова для выделенного {id}: прописные", string.Join(",", wordList.Suggest(capitals, 5, true).Take(1)), pairs[0].Item2.ToUpperInvariant());
+	Check($"слова для выделенного {id}: первым то же, что при наборе", wordList.Suggest(pairs[0].Item1, 5, true).FirstOrDefault() ?? "", wordList.Suggest(pairs[0].Item1, 3).FirstOrDefault() ?? "-");
+	Check($"слова для выделенного {id}: не больше пяти",(wordList.Suggest(pairs[1].Item1, 5, true).Count is > 0 and <= 5) ? "да" : "нет", "да");
+	Check($"слова для выделенного {id}: без разрезанных", string.Join(",", pairs.SelectMany(p => wordList.Suggest(p.Item1, 5, true)).Where(w => w.Contains(' ') || w.Contains('-'))), "");
 	Check($"подсказка {id}: непохожее слово", string.Join(",", wordList.Suggest("щыщэщыщ", 3)), "");
 }
 var catalogFile = Path.Combine(downloads, "catalog.json");
@@ -426,13 +472,10 @@ Check("словари: словаря нет в списке", Fetch(), "Invalid
 Dictionaries.Delete("ru");
 Check("словари: удаление", Dictionaries.InstalledVersion("ru") ?? "нет", "нет");
 Environment.SetEnvironmentVariable("TYPELIT_DICTIONARIES", null);
-var own = new AppSettings { SpellCheck = new() { "ru" }, OwnWords = new() { ["ru"] = new() { "ютуб" } } };
-var ownCopy = own.Clone();
-ownCopy.OwnWords["ru"].Add("лайк");
-Check("настройки: свои слова копируются отдельно", string.Join(",", own.OwnWords["ru"]) + " " + string.Join(",", ownCopy.SpellCheck), "ютуб ru");
-var empty = new AppSettings { SpellCheck = null!, OwnWords = null!, AddWordHotkey = null! };
+var empty = new AppSettings { SpellCheck = null!, SuggestHotkey = null! };
 empty.Normalize();
-Check("настройки: пропущенные значения словарей", empty.SpellCheck.Count + " " + empty.OwnWords.Count + " " + empty.AddWordHotkey, "0 0 Ctrl+Alt+D");
+Check("настройки: пропущенные значения словарей", empty.SpellCheck.Count + " " + empty.SuggestHotkey, "0 Ctrl+Alt+S");
+Check("настройки: сочетание для выделенного слова копируется", new AppSettings { SuggestHotkey = "F8" }.Clone().SuggestHotkey, "F8");
 Directory.Delete(dataDir, true);
 
 var programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);

@@ -36,6 +36,6 @@
     <EmbeddedResource Include="..\..\Icons\ico\*.ico" LogicalName="icons/%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\Icons\tray\**\*.png" LogicalName="tray/%(RecursiveDir)%(Filename)%(Extension)" />
     <None Include="..\..\Lang\*.json" Link="Lang\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <None Include="..\..\Layouts\*.lzu" Link="Layouts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\Layouts\*.lzu" Exclude="..\..\Layouts\chechen-ingush.lzu" Link="Layouts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

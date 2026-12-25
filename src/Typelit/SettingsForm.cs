@@ -205,7 +205,6 @@ sealed class SettingsForm : Form
 				if(!_s.Learned.TryGetValue(file, out var mine)) _s.Learned[file] = mine = new List<string>();
 				mine.AddRange(words.Where(w => !mine.Contains(w, StringComparer.OrdinalIgnoreCase)));
 			}
-			_s.OwnWords = AppSettings.CopyWords(_core.Settings.OwnWords);
 			_s.LastUpdateCheck = _core.Settings.LastUpdateCheck;
 			_s.Save();
 			_core.ApplySettings(_s.Clone());
@@ -787,15 +786,15 @@ sealed class SettingsForm : Form
 		page.Controls.Add(Header(L.T("Dictionaries"), L.T("Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.")));
 		foreach(var info in Dictionaries.Known) page.Controls.Add(BuildDictionary(info));
 		var keys = new Card();
-		var box = new HotkeyBox { Value = Hotkey.Parse(_s.AddWordHotkey), AccessibleName = L.T("Add a word to the dictionary") };
-		box.ValueChanged +=() => { _s.AddWordHotkey = box.Value.ToString(); Commit(); };
-		keys.Controls.Add(new ItemRow(L.T("Add a word to the dictionary"), L.T("Press these keys while the hint is showing if the word is correct."), box));
+		var box = new HotkeyBox { Value = Hotkey.Parse(_s.SuggestHotkey), AccessibleName = L.T("Words for the selected text") };
+		box.ValueChanged +=() => { _s.SuggestHotkey = box.Value.ToString(); Commit(); };
+		keys.Controls.Add(new ItemRow(L.T("Words for the selected text"), L.T("Select a word and press these keys, then choose its replacement from the dictionary."), box));
 		page.Controls.Add(keys);
 		return page;
 	}
 
 	/// <summary>
-	/// Creates the card of a dictionary with its switch, its buttons and the user's own words.
+	/// Creates the card of a dictionary with its switch and its buttons.
 	/// </summary>
 	/// <param name="info">Dictionary to show.</param>
 	/// <returns>The card.</returns>
@@ -809,12 +808,9 @@ sealed class SettingsForm : Form
 		var source = new UiButton(L.T("Source"), ButtonKind.Link);
 		var buttons = new Row();
 		buttons.Controls.AddRange(new Control[] { download, update, delete, source });
-		var own = new TextBox { Multiline = true, AcceptsReturn = true, ScrollBars = ScrollBars.Vertical, Height = Ui.S(84), AccessibleName = L.T("My words, one per line") };
 		var body = new Stack { AutoHeight = true, Gap = Ui.S(8), Padding = new Padding(Ui.S(16), 0, Ui.S(16), Ui.S(16)) };
 		body.Controls.Add(Hint(L.F("Author: {0} · Licence: {1}", info.Author, info.License)));
 		body.Controls.Add(buttons);
-		body.Controls.Add(Hint(L.T("My words, one per line")));
-		body.Controls.Add(own);
 		card.Controls.Add(row);
 		card.Controls.Add(body);
 		bool showing = false;
@@ -876,24 +872,6 @@ sealed class SettingsForm : Form
 			ShowState();
 		}
 
-		/// <summary>
-		/// Shows the stored own words, unless the user is changing them.
-		/// </summary>
-		void ShowWords(){
-			if(own.Modified) return;
-			own.Text =(_core.Settings.OwnWords.TryGetValue(info.Id, out var words)) ? string.Join("\r\n", words) : "";
-		}
-
-		/// <summary>
-		/// Stores the own words when the user has changed them.
-		/// </summary>
-		void SaveWords(){
-			if(!own.Modified) return;
-			_core.Settings.OwnWords[info.Id] = own.Lines.Select(w => w.Trim()).Where(w => w.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-			own.Modified = false;
-			Commit();
-		}
-
 		toggle.CheckedChanged +=(_, _) => { if(!showing) Use(toggle.Checked); };
 		download.Click +=(_, _) => Fetch();
 		update.Click +=(_, _) => Fetch();
@@ -904,10 +882,6 @@ sealed class SettingsForm : Form
 			ShowState();
 		};
 		source.Click +=(_, _) => OpenUri(info.Source);
-		own.VisibleChanged +=(_, _) => ShowWords();
-		own.Enter +=(_, _) => ShowWords();
-		own.Leave +=(_, _) => SaveWords();
-		FormClosing +=(_, _) => SaveWords();
 		ShowState();
 		return card;
 	}
@@ -1094,6 +1068,7 @@ sealed class SettingsForm : Form
 		try
 		{
 			SettingsTransfer.Apply(package);
+			BundledLanguages.ReplaceShared(package.Settings);
 			_core.ReloadLayouts();
 			_core.ApplySettings(package.Settings.Clone());
 			MessageBox.Show(this, L.T("Settings imported."), "Typelit");

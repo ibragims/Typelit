@@ -148,17 +148,18 @@
     "Step {0} of {1}": "Корак {0} од {1}",
     "Dictionaries": "Речници",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit проверава сваку завршену реч и поред курсора показује како се пише. Ваш текст се не мења и ништо што куцате не напушта овај рачунар.",
-    "Add a word to the dictionary": "Додај реч у речник",
-    "Press these keys while the hint is showing if the word is correct.": "Притисните ове тастере док се види савет ако је реч исправна.",
     "Download": "Преузми",
     "Update": "Ажурирај",
     "Source": "Извор",
-    "My words, one per line": "Моје речи, по једна у реду",
     "Author: {0} · Licence: {1}": "Аутор: {0} · Лиценца: {1}",
     "Not downloaded · {0} MB": "Није преузет · {0} MB",
     "Downloading…": "Преузимање…",
     "Could not download the dictionary: {0}": "Преузимање речника није успело: {0}",
     "{0}: not in the dictionary": "{0}: нема је у речнику",
-    "{0}: add to the dictionary": "{0}: додај у речник"
+    "Words for the selected text": "Речи за изабрани текст",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Изаберите реч и притисните ове тастере, затим изаберите замену из речника.",
+    "{0}: spelled correctly": "{0}: исправно написано",
+    "Select one word first": "Прво изаберите једну реч",
+    "{0}: no dictionary is turned on": "{0}: ниједан речник није укључен"
   }
 }

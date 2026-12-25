@@ -148,17 +148,18 @@
     "Step {0} of {1}": "Addım {0} / {1}",
     "Dictionaries": "Lüğətlər",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit bitirdiyiniz hər sözü yoxlayır və kursorun yanında onun düzgün yazılışını göstərir. Mətniniz dəyişmir və yazdığınız heç nə bu kompüterdən çıxmır.",
-    "Add a word to the dictionary": "Lüğətə söz əlavə et",
-    "Press these keys while the hint is showing if the word is correct.": "Söz düzgündürsə, ipucu görünərkən bu düymələri basın.",
     "Download": "Endir",
     "Update": "Yenilə",
     "Source": "Mənbə",
-    "My words, one per line": "Mənim sözlərim, hər sətirdə bir söz",
     "Author: {0} · Licence: {1}": "Müəllif: {0} · Lisenziya: {1}",
     "Not downloaded · {0} MB": "Endirilməyib · {0} MB",
     "Downloading…": "Endirilir…",
     "Could not download the dictionary: {0}": "Lüğəti endirmək mümkün olmadı: {0}",
     "{0}: not in the dictionary": "{0}: lüğətdə yoxdur",
-    "{0}: add to the dictionary": "{0}: lüğətə əlavə et"
+    "Words for the selected text": "Seçilmiş mətn üçün sözlər",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Sözü seçib bu düymələri basın, sonra lüğətdən əvəzini seçin.",
+    "{0}: spelled correctly": "{0}: düzgün yazılıb",
+    "Select one word first": "Əvvəlcə bir söz seçin",
+    "{0}: no dictionary is turned on": "{0}: lüğət yandırılmayıb"
   }
 }

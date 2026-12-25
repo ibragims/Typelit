@@ -148,17 +148,18 @@
     "Step {0} of {1}": "Etapa {0} de {1}",
     "Dictionaries": "Dicionários",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "O Typelit verifica cada palavra concluída e mostra ao lado do cursor como ela se escreve. Seu texto não muda, e nada do que você digita sai deste computador.",
-    "Add a word to the dictionary": "Adicionar uma palavra ao dicionário",
-    "Press these keys while the hint is showing if the word is correct.": "Pressione estas teclas enquanto a dica estiver visível se a palavra estiver correta.",
     "Download": "Baixar",
     "Update": "Atualizar",
     "Source": "Fonte",
-    "My words, one per line": "Minhas palavras, uma por linha",
     "Author: {0} · Licence: {1}": "Autor: {0} · Licença: {1}",
     "Not downloaded · {0} MB": "Não baixado · {0} MB",
     "Downloading…": "Baixando…",
     "Could not download the dictionary: {0}": "Não foi possível baixar o dicionário: {0}",
     "{0}: not in the dictionary": "{0}: não está no dicionário",
-    "{0}: add to the dictionary": "{0}: adicionar ao dicionário"
+    "Words for the selected text": "Palavras para o texto selecionado",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Selecione uma palavra e pressione estas teclas; depois escolha a substituição no dicionário.",
+    "{0}: spelled correctly": "{0}: escrito corretamente",
+    "Select one word first": "Selecione primeiro uma só palavra",
+    "{0}: no dictionary is turned on": "{0}: nenhum dicionário ativado"
   }
 }

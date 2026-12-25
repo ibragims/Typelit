@@ -148,17 +148,18 @@
     "Step {0} of {1}": "Крок {0} з {1}",
     "Dictionaries": "Слоўнікі",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit правярае кожнае скончанае слова і паказвае каля курсора, як яно пішацца. Сам тэкст не змяняецца, і тое, што вы друкуеце, нікуды не адпраўляецца.",
-    "Add a word to the dictionary": "Дадаць слова ў слоўнік",
-    "Press these keys while the hint is showing if the word is correct.": "Націсніце гэтыя клавішы, пакуль бачная падказка, калі слова напісана правільна.",
     "Download": "Спампаваць",
     "Update": "Абнавіць",
     "Source": "Крыніца",
-    "My words, one per line": "Мае словы, па адным у радку",
     "Author: {0} · Licence: {1}": "Аўтар: {0} · Ліцэнзія: {1}",
     "Not downloaded · {0} MB": "Не спампаваны · {0} МБ",
     "Downloading…": "Спампоўванне…",
     "Could not download the dictionary: {0}": "Не ўдалося спампаваць слоўнік: {0}",
     "{0}: not in the dictionary": "{0}: няма ў слоўніку",
-    "{0}: add to the dictionary": "{0}: дадаць у слоўнік"
+    "Words for the selected text": "Словы для вылучанага тэксту",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Вылучыце слова і націсніце гэтыя клавішы, потым выберыце яму замену са слоўніка.",
+    "{0}: spelled correctly": "{0}: напісана правільна",
+    "Select one word first": "Спачатку вылучыце адно слова",
+    "{0}: no dictionary is turned on": "{0}: слоўнік не ўключаны"
   }
 }

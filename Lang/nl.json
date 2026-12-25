@@ -148,17 +148,18 @@
     "Step {0} of {1}": "Stap {0} van {1}",
     "Dictionaries": "Woordenboeken",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit controleert elk woord dat u afmaakt en toont naast de cursor hoe het wordt geschreven. Uw tekst verandert niet en niets van wat u typt verlaat deze computer.",
-    "Add a word to the dictionary": "Woord toevoegen aan het woordenboek",
-    "Press these keys while the hint is showing if the word is correct.": "Druk op deze toetsen zolang de hint zichtbaar is als het woord klopt.",
     "Download": "Downloaden",
     "Update": "Bijwerken",
     "Source": "Bron",
-    "My words, one per line": "Mijn woorden, één per regel",
     "Author: {0} · Licence: {1}": "Auteur: {0} · Licentie: {1}",
     "Not downloaded · {0} MB": "Niet gedownload · {0} MB",
     "Downloading…": "Downloaden…",
     "Could not download the dictionary: {0}": "Het woordenboek kon niet worden gedownload: {0}",
     "{0}: not in the dictionary": "{0}: niet in het woordenboek",
-    "{0}: add to the dictionary": "{0}: toevoegen aan het woordenboek"
+    "Words for the selected text": "Woorden voor de geselecteerde tekst",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Selecteer een woord en druk op deze toetsen; kies daarna de vervanging uit het woordenboek.",
+    "{0}: spelled correctly": "{0}: goed gespeld",
+    "Select one word first": "Selecteer eerst één woord",
+    "{0}: no dictionary is turned on": "{0}: geen woordenboek ingeschakeld"
   }
 }

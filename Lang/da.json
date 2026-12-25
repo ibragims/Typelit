@@ -148,17 +148,18 @@
     "Step {0} of {1}": "Trin {0} af {1}",
     "Dictionaries": "Ordbøger",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit kontrollerer hvert ord, du skriver færdigt, og viser ved markøren, hvordan det staves. Din tekst ændres ikke, og intet af det, du skriver, forlader denne computer.",
-    "Add a word to the dictionary": "Føj et ord til ordbogen",
-    "Press these keys while the hint is showing if the word is correct.": "Tryk på disse taster, mens tippet vises, hvis ordet er rigtigt.",
     "Download": "Hent",
     "Update": "Opdater",
     "Source": "Kilde",
-    "My words, one per line": "Mine ord, ét pr. linje",
     "Author: {0} · Licence: {1}": "Forfatter: {0} · Licens: {1}",
     "Not downloaded · {0} MB": "Ikke hentet · {0} MB",
     "Downloading…": "Henter…",
     "Could not download the dictionary: {0}": "Ordbogen kunne ikke hentes: {0}",
     "{0}: not in the dictionary": "{0}: ikke i ordbogen",
-    "{0}: add to the dictionary": "{0}: føj til ordbogen"
+    "Words for the selected text": "Ord til den markerede tekst",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Markér et ord, tryk på disse taster, og vælg derefter en erstatning fra ordbogen.",
+    "{0}: spelled correctly": "{0}: stavet rigtigt",
+    "Select one word first": "Markér først ét ord",
+    "{0}: no dictionary is turned on": "{0}: ingen ordbog er slået til"
   }
 }

@@ -148,17 +148,18 @@
     "Step {0} of {1}": "Hapi {0} nga {1}",
     "Dictionaries": "Fjalorët",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit kontrollon çdo fjalë të përfunduar dhe tregon pranë kursorit si shkruhet. Teksti juaj nuk ndryshon dhe asgjë që shtypni nuk del nga ky kompjuter.",
-    "Add a word to the dictionary": "Shto një fjalë në fjalor",
-    "Press these keys while the hint is showing if the word is correct.": "Shtypni këto taste ndërsa shihet këshilla, nëse fjala është e saktë.",
     "Download": "Shkarko",
     "Update": "Përditëso",
     "Source": "Burimi",
-    "My words, one per line": "Fjalët e mia, një për rresht",
     "Author: {0} · Licence: {1}": "Autori: {0} · Licenca: {1}",
     "Not downloaded · {0} MB": "Nuk është shkarkuar · {0} MB",
     "Downloading…": "Po shkarkohet…",
     "Could not download the dictionary: {0}": "Fjalori nuk u shkarkua dot: {0}",
     "{0}: not in the dictionary": "{0}: nuk është në fjalor",
-    "{0}: add to the dictionary": "{0}: shto në fjalor"
+    "Words for the selected text": "Fjalë për tekstin e përzgjedhur",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Përzgjidhni një fjalë dhe shtypni këto taste, pastaj zgjidhni zëvendësimin nga fjalori.",
+    "{0}: spelled correctly": "{0}: shkruar saktë",
+    "Select one word first": "Përzgjidhni më parë një fjalë",
+    "{0}: no dictionary is turned on": "{0}: asnjë fjalor nuk është aktivizuar"
   }
 }

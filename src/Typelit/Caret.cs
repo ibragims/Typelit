@@ -199,12 +199,22 @@ sealed class HintWindow : Form
 			ClientSize = new Size(size.Width + Ui.S(20), size.Height + Ui.S(10));
 			Invalidate();
 		}
-		var screen = Screen.FromRectangle(caret).WorkingArea;
-		int x = Math.Clamp(caret.Left, screen.Left, screen.Right - Width);
-		int under = caret.Bottom + Ui.S(6), over = caret.Top - Height - Ui.S(6);
-		int y =((above && over >= screen.Top) || under + Height > screen.Bottom) ? over : under;
-		Location = new Point(x, y);
+		Location = Place(Size, caret, above);
 		if(!Visible) Show();
+	}
+
+	/// <summary>
+	/// Finds the place for a window next to the caret that stays on the screen.
+	/// </summary>
+	/// <param name="size">Size of the window.</param>
+	/// <param name="caret">Caret in screen coordinates.</param>
+	/// <param name="above">Whether the window belongs above the caret.</param>
+	/// <returns>The upper left corner of the window.</returns>
+	public static Point Place(Size size, Rectangle caret, bool above){
+		var screen = Screen.FromRectangle(caret).WorkingArea;
+		int x = Math.Clamp(caret.Left, screen.Left, Math.Max(screen.Left, screen.Right - size.Width));
+		int under = caret.Bottom + Ui.S(6), over = caret.Top - size.Height - Ui.S(6);
+		return new Point(x,((above && over >= screen.Top) || under + size.Height > screen.Bottom) ? over : under);
 	}
 
 	/// <summary>

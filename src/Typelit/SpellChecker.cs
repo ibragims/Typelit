@@ -68,19 +68,29 @@ sealed class SpellChecker
 	public bool Knows(string word) => _words.Check(word.Replace(TypedPalochka, Palochka));
 
 	/// <summary>
-	/// Finds the most likely right spellings of an unknown word. Words that sound the same come first, and a dictionary that lacks many words gives only those.
+	/// Finds the most likely right spellings of an unknown word. Words that sound the same come first, and a dictionary that lacks many words gives only those unless a wide search is asked for.
 	/// </summary>
 	/// <param name="word">Unknown word.</param>
 	/// <param name="count">Largest number of spellings to return.</param>
+	/// <param name="wide">Whether to add words that only look similar in any dictionary.</param>
 	/// <returns>The spellings, the most likely one first; the list is empty when nothing is similar.</returns>
-	public List<string> Suggest(string word, int count){
+	public List<string> Suggest(string word, int count, bool wide = false){
+		bool capitals = word.Length > 1 && word == word.ToUpperInvariant();
 		word = word.Replace(TypedPalochka, Palochka);
 		var lower = word.ToLowerInvariant();
 		var near = Edits(lower).Prepend(lower).Distinct().ToList();
 		var found = near.Select(Known).OfType<string>().ToList();
-		if(found.Count == 0 &&(!_partial || word.Length > ShortWord)) found = near.SelectMany(Edits).Distinct().Select(Known).OfType<string>().ToList();
-		return found.Concat((_partial) ? Array.Empty<string>() : _words.Suggest(word)).Select(w =>(char.IsUpper(word[0])) ? Capital(w) : w).Where(w => w != word).DistinctBy(w => w.Replace('ё', 'е')).Take(count).Select(w => w.Replace(Palochka, TypedPalochka)).ToList();
+		if(found.Count == 0 &&(!_partial || wide || word.Length > ShortWord)) found = near.SelectMany(Edits).Distinct().Select(Known).OfType<string>().ToList();
+		return found.Concat((_partial && !wide) ? Array.Empty<string>() : _words.Suggest(word).Where(w => !_partial || !IsSplit(w, word))).Select(w =>(capitals) ? w.ToUpperInvariant() :(char.IsUpper(word[0])) ? Capital(w) : w).Where(w => w != word).DistinctBy(w => w.Replace('ё', 'е')).Take(count).Select(w => w.Replace(Palochka, TypedPalochka)).ToList();
 	}
+
+	/// <summary>
+	/// Tells whether a suggestion only cuts the word in two.
+	/// </summary>
+	/// <param name="suggestion">Suggested spelling.</param>
+	/// <param name="word">Unknown word.</param>
+	/// <returns>True when the suggestion has a space, or a hyphen that the word does not have.</returns>
+	static bool IsSplit(string suggestion, string word) => suggestion.Contains(' ') ||(suggestion.Contains('-') && !word.Contains('-'));
 
 	/// <summary>
 	/// Looks up a word in lower case, also as a name.

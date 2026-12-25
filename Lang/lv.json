@@ -148,17 +148,18 @@
     "Step {0} of {1}": "{0}. solis no {1}",
     "Dictionaries": "Vārdnīcas",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit pārbauda katru pabeigto vārdu un blakus kursoram parāda, kā to raksta. Jūsu teksts nemainās, un nekas no rakstītā neatstāj šo datoru.",
-    "Add a word to the dictionary": "Pievienot vārdu vārdnīcai",
-    "Press these keys while the hint is showing if the word is correct.": "Nospiediet šos taustiņus, kamēr redzams padoms, ja vārds ir pareizs.",
     "Download": "Lejupielādēt",
     "Update": "Atjaunināt",
     "Source": "Avots",
-    "My words, one per line": "Mani vārdi, pa vienam rindā",
     "Author: {0} · Licence: {1}": "Autors: {0} · Licence: {1}",
     "Not downloaded · {0} MB": "Nav lejupielādēta · {0} MB",
     "Downloading…": "Lejupielādē…",
     "Could not download the dictionary: {0}": "Neizdevās lejupielādēt vārdnīcu: {0}",
     "{0}: not in the dictionary": "{0}: nav vārdnīcā",
-    "{0}: add to the dictionary": "{0}: pievienot vārdnīcai"
+    "Words for the selected text": "Vārdi atlasītajam tekstam",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Atlasiet vārdu un nospiediet šos taustiņus, tad izvēlieties aizstājēju no vārdnīcas.",
+    "{0}: spelled correctly": "{0}: uzrakstīts pareizi",
+    "Select one word first": "Vispirms atlasiet vienu vārdu",
+    "{0}: no dictionary is turned on": "{0}: neviena vārdnīca nav ieslēgta"
   }
 }

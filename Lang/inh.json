@@ -148,17 +148,18 @@
     "Step {0} of {1}": "{1} кхоачамах {0} баьб",
     "Dictionaries": "Дошлоргаш",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit-о хӀара яздаь даьнна дош тахк, хайтарга юхе из нийса мишта язду а хьахьокх. Шун йоазув хувцалац, аш яздер укх компьютера чура арадалац.",
-    "Add a word to the dictionary": "Дошлорга тӀа дош тӀатоха",
-    "Press these keys while the hint is showing if the word is correct.": "Дош нийса яздаь дале, хьехам гуш болаш укх лакашта пӀелг тоӀабе.",
     "Download": "Чуяккха",
     "Update": "Кердадаккха",
     "Source": "Хьаст",
-    "My words, one per line": "Са дешаш, хӀара мугӀарера цхьацца",
     "Author: {0} · Licence: {1}": "Автор: {0} · Пурам: {1}",
     "Not downloaded · {0} MB": "Чуяьккха яц · {0} МБ",
     "Downloading…": "Чуйоаккх…",
     "Could not download the dictionary: {0}": "Дошлорг чуяккха маганзар: {0}",
     "{0}: not in the dictionary": "{0}: дошлорга тӀа дац",
-    "{0}: add to the dictionary": "{0}: дошлорга тӀатоха"
+    "Words for the selected text": "Белгалдаьча алапайоазонна дешаш",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Дош белгалде, укх лакашта пӀелг тоӀабе, тӀаккха дошлорга тӀара хувцам харжа.",
+    "{0}: spelled correctly": "{0}: нийса яздаьд",
+    "Select one word first": "Хьалха цхьа дош белгалде",
+    "{0}: no dictionary is turned on": "{0}: дошлорг хьалатӀадаьккха дац"
   }
 }

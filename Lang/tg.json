@@ -148,17 +148,18 @@
     "Step {0} of {1}": "Қадами {0} аз {1}",
     "Dictionaries": "Луғатҳо",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit ҳар як калимаи анҷомёфтаро месанҷад ва дар назди курсор навишти дурусти онро нишон медиҳад. Матни шумо тағйир намеёбад ва навиштаҳоятон аз ин компютер берун намераванд.",
-    "Add a word to the dictionary": "Ба луғат калима илова кардан",
-    "Press these keys while the hint is showing if the word is correct.": "Агар калима дуруст бошад, ҳангоми намоён будани маслиҳат ин тугмаҳоро пахш кунед.",
     "Download": "Боргирӣ",
     "Update": "Навсозӣ",
     "Source": "Манбаъ",
-    "My words, one per line": "Калимаҳои ман, дар ҳар сатр яктоӣ",
     "Author: {0} · Licence: {1}": "Муаллиф: {0} · Иҷозатнома: {1}",
     "Not downloaded · {0} MB": "Боргирӣ нашудааст · {0} МБ",
     "Downloading…": "Боргирӣ шуда истодааст…",
     "Could not download the dictionary: {0}": "Луғатро боргирӣ кардан муяссар нашуд: {0}",
     "{0}: not in the dictionary": "{0}: дар луғат нест",
-    "{0}: add to the dictionary": "{0}: ба луғат илова кардан"
+    "Words for the selected text": "Калимаҳо барои матни интихобшуда",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Калимаро интихоб карда, ин тугмаҳоро пахш кунед, баъд ивазашро аз луғат интихоб кунед.",
+    "{0}: spelled correctly": "{0}: дуруст навишта шудааст",
+    "Select one word first": "Аввал як калимаро интихоб кунед",
+    "{0}: no dictionary is turned on": "{0}: луғат фаъол нашудааст"
   }
 }

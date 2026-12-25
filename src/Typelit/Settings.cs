@@ -12,14 +12,13 @@ public sealed class AppSettings
 	public string ToggleHotkey { get; set; } = "Ctrl+Alt+K";
 	public string ConvertHotkey { get; set; } = "Ctrl+Alt+Shift+K";
 	public string SwitchHotkey { get; set; } = "Ctrl+Alt+L";
-	public string AddWordHotkey { get; set; } = "Ctrl+Alt+D";
+	public string SuggestHotkey { get; set; } = "Ctrl+Alt+S";
 	public List<string>? QuickLanguages { get; set; }
 	public bool UseEscape { get; set; } = true;
 	public bool LearnFromEscape { get; set; } = true;
 	public Dictionary<string, List<string>> Learned { get; set; } = new();
 	public bool CursorHint { get; set; } = true;
 	public List<string> SpellCheck { get; set; } = new();
-	public Dictionary<string, List<string>> OwnWords { get; set; } = new();
 	public bool SwitchSound { get; set; }
 	public bool CheckUpdates { get; set; } = true;
 	public DateTime LastUpdateCheck { get; set; }
@@ -37,14 +36,13 @@ public sealed class AppSettings
 		ToggleHotkey = ToggleHotkey,
 		ConvertHotkey = ConvertHotkey,
 		SwitchHotkey = SwitchHotkey,
-		AddWordHotkey = AddWordHotkey,
+		SuggestHotkey = SuggestHotkey,
 		QuickLanguages =(QuickLanguages == null) ? null : new(QuickLanguages),
 		UseEscape = UseEscape,
 		LearnFromEscape = LearnFromEscape,
 		Learned = CopyWords(Learned),
 		CursorHint = CursorHint,
 		SpellCheck = new(SpellCheck),
-		OwnWords = CopyWords(OwnWords),
 		SwitchSound = SwitchSound,
 		CheckUpdates = CheckUpdates,
 		LastUpdateCheck = LastUpdateCheck,
@@ -91,10 +89,9 @@ public sealed class AppSettings
 		ToggleHotkey ??= defaults.ToggleHotkey;
 		ConvertHotkey ??= defaults.ConvertHotkey;
 		SwitchHotkey ??= defaults.SwitchHotkey;
-		AddWordHotkey ??= defaults.AddWordHotkey;
+		SuggestHotkey ??= defaults.SuggestHotkey;
 		QuickLanguages = QuickLanguages?.Where(f => !string.IsNullOrWhiteSpace(f)).ToList();
 		Learned = JoinWords(Learned);
-		OwnWords = JoinWords(OwnWords);
 		SpellCheck =(SpellCheck ?? new()).Where(id => !string.IsNullOrWhiteSpace(id)).ToList();
 		Exclusions =(Exclusions ?? new()).Where(e => !string.IsNullOrWhiteSpace(e)).ToList();
 		UiLanguage ??= defaults.UiLanguage;

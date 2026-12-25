@@ -148,17 +148,18 @@
     "Step {0} of {1}": "{1} dan {0}-qadam",
     "Dictionaries": "Lugʻatlar",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit tugatilgan har bir soʻzni tekshiradi va kursor yonida uning toʻgʻri yozilishini koʻrsatadi. Matningiz oʻzgarmaydi va yozganlaringiz bu kompyuterdan chiqmaydi.",
-    "Add a word to the dictionary": "Lugʻatga soʻz qoʻshish",
-    "Press these keys while the hint is showing if the word is correct.": "Soʻz toʻgʻri boʻlsa, maslahat koʻrinib turganda shu tugmalarni bosing.",
     "Download": "Yuklab olish",
     "Update": "Yangilash",
     "Source": "Manba",
-    "My words, one per line": "Mening soʻzlarim, har qatorda bittadan",
     "Author: {0} · Licence: {1}": "Muallif: {0} · Litsenziya: {1}",
     "Not downloaded · {0} MB": "Yuklab olinmagan · {0} MB",
     "Downloading…": "Yuklab olinmoqda…",
     "Could not download the dictionary: {0}": "Lugʻatni yuklab boʻlmadi: {0}",
     "{0}: not in the dictionary": "{0}: lugʻatda yoʻq",
-    "{0}: add to the dictionary": "{0}: lugʻatga qoʻshish"
+    "Words for the selected text": "Tanlangan matn uchun soʻzlar",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Soʻzni tanlab, shu tugmalarni bosing, soʻng lugʻatdan oʻrniga qoʻyiladigan soʻzni tanlang.",
+    "{0}: spelled correctly": "{0}: toʻgʻri yozilgan",
+    "Select one word first": "Avval bitta soʻzni tanlang",
+    "{0}: no dictionary is turned on": "{0}: lugʻat yoqilmagan"
   }
 }

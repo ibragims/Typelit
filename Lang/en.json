@@ -148,17 +148,18 @@
     "Step {0} of {1}": "Step {0} of {1}",
     "Dictionaries": "Dictionaries",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.",
-    "Add a word to the dictionary": "Add a word to the dictionary",
-    "Press these keys while the hint is showing if the word is correct.": "Press these keys while the hint is showing if the word is correct.",
     "Download": "Download",
     "Update": "Update",
     "Source": "Source",
-    "My words, one per line": "My words, one per line",
     "Author: {0} · Licence: {1}": "Author: {0} · Licence: {1}",
     "Not downloaded · {0} MB": "Not downloaded · {0} MB",
     "Downloading…": "Downloading…",
     "Could not download the dictionary: {0}": "Could not download the dictionary: {0}",
     "{0}: not in the dictionary": "{0}: not in the dictionary",
-    "{0}: add to the dictionary": "{0}: add to the dictionary"
+    "Words for the selected text": "Words for the selected text",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Select a word and press these keys, then choose its replacement from the dictionary.",
+    "{0}: spelled correctly": "{0}: spelled correctly",
+    "Select one word first": "Select one word first",
+    "{0}: no dictionary is turned on": "{0}: no dictionary is turned on"
   }
 }

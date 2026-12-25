@@ -214,9 +214,12 @@ Name: "adminstart"; Description: "{cm:TaskAdmin}"; Flags: unchecked; Check: InPr
 Name: "perapp"; Description: "{cm:TaskPerApp}"; GroupDescription: "{cm:GroupWindows}"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
+[InstallDelete]
+Type: files; Name: "{app}\Layouts\chechen-ingush.lzu"
+
 [Files]
 Source: "..\publish\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\Layouts\*.lzu"; DestDir: "{app}\Layouts"; Flags: ignoreversion
+Source: "..\Layouts\*.lzu"; Excludes: "chechen-ingush.lzu"; DestDir: "{app}\Layouts"; Flags: ignoreversion
 Source: "..\Lang\*.json"; DestDir: "{app}\Lang"; Flags: ignoreversion
 Source: "..\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\THIRD-PARTY.txt"; DestDir: "{app}"; Flags: ignoreversion

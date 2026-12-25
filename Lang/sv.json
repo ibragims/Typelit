@@ -148,17 +148,18 @@
     "Step {0} of {1}": "Steg {0} av {1}",
     "Dictionaries": "Ordlistor",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit kontrollerar varje ord du skriver klart och visar vid markören hur det stavas. Din text ändras inte och inget av det du skriver lämnar den här datorn.",
-    "Add a word to the dictionary": "Lägg till ett ord i ordlistan",
-    "Press these keys while the hint is showing if the word is correct.": "Tryck på de här tangenterna medan tipset visas om ordet är rätt.",
     "Download": "Ladda ned",
     "Update": "Uppdatera",
     "Source": "Källa",
-    "My words, one per line": "Mina ord, ett per rad",
     "Author: {0} · Licence: {1}": "Upphovsman: {0} · Licens: {1}",
     "Not downloaded · {0} MB": "Inte nedladdad · {0} MB",
     "Downloading…": "Laddar ned…",
     "Could not download the dictionary: {0}": "Det gick inte att ladda ned ordlistan: {0}",
     "{0}: not in the dictionary": "{0}: finns inte i ordlistan",
-    "{0}: add to the dictionary": "{0}: lägg till i ordlistan"
+    "Words for the selected text": "Ord för den markerade texten",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Markera ett ord och tryck på de här tangenterna, välj sedan en ersättning ur ordlistan.",
+    "{0}: spelled correctly": "{0}: rättstavat",
+    "Select one word first": "Markera ett ord först",
+    "{0}: no dictionary is turned on": "{0}: ingen ordlista är påslagen"
   }
 }

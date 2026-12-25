@@ -66,7 +66,7 @@ sealed class Core : IDisposable
 		_kbHook = _msHook = IntPtr.Zero;
 	}
 
-	Hotkey _toggle, _convert, _switch, _addWord;
+	Hotkey _toggle, _convert, _switch, _suggest;
 
 	public Hotkey Toggle => _toggle;
 
@@ -90,11 +90,20 @@ sealed class Core : IDisposable
 	public event Action<Layout, string>? WordTyped;
 
 	public event Action? CaretMoved;
-	public event Action? AddWordRequested;
+	public event Action? SuggestRequested;
 
-	public bool CanAddWord { get; set; }
+	/// <summary>
+	/// Receives the key presses while a list of words is open. It gets the virtual key code and whether Ctrl, Alt or a Windows key is held, and returns whether to hide the key press.
+	/// </summary>
+	public Func<uint, bool, bool>? ListKey { get; set; }
 
-	public Hotkey AddWord => _addWord;
+	/// <summary>
+	/// Leaves the word at the caret out of the spelling check, because Typelit has just inserted it.
+	/// </summary>
+	public void SkipWord(){
+		DropCombination();
+		_typed.SkipWord();
+	}
 
 	/// <summary>
 	/// Drops the unfinished combination and the word being typed, because the caret may be somewhere else.
@@ -156,7 +165,7 @@ sealed class Core : IDisposable
 		_toggle = Hotkey.Parse(Settings.ToggleHotkey);
 		_convert = Hotkey.Parse(Settings.ConvertHotkey);
 		_switch = Hotkey.Parse(Settings.SwitchHotkey);
-		_addWord = Hotkey.Parse(Settings.AddWordHotkey);
+		_suggest = Hotkey.Parse(Settings.SuggestHotkey);
 	}
 
 	/// <summary>
@@ -358,6 +367,10 @@ sealed class Core : IDisposable
 		bool shift = _lshift || _rshift;
 		bool ctrl = _lctrl || _rctrl, alt = _lalt || _ralt, win = _lwin || _rwin;
 		bool altGr = _ralt && !_lalt;
+		if(ListKey?.Invoke(vk, ctrl || alt || win) == true){
+			HoldHotkey(vk);
+			return true;
+		}
 
 		var hkl = ForegroundLayout(out var hwnd, out var pid);
 		if(hwnd != _lastHwnd){
@@ -385,9 +398,9 @@ sealed class Core : IDisposable
 			SwitchLanguage(hkl);
 			return true;
 		}
-		if(!altGr && CanAddWord && _addWord.Matches(vk, ctrl, alt, shift, win)){
+		if(!altGr && _suggest.Matches(vk, ctrl, alt, shift, win)){
 			HoldHotkey(vk);
-			AddWordRequested?.Invoke();
+			SuggestRequested?.Invoke();
 			return true;
 		}
 

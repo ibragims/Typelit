@@ -63,6 +63,7 @@ static class Program
 		if(LoadSettings() is not { } settings) return 1;
 		bool firstRun = !settings.FirstRunDone;
 		BundledLanguages.Prepare(Path.Combine(AppContext.BaseDirectory, "Layouts"));
+		BundledLanguages.ReplaceShared(settings);
 		if(firstRun) DefaultBindings(settings);
 		RemoveHiddenBindings(settings);
 		settings.FirstRunDone = true;

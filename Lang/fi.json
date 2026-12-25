@@ -148,17 +148,18 @@
     "Step {0} of {1}": "Vaihe {0}/{1}",
     "Dictionaries": "Sanastot",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit tarkistaa jokaisen valmiin sanan ja näyttää kohdistimen vieressä, miten se kirjoitetaan. Tekstisi ei muutu, eikä mikään kirjoittamasi poistu tältä tietokoneelta.",
-    "Add a word to the dictionary": "Lisää sana sanastoon",
-    "Press these keys while the hint is showing if the word is correct.": "Paina näitä näppäimiä vihjeen näkyessä, jos sana on oikein.",
     "Download": "Lataa",
     "Update": "Päivitä",
     "Source": "Lähde",
-    "My words, one per line": "Omat sanat, yksi riviä kohden",
     "Author: {0} · Licence: {1}": "Tekijä: {0} · Lisenssi: {1}",
     "Not downloaded · {0} MB": "Ei ladattu · {0} Mt",
     "Downloading…": "Ladataan…",
     "Could not download the dictionary: {0}": "Sanaston lataaminen epäonnistui: {0}",
     "{0}: not in the dictionary": "{0}: ei sanastossa",
-    "{0}: add to the dictionary": "{0}: lisää sanastoon"
+    "Words for the selected text": "Sanoja valitulle tekstille",
+    "Select a word and press these keys, then choose its replacement from the dictionary.": "Valitse sana ja paina näitä näppäimiä, valitse sitten korvaava sana sanastosta.",
+    "{0}: spelled correctly": "{0}: oikein kirjoitettu",
+    "Select one word first": "Valitse ensin yksi sana",
+    "{0}: no dictionary is turned on": "{0}: sanastoa ei ole otettu käyttöön"
   }
 }
