@@ -147,6 +147,7 @@
     "Done": "Klar",
     "Step {0} of {1}": "Steg {0} av {1}",
     "Dictionaries": "Ordlistor",
+    "Shortcuts": "Kortkommandon",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit kontrollerar varje ord du skriver klart och visar vid markören hur det stavas. Din text ändras inte och inget av det du skriver lämnar den här datorn.",
     "Download": "Ladda ned",
     "Update": "Uppdatera",

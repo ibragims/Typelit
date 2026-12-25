@@ -165,7 +165,7 @@ sealed class Core : IDisposable
 		_toggle = Hotkey.Parse(Settings.ToggleHotkey);
 		_convert = Hotkey.Parse(Settings.ConvertHotkey);
 		_switch = Hotkey.Parse(Settings.SwitchHotkey);
-		_suggest = Hotkey.Parse(Settings.SuggestHotkey);
+		_suggest = Hotkey.Parse(Settings.WordsHotkey);
 	}
 
 	/// <summary>

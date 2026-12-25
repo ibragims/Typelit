@@ -12,7 +12,7 @@ public sealed class AppSettings
 	public string ToggleHotkey { get; set; } = "Ctrl+Alt+K";
 	public string ConvertHotkey { get; set; } = "Ctrl+Alt+Shift+K";
 	public string SwitchHotkey { get; set; } = "Ctrl+Alt+L";
-	public string SuggestHotkey { get; set; } = "Ctrl+Alt+S";
+	public string WordsHotkey { get; set; } = "Ctrl+Space";
 	public List<string>? QuickLanguages { get; set; }
 	public bool UseEscape { get; set; } = true;
 	public bool LearnFromEscape { get; set; } = true;
@@ -36,7 +36,7 @@ public sealed class AppSettings
 		ToggleHotkey = ToggleHotkey,
 		ConvertHotkey = ConvertHotkey,
 		SwitchHotkey = SwitchHotkey,
-		SuggestHotkey = SuggestHotkey,
+		WordsHotkey = WordsHotkey,
 		QuickLanguages =(QuickLanguages == null) ? null : new(QuickLanguages),
 		UseEscape = UseEscape,
 		LearnFromEscape = LearnFromEscape,
@@ -89,7 +89,7 @@ public sealed class AppSettings
 		ToggleHotkey ??= defaults.ToggleHotkey;
 		ConvertHotkey ??= defaults.ConvertHotkey;
 		SwitchHotkey ??= defaults.SwitchHotkey;
-		SuggestHotkey ??= defaults.SuggestHotkey;
+		WordsHotkey ??= defaults.WordsHotkey;
 		QuickLanguages = QuickLanguages?.Where(f => !string.IsNullOrWhiteSpace(f)).ToList();
 		Learned = JoinWords(Learned);
 		SpellCheck =(SpellCheck ?? new()).Where(id => !string.IsNullOrWhiteSpace(id)).ToList();

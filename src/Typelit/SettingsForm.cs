@@ -15,8 +15,8 @@ sealed class SettingsForm : Form
 
 	readonly StatusCard _statusCard;
 	readonly Action _exit;
-	readonly UiButton[] _nav = new UiButton[5];
-	readonly Stack[] _pages = new Stack[5];
+	readonly UiButton[] _nav = new UiButton[6];
+	readonly Stack[] _pages = new Stack[6];
 
 	readonly Card _layoutsCard = new();
 	readonly Card _quickCard = new();
@@ -77,10 +77,11 @@ sealed class SettingsForm : Form
 		_pages[2] = BuildExclusionsPage();
 		_pages[3] = BuildGeneralPage();
 		_pages[4] = BuildDictionariesPage();
+		_pages[5] = BuildShortcutsPage();
 
 		var content = new Panel { Dock = DockStyle.Fill, BackColor = Ui.Window };
 		foreach(var p in _pages){ p.Dock = DockStyle.Fill; p.Visible = false; p.Padding = new Padding(Ui.S(24), Ui.S(16), Ui.S(24), Ui.S(20)); content.Controls.Add(p); }
-		_pages[0].AutoScroll = _pages[2].AutoScroll = _pages[3].AutoScroll = _pages[4].AutoScroll = true;
+		_pages[0].AutoScroll = _pages[2].AutoScroll = _pages[3].AutoScroll = _pages[4].AutoScroll = _pages[5].AutoScroll = true;
 
 		Controls.Add(content);
 		Controls.Add(BuildSideBar());
@@ -119,9 +120,9 @@ sealed class SettingsForm : Form
 	Control BuildSideBar(){
 		var side = new Panel { Dock = DockStyle.Left, Width = Ui.S(244), BackColor = Ui.Side, Padding = new Padding(Ui.S(12), Ui.S(12), Ui.S(12), Ui.S(16)) };
 		var stack = new Stack { Gap = Ui.S(4), Dock = DockStyle.Fill };
-		string[] names = { L.T("Layouts"), L.T("Languages and rules"), L.T("Exclusions"), L.T("General"), L.T("Dictionaries") };
-		Ui.IconPainter[] icons = { Ui.IconKeyboard, Ui.IconLetters, Ui.IconBlock, Ui.IconSliders, Ui.IconBook };
-		foreach(int i in new[] { 3, 0, 1, 4, 2 }){
+		string[] names = { L.T("Layouts"), L.T("Languages and rules"), L.T("Exclusions"), L.T("General"), L.T("Dictionaries"), L.T("Shortcuts") };
+		Ui.IconPainter[] icons = { Ui.IconKeyboard, Ui.IconLetters, Ui.IconBlock, Ui.IconSliders, Ui.IconBook, Ui.IconKey };
+		foreach(int i in new[] { 3, 5, 0, 1, 4, 2 }){
 			int page = i;
 			_nav[i] = new UiButton(names[i], ButtonKind.Nav, icons[i]);
 			_nav[i].Click +=(_, _) => ShowPage(page);
@@ -785,11 +786,6 @@ sealed class SettingsForm : Form
 		var page = new Stack();
 		page.Controls.Add(Header(L.T("Dictionaries"), L.T("Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.")));
 		foreach(var info in Dictionaries.Known) page.Controls.Add(BuildDictionary(info));
-		var keys = new Card();
-		var box = new HotkeyBox { Value = Hotkey.Parse(_s.SuggestHotkey), AccessibleName = L.T("Words for the selected text") };
-		box.ValueChanged +=() => { _s.SuggestHotkey = box.Value.ToString(); Commit(); };
-		keys.Controls.Add(new ItemRow(L.T("Words for the selected text"), L.T("Select a word and press these keys, then choose its replacement from the dictionary."), box));
-		page.Controls.Add(keys);
 		return page;
 	}
 
@@ -887,7 +883,40 @@ sealed class SettingsForm : Form
 	}
 
 	/// <summary>
-	/// Creates the page with the status, the interface language, the key combinations and the other options.
+	/// Creates the page with the key combinations.
+	/// </summary>
+	/// <returns>The page.</returns>
+	Stack BuildShortcutsPage(){
+		var page = new Stack();
+		page.Controls.Add(Header(L.T("Shortcuts"), ""));
+		var keys = new Card();
+
+		/// <summary>
+		/// Adds a row with a key combination to the page.
+		/// </summary>
+		/// <param name="title">Name of the option.</param>
+		/// <param name="sub">Explanation under the name.</param>
+		/// <param name="value">Current combination in text form.</param>
+		/// <param name="set">Stores a new combination.</param>
+		void AddKey(string title, string sub, string value, Action<string> set){
+			var box = new HotkeyBox { Value = Hotkey.Parse(value), AccessibleName = title };
+			box.ValueChanged +=() => set(box.Value.ToString());
+			keys.Controls.Add(new ItemRow(title, sub, box) { LineAbove = keys.Controls.Count > 0 });
+		}
+		AddKey(L.T("Turn transliteration on and off"), L.T("Click the field and press the keys. Right Alt (AltGr) does not count."), _s.ToggleHotkey,
+			v => { _s.ToggleHotkey = v; Commit(); });
+		AddKey(L.T("Convert selected text"), L.T("Latin ⇄ the chosen alphabet in any app. Backspace removes the shortcut."), _s.ConvertHotkey,
+			v => { _s.ConvertHotkey = v; Commit(); });
+		AddKey(L.T("Switch language"), L.T("Next language for the current layout. Pick the languages on the Layouts page."), _s.SwitchHotkey,
+			v => { _s.SwitchHotkey = v; Commit(); });
+		AddKey(L.T("Words for the selected text"), L.T("Select a word and press these keys, then choose its replacement from the dictionary."), _s.WordsHotkey,
+			v => { _s.WordsHotkey = v; Commit(); });
+		page.Controls.Add(keys);
+		return page;
+	}
+
+	/// <summary>
+	/// Creates the page with the status, the interface language and the other options.
 	/// </summary>
 	/// <returns>The page.</returns>
 	Stack BuildGeneralPage(){
@@ -914,28 +943,6 @@ sealed class SettingsForm : Form
 			TileFore = Ui.Accent,
 		});
 		page.Controls.Add(langCard);
-
-		var keys = new Card();
-
-		/// <summary>
-		/// Adds a row with a key combination to the page.
-		/// </summary>
-		/// <param name="title">Name of the option.</param>
-		/// <param name="sub">Explanation under the name.</param>
-		/// <param name="value">Current combination in text form.</param>
-		/// <param name="set">Stores a new combination.</param>
-		void AddKey(string title, string sub, string value, Action<string> set){
-			var box = new HotkeyBox { Value = Hotkey.Parse(value), AccessibleName = title };
-			box.ValueChanged +=() => set(box.Value.ToString());
-			keys.Controls.Add(new ItemRow(title, sub, box) { LineAbove = keys.Controls.Count > 0 });
-		}
-		AddKey(L.T("Turn transliteration on and off"), L.T("Click the field and press the keys. Right Alt (AltGr) does not count."), _s.ToggleHotkey,
-			v => { _s.ToggleHotkey = v; Commit(); });
-		AddKey(L.T("Convert selected text"), L.T("Latin ⇄ the chosen alphabet in any app. Backspace removes the shortcut."), _s.ConvertHotkey,
-			v => { _s.ConvertHotkey = v; Commit(); });
-		AddKey(L.T("Switch language"), L.T("Next language for the current layout. Pick the languages on the Layouts page."), _s.SwitchHotkey,
-			v => { _s.SwitchHotkey = v; Commit(); });
-		page.Controls.Add(keys);
 
 		var card = new Card();
 

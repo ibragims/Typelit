@@ -147,6 +147,7 @@
     "Done": "Готово",
     "Step {0} of {1}": "Крок {0} з {1}",
     "Dictionaries": "Словники",
+    "Shortcuts": "Сполучення клавіш",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit перевіряє кожне завершене слово й показує біля курсора, як воно пишеться. Сам текст не змінюється, і те, що ви друкуєте, нікуди не надсилається.",
     "Download": "Завантажити",
     "Update": "Оновити",

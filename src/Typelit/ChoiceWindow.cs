@@ -6,6 +6,7 @@ namespace Typelit;
 sealed class ChoiceWindow : Form
 {
 	IReadOnlyList<string> _words = Array.Empty<string>();
+	string _caption = "";
 	int _selected;
 
 	/// <summary>
@@ -40,6 +41,7 @@ sealed class ChoiceWindow : Form
 	}
 
 	static int RowHeight => Ui.S(28);
+	int FirstRow => Ui.S(4) +((_caption.Length > 0) ? RowHeight : 0);
 
 	/// <summary>
 	/// Applies the Typelit window style once the window exists.
@@ -55,10 +57,12 @@ sealed class ChoiceWindow : Form
 	/// </summary>
 	/// <param name="words">Words, the most likely one first; at most nine.</param>
 	/// <param name="caret">Caret in screen coordinates.</param>
-	public void ShowWords(IReadOnlyList<string> words, Rectangle caret){
+	/// <param name="caption">Text above the words, or an empty string for none.</param>
+	public void ShowWords(IReadOnlyList<string> words, Rectangle caret, string caption){
 		_words = words;
+		_caption = caption;
 		_selected = 0;
-		ClientSize = new Size(words.Max(w => TextRenderer.MeasureText(w, Font).Width) + Ui.S(52), words.Count * RowHeight + Ui.S(8));
+		ClientSize = new Size(Math.Max(words.Max(w => TextRenderer.MeasureText(w, Font).Width) + Ui.S(52), TextRenderer.MeasureText(caption, Font).Width + Ui.S(24)), FirstRow + words.Count * RowHeight + Ui.S(4));
 		Location = HintWindow.Place(Size, caret, false);
 		Invalidate();
 		if(!Visible) Show();
@@ -119,7 +123,7 @@ sealed class ChoiceWindow : Form
 	/// </summary>
 	/// <param name="e">The mouse data.</param>
 	/// <returns>Place of the word in the list, from zero.</returns>
-	int RowAt(MouseEventArgs e) => Math.Clamp((e.Y - Ui.S(4)) / RowHeight, 0, _words.Count - 1);
+	int RowAt(MouseEventArgs e) => Math.Clamp((e.Y - FirstRow) / RowHeight, 0, _words.Count - 1);
 
 	/// <summary>
 	/// Selects the word under the mouse.
@@ -142,10 +146,11 @@ sealed class ChoiceWindow : Form
 	protected override void OnPaint(PaintEventArgs e){
 		using var pen = new Pen(Color.FromArgb(0x3A, 0x45, 0x40));
 		using var mark = new SolidBrush(Color.FromArgb(0x23, 0x84, 0x5A));
+		const TextFormatFlags Flags = TextFormatFlags.NoPrefix | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine;
+		TextRenderer.DrawText(e.Graphics, _caption, Font, new Rectangle(Ui.S(12), Ui.S(4), Width - Ui.S(12), RowHeight), Color.FromArgb(0xA0, 0xAC, 0xA6), Flags);
 		for(int i = 0; i < _words.Count; i++){
-			var row = new Rectangle(Ui.S(4), Ui.S(4) + i * RowHeight, Width - Ui.S(8), RowHeight);
+			var row = new Rectangle(Ui.S(4), FirstRow + i * RowHeight, Width - Ui.S(8), RowHeight);
 			if(i == _selected) e.Graphics.FillRectangle(mark, row);
-			const TextFormatFlags Flags = TextFormatFlags.NoPrefix | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine;
 			TextRenderer.DrawText(e.Graphics,(i + 1).ToString(), Font, new Rectangle(row.X + Ui.S(8), row.Y, Ui.S(20), row.Height),(i == _selected) ? Color.White : Color.FromArgb(0xA0, 0xAC, 0xA6), Flags);
 			TextRenderer.DrawText(e.Graphics, _words[i], Font, new Rectangle(row.X + Ui.S(30), row.Y, row.Width - Ui.S(30), row.Height), Color.FromArgb(0xE8, 0xEE, 0xEB), Flags);
 		}

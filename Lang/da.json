@@ -147,6 +147,7 @@
     "Done": "Færdig",
     "Step {0} of {1}": "Trin {0} af {1}",
     "Dictionaries": "Ordbøger",
+    "Shortcuts": "Genveje",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit kontrollerer hvert ord, du skriver færdigt, og viser ved markøren, hvordan det staves. Din tekst ændres ikke, og intet af det, du skriver, forlader denne computer.",
     "Download": "Hent",
     "Update": "Opdater",

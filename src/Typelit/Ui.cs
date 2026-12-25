@@ -368,6 +368,18 @@ static class Ui
 	}
 
 	/// <summary>
+	/// Draws a key cap.
+	/// </summary>
+	/// <param name="g">Surface to draw on.</param>
+	/// <param name="r">Place of the icon.</param>
+	/// <param name="c">Colour of the lines.</param>
+	public static void IconKey(Graphics g, RectangleF r, Color c){
+		using var pen = IconPen(r, c);
+		using(var path = Round(R(r, 3, 3, 18, 18), r.Width / 6)) g.DrawPath(pen, path);
+		using(var path = Round(R(r, 7, 5.5f, 10, 10), r.Width / 12)) g.DrawPath(pen, path);
+	}
+
+	/// <summary>
 	/// Draws an open book.
 	/// </summary>
 	/// <param name="g">Surface to draw on.</param>

@@ -147,6 +147,7 @@
     "Done": "მზადაა",
     "Step {0} of {1}": "ნაბიჯი {0} / {1}",
     "Dictionaries": "ლექსიკონები",
+    "Shortcuts": "კლავიშთა კომბინაციები",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit ამოწმებს ყოველ დასრულებულ სიტყვას და კურსორთან აჩვენებს მის სწორ დაწერილობას. თქვენი ტექსტი არ იცვლება და აკრეფილი არსად იგზავნება.",
     "Download": "ჩამოტვირთვა",
     "Update": "განახლება",

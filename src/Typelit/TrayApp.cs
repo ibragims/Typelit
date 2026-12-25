@@ -432,7 +432,7 @@ sealed class TrayApp : ApplicationContext
 	}
 
 	/// <summary>
-	/// Shows the words of the dictionary that the selected word can be replaced with, or tells why there are none.
+	/// Shows the words of the dictionary that the selected word can be replaced with, also when it is spelled correctly, or tells why there are none.
 	/// </summary>
 	/// <returns>A task that completes when the list or the message is on the screen.</returns>
 	async Task SuggestAsync(){
@@ -444,18 +444,18 @@ sealed class TrayApp : ApplicationContext
 		var caret = Caret.Find() ?? new Rectangle(Cursor.Position, new Size(1, Ui.S(18)));
 		if(CheckerOf(layout) is not { } loading){ ShowSpellingText(L.F("{0}: no dictionary is turned on", layout.Name), caret); return; }
 		if(WordTracker.Single(text) is not { } found){ ShowSpellingText(L.T("Select one word first"), caret); return; }
-		var words = await Task.Run(async() =>
+		var(known, words) = await Task.Run(async() =>
 		{
 			var checker = await loading;
-			return(checker.Knows(found.Word)) ? null : checker.Suggest(found.Word, 5, true);
+			return(checker.Knows(found.Word), checker.Suggest(found.Word, 5, true));
 		});
 		if(Native.GetForegroundWindow() != window) return;
-		if(words == null) ShowSpellingText(L.F("{0}: spelled correctly", found.Word), caret);
-		else if(words.Count == 0) ShowSpellingText(L.F("{0}: not in the dictionary", found.Word), caret);
+		var correct = L.F("{0}: spelled correctly", found.Word);
+		if(words.Count == 0) ShowSpellingText((known) ? correct : L.F("{0}: not in the dictionary", found.Word), caret);
 		else
 		{
 			_selection =(window, found.Before, found.After);
-			_choices.ShowWords(words, caret);
+			_choices.ShowWords(words, caret,(known) ? correct : "");
 		}
 	}
 

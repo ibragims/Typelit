@@ -73,7 +73,7 @@ static class Program
 
 		if(args.Length is 2 or 3 && args[0] == "--preview"){
 			var preview = new TrayApp(core);
-			int tab = Array.IndexOf(new[] { "settings", "rules", "exclusions", "general", "dictionaries" }, args[1]);
+			int tab = Array.IndexOf(new[] { "settings", "rules", "exclusions", "general", "dictionaries", "shortcuts" }, args[1]);
 			if(tab >= 0) preview.ShowSettings(tab);
 			else if(args[1].StartsWith("welcome")) WelcomeForm.ShowFor(core,() => preview.ShowSettings(0),(args[1].Length > 7) ? args[1][7] - '1' : 0);
 			else if(args[1] == "general-end"){ preview.ShowSettings(3); preview.SettingsWindow?.ScrollToEnd(); }

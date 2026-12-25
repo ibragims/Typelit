@@ -455,9 +455,14 @@ foreach(var(id, right, pairs) in new[] {
 	Check($"слова для выделенного {id}: прописные", string.Join(",", wordList.Suggest(capitals, 5, true).Take(1)), pairs[0].Item2.ToUpperInvariant());
 	Check($"слова для выделенного {id}: первым то же, что при наборе", wordList.Suggest(pairs[0].Item1, 5, true).FirstOrDefault() ?? "", wordList.Suggest(pairs[0].Item1, 3).FirstOrDefault() ?? "-");
 	Check($"слова для выделенного {id}: не больше пяти",(wordList.Suggest(pairs[1].Item1, 5, true).Count is > 0 and <= 5) ? "да" : "нет", "да");
+	var (chosen, first) =(id == "inh") ? ("олхазар галга", "оалхазар гӀалгӀа") : ("дешнаш", "дешнаша");
+	Check($"слова для выделенного {id}: {chosen}", string.Join(" ", chosen.Split(' ').Zip(first.Split(' '),(w, f) =>(id == "inh") ? wordList.Suggest(w, 5, true).FirstOrDefault() :(wordList.Suggest(w, 5, true).Contains(f)) ? f : "нет")), first);
 	Check($"слова для выделенного {id}: без разрезанных", string.Join(",", pairs.SelectMany(p => wordList.Suggest(p.Item1, 5, true)).Where(w => w.Contains(' ') || w.Contains('-'))), "");
 	Check($"подсказка {id}: непохожее слово", string.Join(",", wordList.Suggest("щыщэщыщ", 3)), "");
 }
+var ingush = SpellChecker.Load(Dictionaries.PathOf("inh"), true);
+Check("проверка inh: описок и обрывков нет", string.Join(",", "галга вӀаштехьа кашете борга-каш лхазар лхазарий ашка нашка царча цеи шка".Split(' ').Where(ingush.Knows)), "");
+Check("проверка inh: верные слова рядом с ними", string.Join(",", "гӀалгӀа вӀаштӀехьа оалхазар техе доагача темаш галг".Split(' ').Where(w => !ingush.Knows(w))), "");
 var catalogFile = Path.Combine(downloads, "catalog.json");
 var catalogText = File.ReadAllText(catalogFile);
 File.WriteAllText(catalogFile, catalogText.Replace(russian.Version, "2099.1.1"));
@@ -472,10 +477,13 @@ Check("словари: словаря нет в списке", Fetch(), "Invalid
 Dictionaries.Delete("ru");
 Check("словари: удаление", Dictionaries.InstalledVersion("ru") ?? "нет", "нет");
 Environment.SetEnvironmentVariable("TYPELIT_DICTIONARIES", null);
-var empty = new AppSettings { SpellCheck = null!, SuggestHotkey = null! };
+var empty = new AppSettings { SpellCheck = null!, WordsHotkey = null! };
 empty.Normalize();
-Check("настройки: пропущенные значения словарей", empty.SpellCheck.Count + " " + empty.SuggestHotkey, "0 Ctrl+Alt+S");
-Check("настройки: сочетание для выделенного слова копируется", new AppSettings { SuggestHotkey = "F8" }.Clone().SuggestHotkey, "F8");
+Check("настройки: пропущенные значения словарей", empty.SpellCheck.Count + " " + empty.WordsHotkey, "0 Ctrl+Space");
+File.WriteAllText(settingsFile, "{\"SuggestHotkey\":\"Ctrl+Alt+S\"}");
+Check("настройки: сочетание пробной сборки не мешает новому", AppSettings.Load().WordsHotkey, "Ctrl+Space");
+Check("сочетание с пробелом",(Hotkey.Parse("Ctrl+Space").Matches(0x20, true, false, false, false)) ? Hotkey.Parse("Ctrl+Space").ToString() : "нет", "Ctrl+Space");
+Check("настройки: сочетание для выделенного слова копируется", new AppSettings { WordsHotkey = "F8" }.Clone().WordsHotkey, "F8");
 Directory.Delete(dataDir, true);
 
 var programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);

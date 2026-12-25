@@ -147,6 +147,7 @@
     "Done": "Kész",
     "Step {0} of {1}": "{0}/{1}. lépés",
     "Dictionaries": "Szótárak",
+    "Shortcuts": "Billentyűparancsok",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "A Typelit minden befejezett szót ellenőriz, és a kurzor mellett megmutatja a helyes írásmódot. A szövege nem változik, és semmi, amit beír, nem hagyja el ezt a számítógépet.",
     "Download": "Letöltés",
     "Update": "Frissítés",

@@ -147,6 +147,7 @@
     "Done": "Болсон",
     "Step {0} of {1}": "{1}-ийн {0}-р алхам",
     "Dictionaries": "Толь бичгүүд",
+    "Shortcuts": "Товчны хослолууд",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit бичиж дууссан үг бүрийг шалгаж, зөв бичлэгийг нь курсорын хажууд харуулна. Таны бичвэр өөрчлөгдөхгүй бөгөөд бичсэн зүйл тань энэ компьютерээс гарахгүй.",
     "Download": "Татах",
     "Update": "Шинэчлэх",

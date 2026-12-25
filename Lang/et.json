@@ -147,6 +147,7 @@
     "Done": "Valmis",
     "Step {0} of {1}": "Samm {0}/{1}",
     "Dictionaries": "Sõnastikud",
+    "Shortcuts": "Kiirklahvid",
     "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit kontrollib iga lõpetatud sõna ja näitab kursori kõrval, kuidas seda kirjutatakse. Teie tekst ei muutu ja miski, mida tipite, ei lahku sellest arvutist.",
     "Download": "Laadi alla",
     "Update": "Uuenda",
