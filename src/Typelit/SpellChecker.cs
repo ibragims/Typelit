@@ -15,10 +15,10 @@ sealed class SpellChecker
 	const char Palochka = '\u04CF';
 	const char TypedPalochka = '\u04C0';
 	static readonly string[] Alike = { "ао", "еи", "еэ", "яе", "яи", "ыи", "ьъ", "зс", "дт", "бп", "гк", "вф", "шщ", "жш", "оё" };
-
+	
 	readonly WordList _words;
 	readonly bool _partial, _palochka;
-
+	
 	/// <summary>
 	/// Creates a checker for a word list.
 	/// </summary>
@@ -29,7 +29,7 @@ sealed class SpellChecker
 		_partial = partial;
 		_palochka = words.Affix.TryString.Contains(Palochka);
 	}
-
+	
 	/// <summary>
 	/// Reads a dictionary file. This takes about half a second.
 	/// </summary>
@@ -44,7 +44,7 @@ sealed class SpellChecker
 		using var rules = Part(zip, ".aff");
 		return new SpellChecker(WordList.CreateFromStreams(words, rules), partial);
 	}
-
+	
 	/// <summary>
 	/// Unpacks a part of a dictionary file into memory.
 	/// </summary>
@@ -59,14 +59,14 @@ sealed class SpellChecker
 		copy.Position = 0;
 		return copy;
 	}
-
+	
 	/// <summary>
 	/// Tells whether a word is spelled correctly.
 	/// </summary>
 	/// <param name="word">Word to check.</param>
 	/// <returns>True when the dictionary knows the word.</returns>
 	public bool Knows(string word) => _words.Check(word.Replace(TypedPalochka, Palochka));
-
+	
 	/// <summary>
 	/// Finds the most likely right spellings of an unknown word, or the words similar to a known one. Words that sound the same come first, and a dictionary that lacks many words gives only those unless a wide search is asked for.
 	/// </summary>
@@ -81,9 +81,9 @@ sealed class SpellChecker
 		var near =((wide) ? VowelEdits(lower).Concat(Edits(lower)) : Edits(lower)).Prepend(lower).Distinct().ToList();
 		var found = near.Select(Known).OfType<string>().Where(w => !w.Equals(word, StringComparison.OrdinalIgnoreCase)).ToList();
 		if(found.Count == 0 &&(!_partial || wide || word.Length > ShortWord)) found = near.SelectMany(Edits).Distinct().Select(Known).OfType<string>().ToList();
-		return found.Concat((_partial && !wide) ? Array.Empty<string>() : _words.Suggest(word).Where(w => !_partial || !IsSplit(w, word))).Select(w =>(capitals) ? w.ToUpperInvariant() :(char.IsUpper(word[0])) ? Capital(w) : w).Where(w => w != word).DistinctBy(w => w.Replace('ё', 'е')).Take(count).Select(w => w.Replace(Palochka, TypedPalochka)).ToList();
+		return found.Concat((_partial && !wide) ? Array.Empty<string>() : _words.Suggest(word).Where(w => !_partial || !IsSplit(w, word))).Select(w =>(capitals) ? w.ToUpperInvariant() : (char.IsUpper(word[0])) ? Capital(w) : w).Where(w => w != word).DistinctBy(w => w.Replace('ё', 'е')).Take(count).Select(w => w.Replace(Palochka, TypedPalochka)).ToList();
 	}
-
+	
 	/// <summary>
 	/// Tells whether a suggestion only cuts the word in two.
 	/// </summary>
@@ -91,7 +91,7 @@ sealed class SpellChecker
 	/// <param name="word">Unknown word.</param>
 	/// <returns>True when the suggestion has a space, or a hyphen that the word does not have.</returns>
 	static bool IsSplit(string suggestion, string word) => suggestion.Contains(' ') ||(suggestion.Contains('-') && !word.Contains('-'));
-
+	
 	/// <summary>
 	/// Looks up a word in lower case, also as a name.
 	/// </summary>
@@ -103,14 +103,14 @@ sealed class SpellChecker
 		var name = Capital(word);
 		return(Knows(name)) ? name : null;
 	}
-
+	
 	/// <summary>
 	/// Gives a word a capital first letter.
 	/// </summary>
 	/// <param name="word">Word of at least one letter.</param>
 	/// <returns>The word with its other letters unchanged.</returns>
 	static string Capital(string word) => char.ToUpperInvariant(word[0]) + word[1..];
-
+	
 	/// <summary>
 	/// Lists the texts in which one letter о or а of a word is written as the Ingush оа, or the other way round.
 	/// </summary>
@@ -125,7 +125,7 @@ sealed class SpellChecker
 			else if(word[i] is 'о' or 'а') yield return word[..i] + "оа" + word[(i + 1)..];
 		}
 	}
-
+	
 	/// <summary>
 	/// Lists the texts that differ from a word by one mistake of the ear: a letter that sounds alike, a missing or needless soft sign, a wrongly single or double consonant or, in languages that write it, a missing or needless palochka or short i.
 	/// </summary>

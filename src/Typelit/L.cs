@@ -20,20 +20,20 @@ static class L
 {
 	static List<UiLanguage>? _languages;
 	static UiLanguage? _current;
-
+	
 	static readonly JsonSerializerOptions Json = new()
 	{
 		PropertyNameCaseInsensitive = true,
 		ReadCommentHandling = JsonCommentHandling.Skip,
 		AllowTrailingCommas = true,
 	};
-
+	
 	public static IReadOnlyList<UiLanguage> Languages => _languages ??= Load(Folders());
-
+	
 	public static string Language { get; private set; } = "en";
-
+	
 	public static event Action? Changed;
-
+	
 	/// <summary>
 	/// Lists the folders with translations; a later folder replaces files of an earlier one.
 	/// </summary>
@@ -42,7 +42,7 @@ static class L
 		yield return Path.Combine(AppContext.BaseDirectory, "Lang");
 		yield return Path.Combine(AppSettings.DataDir, "Lang");
 	}
-
+	
 	/// <summary>
 	/// Loads the translations from the given folders. Files without a name or texts are skipped, and files that cannot be read are added to the load errors.
 	/// </summary>
@@ -70,9 +70,9 @@ static class L
 		}
 		return found.Values.OrderBy(l =>(l.Code == "en") ? 0 : 1).ThenBy(l => l.Name, StringComparer.InvariantCultureIgnoreCase).ToList();
 	}
-
+	
 	public static List<string> LoadErrors { get; } = new();
-
+	
 	/// <summary>
 	/// Checks a language code.
 	/// </summary>
@@ -80,7 +80,7 @@ static class L
 	/// <returns>The code in lower case when the language exists, otherwise en.</returns>
 	public static string Normalize(string? code) =>
 		(code != null && Languages.Any(l => l.Code.Equals(code, StringComparison.OrdinalIgnoreCase))) ? code.ToLowerInvariant() : "en";
-
+	
 	/// <summary>
 	/// Switches the interface to another language and reports the change.
 	/// </summary>
@@ -93,7 +93,7 @@ static class L
 		_current = next;
 		Changed?.Invoke();
 	}
-
+	
 	/// <summary>
 	/// Translates a text.
 	/// </summary>
@@ -101,7 +101,7 @@ static class L
 	/// <returns>The translation, or the English text when there is none.</returns>
 	public static string T(string en) =>
 		(_current != null && _current.Strings.TryGetValue(en, out var text) && text.Length > 0) ? text : en;
-
+	
 	/// <summary>
 	/// Translates a text and fills in its placeholders. A translation with broken placeholders is replaced by the English text.
 	/// </summary>

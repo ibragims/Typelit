@@ -12,27 +12,27 @@ sealed class Core : IDisposable
 {
 	public AppSettings Settings { get; private set; }
 	public Dictionary<string, Layout> Layouts { get; } = new(StringComparer.OrdinalIgnoreCase);
-
+	
 	public bool Enabled { get; private set; } = true;
-
+	
 	public event Action? StateChanged;
 	public event Action? ConvertSelectionRequested;
 	public event Action<Layout>? LanguageSwitched;
-
+	
 	readonly TypingEngine _engine = new();
 	readonly WordTracker _typed = new();
 	readonly HookProc _kbProc, _msProc;
 	IntPtr _kbHook, _msHook;
-
+	
 	bool _lshift, _rshift, _lctrl, _rctrl, _lalt, _ralt, _lwin, _rwin, _caps;
 	readonly HashSet<uint> _swallowedUps = new();
 	uint _heldHotkey;
-
+	
 	IntPtr _lastHwnd;
 	bool _lastExcluded;
 	(IntPtr Hwnd, uint Pid, string Name) _named;
 	readonly uint _ownPid =(uint)Environment.ProcessId;
-
+	
 	/// <summary>
 	/// Prepares the core and loads the languages. Listening starts with Start.
 	/// </summary>
@@ -45,7 +45,7 @@ sealed class Core : IDisposable
 		ParseHotkeys();
 		ReloadLayouts();
 	}
-
+	
 	/// <summary>
 	/// Starts listening to the keyboard and the mouse.
 	/// </summary>
@@ -56,7 +56,7 @@ sealed class Core : IDisposable
 		_msHook = SetWindowsHookEx(WH_MOUSE_LL, _msProc, mod, 0);
 		if(_kbHook == IntPtr.Zero) throw new InvalidOperationException(L.F("Could not install the keyboard hook, error {0}", Marshal.GetLastWin32Error()));
 	}
-
+	
 	/// <summary>
 	/// Stops listening to the keyboard and the mouse.
 	/// </summary>
@@ -65,11 +65,11 @@ sealed class Core : IDisposable
 		if(_msHook != IntPtr.Zero) UnhookWindowsHookEx(_msHook);
 		_kbHook = _msHook = IntPtr.Zero;
 	}
-
+	
 	Hotkey _toggle, _convert, _switch, _suggest;
-
+	
 	public Hotkey Toggle => _toggle;
-
+	
 	/// <summary>
 	/// Switches to new settings at once.
 	/// </summary>
@@ -81,22 +81,22 @@ sealed class Core : IDisposable
 		_lastHwnd = IntPtr.Zero;
 		StateChanged?.Invoke();
 	}
-
+	
 	public event Action? PendingChanged;
-
+	
 	/// <summary>
 	/// Reports a word that has just been finished together with its language.
 	/// </summary>
 	public event Action<Layout, string>? WordTyped;
-
+	
 	public event Action? CaretMoved;
 	public event Action? SuggestRequested;
-
+	
 	/// <summary>
 	/// Receives the key presses while a list of words is open. It gets the virtual key code and whether Ctrl, Alt or a Windows key is held, and returns whether to hide the key press.
 	/// </summary>
 	public Func<uint, bool, bool>? ListKey { get; set; }
-
+	
 	/// <summary>
 	/// Leaves the word at the caret out of the spelling check, because Typelit has just inserted it.
 	/// </summary>
@@ -104,7 +104,7 @@ sealed class Core : IDisposable
 		DropCombination();
 		_typed.SkipWord();
 	}
-
+	
 	/// <summary>
 	/// Drops the unfinished combination and the word being typed, because the caret may be somewhere else.
 	/// </summary>
@@ -113,7 +113,7 @@ sealed class Core : IDisposable
 		_typed.Clear();
 		CaretMoved?.Invoke();
 	}
-
+	
 	/// <summary>
 	/// Drops the unfinished combination and reports that it is gone.
 	/// </summary>
@@ -122,17 +122,17 @@ sealed class Core : IDisposable
 		_engine.Reset();
 		if(had) PendingChanged?.Invoke();
 	}
-
+	
 	public string Pending => _engine.PendingSource;
-
+	
 	/// <summary>
 	/// Lists what the unfinished combination can still become.
 	/// </summary>
 	/// <returns>Pairs of the letters still to type and the resulting letter.</returns>
 	public IReadOnlyList<(string More, string Result)> Continuations() => _engine.Continuations();
-
+	
 	static readonly HashSet<string> NoWords = new();
-
+	
 	/// <summary>
 	/// Gives the engine a language and the words learned for it.
 	/// </summary>
@@ -141,7 +141,7 @@ sealed class Core : IDisposable
 		_engine.SetLayout(layout);
 		_engine.Learned =(Settings.LearnFromEscape && Settings.Learned.TryGetValue(layout.FileName, out var words)) ? words.ToHashSet(StringComparer.OrdinalIgnoreCase) : NoWords;
 	}
-
+	
 	/// <summary>
 	/// Stores a word in which the user undid a combination, when learning is on.
 	/// </summary>
@@ -157,7 +157,7 @@ sealed class Core : IDisposable
 		catch(Exception ex){ Log.Error("save learned", ex); }
 		Log.Write($"learned a word ({layout.FileName})");
 	}
-
+	
 	/// <summary>
 	/// Reads the key combinations from the settings.
 	/// </summary>
@@ -167,7 +167,7 @@ sealed class Core : IDisposable
 		_switch = Hotkey.Parse(Settings.SwitchHotkey);
 		_suggest = Hotkey.Parse(Settings.WordsHotkey);
 	}
-
+	
 	/// <summary>
 	/// Turns transliteration on or off for all windows.
 	/// </summary>
@@ -177,7 +177,7 @@ sealed class Core : IDisposable
 		ResetEngine();
 		StateChanged?.Invoke();
 	}
-
+	
 	/// <summary>
 	/// Loads all languages from the settings folder again. A file that cannot be read is logged and skipped.
 	/// </summary>
@@ -190,7 +190,7 @@ sealed class Core : IDisposable
 		}
 		_engine.SetLayout(null);
 	}
-
+	
 	/// <summary>
 	/// Finds the language chosen for a Windows layout.
 	/// </summary>
@@ -198,9 +198,9 @@ sealed class Core : IDisposable
 	/// <returns>The language for the keyboard of that layout, or null when none is chosen.</returns>
 	public Layout? LayoutFor(IntPtr hkl) =>
 		(Settings.Bindings.TryGetValue(HklKey(hkl), out var file) && Layouts.TryGetValue(file, out var l)) ? l.ForKeyboard(KeyboardKinds.Of(hkl)) : null;
-
+	
 	public Layout? LastActiveLayout { get; private set; }
-
+	
 	/// <summary>
 	/// Lists the languages that the switch key goes through, or all languages when fewer than two are chosen.
 	/// </summary>
@@ -210,7 +210,7 @@ sealed class Core : IDisposable
 		if(list.Count < 2) list = Layouts.Keys.ToList();
 		return list.OrderBy(f => Layouts[f].Name, StringComparer.CurrentCultureIgnoreCase).ToList();
 	}
-
+	
 	/// <summary>
 	/// Gives a Windows layout the next language and reports the change. The first switch fixes the list of languages in the settings, because the switch itself changes the languages in use that the list comes from.
 	/// </summary>
@@ -231,7 +231,7 @@ sealed class Core : IDisposable
 		LanguageSwitched?.Invoke(Layouts[next]);
 		StateChanged?.Invoke();
 	}
-
+	
 	/// <summary>
 	/// Finds the name of the program that a window belongs to. The name is remembered only until another window is asked about, because Windows gives the identifiers of closed programs to new ones.
 	/// </summary>
@@ -248,7 +248,7 @@ sealed class Core : IDisposable
 		}
 		catch { return ""; }
 	}
-
+	
 	/// <summary>
 	/// Tells whether Typelit must stay silent in a window.
 	/// </summary>
@@ -260,14 +260,14 @@ sealed class Core : IDisposable
 		var name = ProcessName(hwnd, pid);
 		return Settings.Exclusions.Any(e => string.Equals(e.Replace(".exe", "", StringComparison.OrdinalIgnoreCase), name, StringComparison.OrdinalIgnoreCase));
 	}
-
+	
 	public IntPtr LastWindowHkl { get; private set; }
 	public bool LastWindowExcluded { get; private set; }
 	public string LastWindowProcess { get; private set; } = "";
-
+	
 	static readonly string[] ShellClasses =
 		{ "Shell_TrayWnd", "Shell_SecondaryTrayWnd", "NotifyIconOverflowWindow", "TopLevelWindowForOverflowXamlIsland", "XamlExplorerHostIslandWindow" };
-
+	
 	/// <summary>
 	/// Finds the language of the last active window, passing over Typelit itself and the taskbar.
 	/// </summary>
@@ -286,7 +286,7 @@ sealed class Core : IDisposable
 		if(layout != null && !excluded) LastActiveLayout = layout;
 		return layout;
 	}
-
+	
 	/// <summary>
 	/// Drops the unfinished combination on a mouse click, because the caret may have moved.
 	/// </summary>
@@ -301,7 +301,7 @@ sealed class Core : IDisposable
 		}
 		return CallNextHookEx(_msHook, nCode, wParam, lParam);
 	}
-
+	
 	/// <summary>
 	/// Receives every key press from Windows and hides those that Typelit handles.
 	/// </summary>
@@ -319,7 +319,7 @@ sealed class Core : IDisposable
 		catch(Exception ex){ Log.Error("hook", ex); ResetEngine(); }
 		return CallNextHookEx(_kbHook, nCode, wParam, lParam);
 	}
-
+	
 	/// <summary>
 	/// Reads Caps Lock from Windows and forgets the modifier keys that are no longer held. Windows does not report keys pressed or released on the lock screen, in administrator prompts and in windows with higher rights.
 	/// </summary>
@@ -334,7 +334,7 @@ sealed class Core : IDisposable
 		_lwin &= GetAsyncKeyState((int)VK_LWIN) < 0;
 		_rwin &= GetAsyncKeyState((int)VK_RWIN) < 0;
 	}
-
+	
 	/// <summary>
 	/// Decides what to do with a key press: follows the modifier keys, runs the key combinations and passes characters to the engine. A combination runs once, however long its key is held.
 	/// </summary>
@@ -347,7 +347,7 @@ sealed class Core : IDisposable
 		uint vk = k.vkCode;
 		if(down && vk == _heldHotkey) return true;
 		if(down || vk == _heldHotkey) _heldHotkey = 0;
-
+		
 		switch(vk){
 			case VK_LSHIFT: _lshift = down; return false;
 			case VK_RSHIFT: _rshift = down; return false;
@@ -359,10 +359,10 @@ sealed class Core : IDisposable
 			case VK_RWIN: _rwin = down; return false;
 			case VK_SHIFT or VK_CONTROL or VK_MENU: return false;
 		}
-
+		
 		if(!down) return _swallowedUps.Remove(vk);
 		if(vk == VK_CAPITAL) return false;
-
+		
 		ReadKeyState();
 		bool shift = _lshift || _rshift;
 		bool ctrl = _lctrl || _rctrl, alt = _lalt || _ralt, win = _lwin || _rwin;
@@ -371,18 +371,18 @@ sealed class Core : IDisposable
 			HoldHotkey(vk);
 			return true;
 		}
-
+		
 		var hkl = ForegroundLayout(out var hwnd, out var pid);
 		if(hwnd != _lastHwnd){
 			_lastHwnd = hwnd;
 			ResetEngine();
 			_lastExcluded = IsExcluded(hwnd, pid);
 		}
-
+		
 		var layout =(_lastExcluded) ? null : LayoutFor(hkl);
 		if(layout == null){ _engine.SetLayout(null); _typed.Clear(); return false; }
 		LastActiveLayout = layout;
-
+		
 		if(!altGr && _convert.Matches(vk, ctrl, alt, shift, win)){
 			HoldHotkey(vk);
 			ConvertSelectionRequested?.Invoke();
@@ -403,12 +403,12 @@ sealed class Core : IDisposable
 			SuggestRequested?.Invoke();
 			return true;
 		}
-
+		
 		if(!Enabled) return false;
 		UseLayout(layout);
-
+		
 		if(ctrl || alt || win){ ResetEngine(); return false; }
-
+		
 		if(vk == VK_ESCAPE){
 			if(!Settings.UseEscape){ ResetEngine(); return false; }
 			var undo = _engine.OnEscape();
@@ -416,10 +416,10 @@ sealed class Core : IDisposable
 			else ResetEngine();
 			return Apply(undo, vk);
 		}
-
+		
 		if(vk is >= VK_NUMPAD0 and <= VK_DIVIDE){ ResetEngine(); _typed.SkipWord(); return false; }
 		if(vk == VK_BACK){ DropCombination(); _typed.Backspace(); return false; }
-
+		
 		var ch = CharFor(vk, k.scanCode, shift, hkl);
 		if(ch == null){ ResetEngine(); return false; }
 		var change = _engine.OnChar(ch.Value, _caps);
@@ -428,7 +428,7 @@ sealed class Core : IDisposable
 		if(word != null) WordTyped?.Invoke(layout, word);
 		return hidden;
 	}
-
+	
 	/// <summary>
 	/// Remembers the main key of a combination that has just run, so that its repeats and its release stay hidden.
 	/// </summary>
@@ -437,7 +437,7 @@ sealed class Core : IDisposable
 		_heldHotkey = vk;
 		_swallowedUps.Add(vk);
 	}
-
+	
 	/// <summary>
 	/// Carries out a decision of the engine in the active window.
 	/// </summary>
@@ -451,10 +451,10 @@ sealed class Core : IDisposable
 		_swallowedUps.Add(vk);
 		return true;
 	}
-
+	
 	readonly byte[] _state = new byte[256];
 	readonly StringBuilder _buf = new(8);
-
+	
 	/// <summary>
 	/// Finds the character that a key types. With Caps Lock on, a letter key that would type a sign gives its capital letter.
 	/// </summary>
@@ -469,7 +469,7 @@ sealed class Core : IDisposable
 			return char.ToUpperInvariant(plain);
 		return c;
 	}
-
+	
 	/// <summary>
 	/// Asks Windows which character a key types with the given modifiers.
 	/// </summary>

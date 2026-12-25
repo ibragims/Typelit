@@ -9,7 +9,7 @@ namespace Typelit;
 static class BundledLanguages
 {
 	const string Shared = "chechen-ingush.lzu";
-
+	
 	static readonly HashSet<string> Outdated = new()
 	{
 		"F0A0A13CA77AFEC89AE75B4DBC3CFCDA11298864FE962D964A038892EBB5E4E2",
@@ -17,7 +17,7 @@ static class BundledLanguages
 		"E0133F1AA3FAD4C2C9C9DC6AD5BFBED95A338A6D84089BCFF3B4E925308A794A",
 		"C024630A145029005948C786F7445BDFA17326C8D6902A668001969AD82732C9",
 	};
-
+	
 	/// <summary>
 	/// Copies the bundled languages that the user does not have yet to the settings folder and replaces the ones that are unchanged copies of an older release. A file that the user has edited is left alone, and a file that cannot be copied is logged and skipped.
 	/// </summary>
@@ -36,7 +36,7 @@ static class BundledLanguages
 			catch(Exception ex) when(ex is IOException or UnauthorizedAccessException){ Log.Error("language " + target, ex); }
 		}
 	}
-
+	
 	/// <summary>
 	/// Replaces the former common language for Ingush and Chechen with Chechen when the interface is in Chechen and with Ingush otherwise, and saves the settings. The common language stays when the user has added rules to it. A failure is logged.
 	/// </summary>
@@ -56,14 +56,14 @@ static class BundledLanguages
 		}
 		catch(Exception ex) when(ex is IOException or UnauthorizedAccessException){ Log.Error("language " + old, ex); }
 	}
-
+	
 	/// <summary>
 	/// Reads the rules of a language file in a form that can be compared.
 	/// </summary>
 	/// <param name="path">Path of the file.</param>
 	/// <returns>Keyboard, typed text, letter and result after Escape of each rule.</returns>
 	static IEnumerable<(string, string, string, string?)> RulesOf(string path) => Layout.Load(path).Rules.Select(r =>(r.Keyboard, r.Source, r.Result, r.EscapeResult));
-
+	
 	/// <summary>
 	/// Calculates the fingerprint of a language file by which an older release is recognized. When a bundled language changes, the fingerprint of its previous version belongs in the list of outdated ones.
 	/// </summary>

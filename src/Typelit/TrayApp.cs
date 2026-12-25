@@ -29,7 +29,7 @@ sealed class TrayApp : ApplicationContext
 	(IntPtr Window, string Before, string After) _selection;
 	bool? _wasOn;
 	IntPtr _lastFg;
-
+	
 	/// <summary>
 	/// Shows the tray icon and starts following the core, the theme and the interface language.
 	/// </summary>
@@ -37,11 +37,11 @@ sealed class TrayApp : ApplicationContext
 	public TrayApp(Core core){
 		_core = core;
 		_ui.CreateControl();
-
+		
 		FillMenu();
 		_tray = new NotifyIcon { Visible = true, Text = "Typelit", ContextMenuStrip = _menu };
 		_tray.MouseUp +=(_, e) => { if(e.Button == MouseButtons.Left) ShowSettings(); };
-
+		
 		_core.StateChanged += UpdateIcon;
 		_core.StateChanged +=() => _ui.BeginInvoke(() => { if(_settingsForm is { IsDisposed: false } form) form.TakeLanguages(); });
 		_core.ConvertSelectionRequested += RequestConvert;
@@ -60,19 +60,19 @@ sealed class TrayApp : ApplicationContext
 		LoadCheckers();
 		L.Changed += OnLanguageChanged;
 		Microsoft.Win32.SystemEvents.UserPreferenceChanged += OnPreferenceChanged;
-
+		
 		_timer = new System.Windows.Forms.Timer { Interval = 200 };
 		_timer.Tick +=(_, _) => UpdateIcon();
 		_timer.Start();
 		UpdateIcon();
-
+		
 		_tray.BalloonTipClicked +=(_, _) => { if(_updateUrl != null) Updates.Open(_updateUrl); };
 		_tray.BalloonTipClosed +=(_, _) => _updateUrl = null;
 		if(Updates.Enabled) _ui.BeginInvoke(WatchUpdates);
 	}
-
+	
 	string? _updateUrl;
-
+	
 	/// <summary>
 	/// Checks every hour whether it is time to look for a new version, for as long as Typelit runs.
 	/// </summary>
@@ -83,7 +83,7 @@ sealed class TrayApp : ApplicationContext
 			await Task.Delay(TimeSpan.FromHours(1));
 		}
 	}
-
+	
 	/// <summary>
 	/// Looks for a new version when the user allows it and the last check was at least a day ago, and announces it at the tray.
 	/// </summary>
@@ -102,7 +102,7 @@ sealed class TrayApp : ApplicationContext
 		}
 		catch(Exception ex){ Log.Error("update check", ex); }
 	}
-
+	
 	/// <summary>
 	/// Shows a notification at the tray icon.
 	/// </summary>
@@ -110,7 +110,7 @@ sealed class TrayApp : ApplicationContext
 	/// <param name="icon">Picture next to the text.</param>
 	public void ShowBalloon(string text, ToolTipIcon icon = ToolTipIcon.Info) =>
 		_tray.ShowBalloonTip(5000, "Typelit", text, icon);
-
+	
 	/// <summary>
 	/// Fills the menu of the tray icon in the current interface language.
 	/// </summary>
@@ -119,12 +119,12 @@ sealed class TrayApp : ApplicationContext
 		_menu.Items.Add(L.T("Open settings")).Click +=(_, _) => ShowSettings();
 		_menu.Items.Add(L.T("Exit")).Click +=(_, _) => _ui.BeginInvoke(Exit);
 	}
-
+	
 	/// <summary>
 	/// Ends Typelit.
 	/// </summary>
 	public void Exit() => ExitThread();
-
+	
 	/// <summary>
 	/// Reopens the settings in the new colours when Windows switches between light and dark.
 	/// </summary>
@@ -139,7 +139,7 @@ sealed class TrayApp : ApplicationContext
 			ReopenSettings(old, old.CurrentPage);
 		});
 	}
-
+	
 	/// <summary>
 	/// Updates the icon and its menu and reopens the settings after the interface language has changed.
 	/// </summary>
@@ -151,7 +151,7 @@ sealed class TrayApp : ApplicationContext
 		if(_settingsForm is not { IsDisposed: false } old) return;
 		ReopenSettings(old, 3);
 	}
-
+	
 	/// <summary>
 	/// Replaces the settings window with a new one at the same place, which stays maximized or minimized.
 	/// </summary>
@@ -167,7 +167,7 @@ sealed class TrayApp : ApplicationContext
 		_settingsForm.Bounds = bounds;
 		_settingsForm.WindowState = state;
 	}
-
+	
 	/// <summary>
 	/// Brings the tray icon and its tooltip up to date and plays a sound when transliteration turned on or off in the same window.
 	/// </summary>
@@ -185,7 +185,7 @@ sealed class TrayApp : ApplicationContext
 		var tip = st.Tooltip;
 		_tray.Text =(tip.Length > 63) ? tip[..63] : tip;
 	}
-
+	
 	/// <summary>
 	/// Returns the tray icon for a status and remembers it.
 	/// </summary>
@@ -199,7 +199,7 @@ sealed class TrayApp : ApplicationContext
 		_icons[key] = ic;
 		return ic;
 	}
-
+	
 	/// <summary>
 	/// Draws an icon with the letter of Typelit on a rounded square.
 	/// </summary>
@@ -227,7 +227,7 @@ sealed class TrayApp : ApplicationContext
 		}
 		finally { Native.DestroyIcon(h); }
 	}
-
+	
 	/// <summary>
 	/// Creates the outline of a rectangle with rounded corners.
 	/// </summary>
@@ -244,9 +244,9 @@ sealed class TrayApp : ApplicationContext
 		p.CloseFigure();
 		return p;
 	}
-
+	
 	public SettingsForm? SettingsWindow => _settingsForm;
-
+	
 	/// <summary>
 	/// Opens the settings window, or brings the open one to the front.
 	/// </summary>
@@ -261,7 +261,7 @@ sealed class TrayApp : ApplicationContext
 		_settingsForm.Show();
 		_settingsForm.Activate();
 	}
-
+	
 	/// <summary>
 	/// Schedules an update of the hint outside the keyboard hook, at most one at a time.
 	/// </summary>
@@ -274,7 +274,7 @@ sealed class TrayApp : ApplicationContext
 			UpdateHint();
 		});
 	}
-
+	
 	/// <summary>
 	/// Shows next to the caret what the unfinished combination can still become, or hides the hint when there is nothing to show.
 	/// </summary>
@@ -290,7 +290,7 @@ sealed class TrayApp : ApplicationContext
 		_hintTimer.Interval = 4000;
 		_hintTimer.Start();
 	}
-
+	
 	/// <summary>
 	/// Saves a language chosen with the switch key and shows its name next to the caret or the mouse.
 	/// </summary>
@@ -306,7 +306,7 @@ sealed class TrayApp : ApplicationContext
 		_hintTimer.Start();
 		UpdateIcon();
 	}
-
+	
 	/// <summary>
 	/// Hides the hint.
 	/// </summary>
@@ -314,7 +314,7 @@ sealed class TrayApp : ApplicationContext
 		_hintTimer.Stop();
 		if(_hint.Visible) _hint.Hide();
 	}
-
+	
 	/// <summary>
 	/// Starts reading the dictionaries that were turned on and lets go of the others.
 	/// </summary>
@@ -325,7 +325,7 @@ sealed class TrayApp : ApplicationContext
 			else if(!_checkers.ContainsKey(info.Id)) _checkers[info.Id] = Task.Run(() => SpellChecker.Load(path, info.Partial));
 		}
 	}
-
+	
 	/// <summary>
 	/// Reads a dictionary again after its file has changed.
 	/// </summary>
@@ -335,21 +335,21 @@ sealed class TrayApp : ApplicationContext
 		_checkers.Remove(id);
 		LoadCheckers();
 	});
-
+	
 	/// <summary>
 	/// Finds the dictionary that belongs to a language.
 	/// </summary>
 	/// <param name="layout">Language to look up.</param>
 	/// <returns>The dictionary, or null when there is none for the language.</returns>
 	static DictionaryInfo? DictionaryOf(Layout layout) => Dictionaries.Known.FirstOrDefault(d => d.Layout.Equals(layout.FileName, StringComparison.OrdinalIgnoreCase));
-
+	
 	/// <summary>
 	/// Finds the checker for a language.
 	/// </summary>
 	/// <param name="layout">Language to look up.</param>
 	/// <returns>The checker, which may still be loading, or null when no dictionary is turned on for the language.</returns>
 	Task<SpellChecker>? CheckerOf(Layout layout) =>(DictionaryOf(layout) is { } info) ? _checkers.GetValueOrDefault(info.Id) : null;
-
+	
 	/// <summary>
 	/// Checks a finished word outside the keyboard hook and shows the right spelling when the dictionary does not know it.
 	/// </summary>
@@ -372,7 +372,7 @@ sealed class TrayApp : ApplicationContext
 			catch(Exception ex){ Log.Error("spelling", ex); }
 		});
 	}
-
+	
 	/// <summary>
 	/// Shows the right spellings of an unknown word above the caret, except in a password field.
 	/// </summary>
@@ -382,7 +382,7 @@ sealed class TrayApp : ApplicationContext
 		if(Caret.Find() is not { } caret || Caret.InPasswordField()) return;
 		ShowSpellingText((found.Count > 0) ? $"{word} → {string.Join(" · ", found)}" : L.F("{0}: not in the dictionary", word), caret);
 	}
-
+	
 	/// <summary>
 	/// Shows a text about spelling above the caret for a few seconds.
 	/// </summary>
@@ -393,7 +393,7 @@ sealed class TrayApp : ApplicationContext
 		_spellingTimer.Stop();
 		_spellingTimer.Start();
 	}
-
+	
 	/// <summary>
 	/// Hides the spelling hint and drops a check that is still running.
 	/// </summary>
@@ -402,7 +402,7 @@ sealed class TrayApp : ApplicationContext
 		_spellingTimer.Stop();
 		if(_spelling.Visible) _spelling.Hide();
 	}
-
+	
 	/// <summary>
 	/// Starts converting the selected text unless a conversion is still running.
 	/// </summary>
@@ -416,7 +416,7 @@ sealed class TrayApp : ApplicationContext
 			finally { _converting = false; }
 		});
 	}
-
+	
 	/// <summary>
 	/// Starts looking up the selected word unless the selection is still being read or converted.
 	/// </summary>
@@ -430,7 +430,7 @@ sealed class TrayApp : ApplicationContext
 			finally { _converting = false; }
 		});
 	}
-
+	
 	/// <summary>
 	/// Shows the words of the dictionary that the selected word can be replaced with, also when it is spelled correctly, or tells why there are none.
 	/// </summary>
@@ -458,14 +458,14 @@ sealed class TrayApp : ApplicationContext
 			_choices.ShowWords(words, caret,(known) ? correct : "");
 		}
 	}
-
+	
 	/// <summary>
 	/// Closes the list of words when the caret may have moved, but not for a click in the list itself.
 	/// </summary>
 	void HideChoices(){
 		if(_choices.Visible && !_choices.Bounds.Contains(Cursor.Position)) _choices.Hide();
 	}
-
+	
 	/// <summary>
 	/// Types the chosen word over the selected one, with the spaces and signs that were selected around it.
 	/// </summary>
@@ -475,7 +475,7 @@ sealed class TrayApp : ApplicationContext
 		Native.SendText(0, _selection.Before + word + _selection.After);
 		_core.SkipWord();
 	}
-
+	
 	/// <summary>
 	/// Closes the windows, removes the tray icon and frees everything before Typelit ends.
 	/// </summary>
@@ -517,12 +517,12 @@ static class SelectionConverter
 		if(!await KeysReleasedAsync()) return;
 		var layout = core.CurrentLayout(out bool excluded);
 		if(layout == null || excluded) return;
-
+		
 		if(SaveClipboard() is not { } saved || !TryClipboard(Clipboard.Clear)){
 			Log.Write("convert selection: the clipboard could not be saved");
 			return;
 		}
-
+		
 		var text = await CopyAsync();
 		if(text.Length > 0){
 			int latin = text.Count(c => c is >= 'a' and <= 'z' or >= 'A' and <= 'Z');
@@ -536,10 +536,10 @@ static class SelectionConverter
 				if(left != converted) return;
 			}
 		}
-
+		
 		Restore(saved);
 	}
-
+	
 	/// <summary>
 	/// Copies the selected text and restores the clipboard at once.
 	/// </summary>
@@ -554,7 +554,7 @@ static class SelectionConverter
 		Restore(saved);
 		return text;
 	}
-
+	
 	/// <summary>
 	/// Waits for a moment until the modifier keys of the key combination are released.
 	/// </summary>
@@ -563,7 +563,7 @@ static class SelectionConverter
 		for(int i = 0; i < 40 && AnyModifierDown(); i++) await Task.Delay(25);
 		return !AnyModifierDown();
 	}
-
+	
 	/// <summary>
 	/// Copies the selected text to the empty clipboard.
 	/// </summary>
@@ -577,7 +577,7 @@ static class SelectionConverter
 		}
 		return text;
 	}
-
+	
 	/// <summary>
 	/// Puts the saved contents back on the clipboard.
 	/// </summary>
@@ -586,7 +586,7 @@ static class SelectionConverter
 		bool restored = TryClipboard(() => { if(saved.GetFormats().Length > 0) Clipboard.SetDataObject(saved, true); else Clipboard.Clear(); });
 		if(!restored) Log.Write("selection: the clipboard could not be restored");
 	}
-
+	
 	/// <summary>
 	/// Copies the contents of the clipboard in every format that can be read.
 	/// </summary>
@@ -609,14 +609,14 @@ static class SelectionConverter
 		});
 		return(read &&(formats == 0 || copy.GetFormats().Length > 0)) ? copy : null;
 	}
-
+	
 	/// <summary>
 	/// Tells whether Shift, Ctrl, Alt or a Windows key is held.
 	/// </summary>
 	/// <returns>True while at least one of them is held.</returns>
 	static bool AnyModifierDown() =>
 		new[] { 0x10, 0x11, 0x12, 0x5B, 0x5C }.Any(vk =>(Native.GetAsyncKeyState(vk) & 0x8000) != 0);
-
+	
 	/// <summary>
 	/// Works with the clipboard and tries again when another program is using it.
 	/// </summary>

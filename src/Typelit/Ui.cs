@@ -9,7 +9,7 @@ namespace Typelit;
 static class Ui
 {
 	public static bool Dark { get; private set; } = ReadDark();
-
+	
 	/// <summary>
 	/// Reads whether apps should be dark. The TYPELIT_THEME environment variable wins over the Windows setting.
 	/// </summary>
@@ -23,7 +23,7 @@ static class Ui
 		}
 		catch { return false; }
 	}
-
+	
 	/// <summary>
 	/// Reads the theme again.
 	/// </summary>
@@ -34,7 +34,7 @@ static class Ui
 		Dark = dark;
 		return true;
 	}
-
+	
 	/// <summary>
 	/// Chooses a colour for the current theme.
 	/// </summary>
@@ -42,7 +42,7 @@ static class Ui
 	/// <param name="dark">Colour in the dark theme as RGB.</param>
 	/// <returns>The opaque colour.</returns>
 	static Color C(int light, int dark) => Color.FromArgb(unchecked((int)0xFF000000) |((Dark) ? dark : light));
-
+	
 	public static Color Accent => C(0x18794E, 0x2E9E68);
 	public static Color AccentDark => C(0x0F5A38, 0x23845A);
 	public static Color AccentSoft => C(0xE4F3EB, 0x1C3A2C);
@@ -62,7 +62,7 @@ static class Ui
 	public static Color Orange => C(0xC2560F, 0xE0732A);
 	public static Color OrangeSoft => C(0xFDF0E7, 0x3A2616);
 	public static Color Grey => C(0x6B7470, 0x8A938F);
-
+	
 	/// <summary>
 	/// Gives the standard controls inside a control the colours of the theme.
 	/// </summary>
@@ -99,7 +99,7 @@ static class Ui
 			Theme(c);
 		}
 	}
-
+	
 	/// <summary>
 	/// Gives a control dark scroll bars. Failures are ignored.
 	/// </summary>
@@ -108,24 +108,24 @@ static class Ui
 		try { Native.SetWindowTheme(c.Handle,(c is ComboBox) ? "DarkMode_CFD" : "DarkMode_Explorer", null); }
 		catch { }
 	}
-
+	
 	public static readonly float K = GetScale();
-
+	
 	/// <summary>
 	/// Reads the scale of the screen.
 	/// </summary>
 	/// <returns>The scale, where 1 stands for 96 dots per inch.</returns>
 	static float GetScale(){ using var g = Graphics.FromHwnd(IntPtr.Zero); return g.DpiX / 96f; }
-
+	
 	/// <summary>
 	/// Scales a size to the screen.
 	/// </summary>
 	/// <param name="v">Size at 96 dots per inch.</param>
 	/// <returns>Size in pixels.</returns>
 	public static int S(float v) =>(int)Math.Round(v * K);
-
+	
 	static readonly Dictionary<(float, bool, string), Font> _fonts = new();
-
+	
 	/// <summary>
 	/// Returns a shared font, which must not be disposed.
 	/// </summary>
@@ -139,21 +139,21 @@ static class Ui
 		if(!_fonts.TryGetValue(key, out var f)) _fonts[key] = f = new Font(family, pt);
 		return f;
 	}
-
+	
 	/// <summary>
 	/// Returns the shared font for typed keys.
 	/// </summary>
 	/// <param name="pt">Size in points.</param>
 	/// <returns>The font.</returns>
 	public static Font Mono(float pt) => F(pt, false, "Consolas");
-
+	
 	public static string Version { get; } = Application.ProductVersion.Split('+')[0];
-
+	
 	static Icon? _appIcon;
 	public const string Logo = "T";
-
+	
 	public static Icon AppIcon => _appIcon ??= Brand.Icon(Brand.AppName) ?? TrayApp.MakeIcon(Blue, 32);
-
+	
 	/// <summary>
 	/// Creates the outline of a rectangle with rounded corners.
 	/// </summary>
@@ -171,7 +171,7 @@ static class Ui
 		p.CloseFigure();
 		return p;
 	}
-
+	
 	/// <summary>
 	/// Fills a rectangle with rounded corners.
 	/// </summary>
@@ -187,7 +187,7 @@ static class Ui
 		using(var br = new SolidBrush(fill)) g.FillPath(br, path);
 		if(border is { } c){ using var pen = new Pen(c); g.DrawPath(pen, path); }
 	}
-
+	
 	/// <summary>
 	/// Draws a square tile with a short text, or the ready Typelit icon when the text is the logo on a status colour.
 	/// </summary>
@@ -206,7 +206,7 @@ static class Ui
 		TextRenderer.DrawText(g, text, font, r, fore, back,
 			TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.SingleLine);
 	}
-
+	
 	/// <summary>
 	/// Draws a text, by default on one line with an ellipsis when it does not fit.
 	/// </summary>
@@ -223,7 +223,7 @@ static class Ui
 		if(center) flags |= TextFormatFlags.HorizontalCenter;
 		TextRenderer.DrawText(g, text, font, r, color, flags);
 	}
-
+	
 	/// <summary>
 	/// Measures the height of a text that wraps at a width.
 	/// </summary>
@@ -233,7 +233,7 @@ static class Ui
 	/// <returns>Height in pixels.</returns>
 	public static int TextHeight(string text, Font font, int width) =>
 		TextRenderer.MeasureText(text, font, new Size(Math.Max(10, width), int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix).Height;
-
+	
 	/// <summary>
 	/// Measures the width of a text on one line.
 	/// </summary>
@@ -242,7 +242,7 @@ static class Ui
 	/// <returns>Width in pixels.</returns>
 	public static int TextWidth(string text, Font font) =>
 		TextRenderer.MeasureText(text, font, new Size(int.MaxValue, int.MaxValue), TextFormatFlags.SingleLine | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix).Width;
-
+	
 	/// <summary>
 	/// Gives a window the Windows 11 look with rounded corners. Versions of Windows that do not know it ignore this.
 	/// </summary>
@@ -258,7 +258,7 @@ static class Ui
 		}
 		catch { }
 	}
-
+	
 	/// <summary>
 	/// Lets the user move a window without a title bar while the mouse button is held.
 	/// </summary>
@@ -267,7 +267,7 @@ static class Ui
 		Native.ReleaseCapture();
 		Native.SendMessage(f.Handle, 0xA1,(IntPtr)2, IntPtr.Zero);
 	}
-
+	
 	/// <summary>
 	/// Draws an icon.
 	/// </summary>
@@ -275,7 +275,7 @@ static class Ui
 	/// <param name="r">Place of the icon.</param>
 	/// <param name="c">Colour of the lines.</param>
 	public delegate void IconPainter(Graphics g, RectangleF r, Color c);
-
+	
 	/// <summary>
 	/// Creates the pen for an icon.
 	/// </summary>
@@ -284,7 +284,7 @@ static class Ui
 	/// <returns>A new pen.</returns>
 	static Pen IconPen(RectangleF r, Color c) =>
 		new(c, Math.Max(1.2f, r.Width / 24f * 1.6f)) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round };
-
+	
 	/// <summary>
 	/// Converts a point from the 24 by 24 grid of the icons.
 	/// </summary>
@@ -293,7 +293,7 @@ static class Ui
 	/// <param name="y">Vertical position on the grid.</param>
 	/// <returns>The point on the drawing surface.</returns>
 	static PointF P(RectangleF r, float x, float y) => new(r.X + r.Width * x / 24f, r.Y + r.Height * y / 24f);
-
+	
 	/// <summary>
 	/// Converts a rectangle from the 24 by 24 grid of the icons.
 	/// </summary>
@@ -304,7 +304,7 @@ static class Ui
 	/// <param name="h">Height on the grid.</param>
 	/// <returns>The rectangle on the drawing surface.</returns>
 	static RectangleF R(RectangleF r, float x, float y, float w, float h) => new(r.X + r.Width * x / 24f, r.Y + r.Height * y / 24f, r.Width * w / 24f, r.Height * h / 24f);
-
+	
 	/// <summary>
 	/// Draws a keyboard.
 	/// </summary>
@@ -317,7 +317,7 @@ static class Ui
 		foreach(var x in new[] { 6f, 10f, 14f, 18f }) g.DrawLine(pen, P(r, x, 10), P(r, x + 0.3f, 10));
 		g.DrawLine(pen, P(r, 7, 14), P(r, 17, 14));
 	}
-
+	
 	/// <summary>
 	/// Draws two letters.
 	/// </summary>
@@ -329,7 +329,7 @@ static class Ui
 		g.DrawLine(pen, P(r, 4, 7), P(r, 11, 7)); g.DrawLine(pen, P(r, 7.5f, 7), P(r, 7.5f, 17));
 		g.DrawLines(pen, new[] { P(r, 13, 17), P(r, 16.5f, 7), P(r, 20, 17) }); g.DrawLine(pen, P(r, 14.2f, 13.5f), P(r, 18.8f, 13.5f));
 	}
-
+	
 	/// <summary>
 	/// Draws a crossed-out circle.
 	/// </summary>
@@ -340,7 +340,7 @@ static class Ui
 		using var pen = IconPen(r, c);
 		g.DrawEllipse(pen, R(r, 3, 3, 18, 18)); g.DrawLine(pen, P(r, 5.6f, 5.6f), P(r, 18.4f, 18.4f));
 	}
-
+	
 	/// <summary>
 	/// Draws three sliders.
 	/// </summary>
@@ -354,7 +354,7 @@ static class Ui
 		g.DrawLine(pen, P(r, 4, 18), P(r, 16, 18));
 		g.DrawEllipse(pen, R(r, 14, 4, 4, 4)); g.DrawEllipse(pen, R(r, 8, 10, 4, 4)); g.DrawEllipse(pen, R(r, 16, 16, 4, 4));
 	}
-
+	
 	/// <summary>
 	/// Draws a table.
 	/// </summary>
@@ -366,7 +366,7 @@ static class Ui
 		using(var path = Round(R(r, 3, 4, 18, 16), r.Width / 12)) g.DrawPath(pen, path);
 		g.DrawLine(pen, P(r, 3, 10), P(r, 21, 10)); g.DrawLine(pen, P(r, 9, 4), P(r, 9, 20));
 	}
-
+	
 	/// <summary>
 	/// Draws a key cap.
 	/// </summary>
@@ -378,7 +378,7 @@ static class Ui
 		using(var path = Round(R(r, 3, 3, 18, 18), r.Width / 6)) g.DrawPath(pen, path);
 		using(var path = Round(R(r, 7, 5.5f, 10, 10), r.Width / 12)) g.DrawPath(pen, path);
 	}
-
+	
 	/// <summary>
 	/// Draws an open book.
 	/// </summary>
@@ -390,7 +390,7 @@ static class Ui
 		g.DrawLines(pen, new[] { P(r, 12, 7), P(r, 9, 5), P(r, 3, 5), P(r, 3, 18), P(r, 9, 18), P(r, 12, 20), P(r, 15, 18), P(r, 21, 18), P(r, 21, 5), P(r, 15, 5), P(r, 12, 7) });
 		g.DrawLine(pen, P(r, 12, 7), P(r, 12, 20));
 	}
-
+	
 	/// <summary>
 	/// Draws a gear.
 	/// </summary>
@@ -405,7 +405,7 @@ static class Ui
 			g.DrawLine(pen, P(r, 12 + 6 *(float)Math.Cos(a), 12 + 6 *(float)Math.Sin(a)), P(r, 12 + 9 *(float)Math.Cos(a), 12 + 9 *(float)Math.Sin(a)));
 		}
 	}
-
+	
 	/// <summary>
 	/// Draws a plus sign.
 	/// </summary>
@@ -416,7 +416,7 @@ static class Ui
 		using var pen = IconPen(r, c);
 		g.DrawLine(pen, P(r, 12, 5), P(r, 12, 19)); g.DrawLine(pen, P(r, 5, 12), P(r, 19, 12));
 	}
-
+	
 	/// <summary>
 	/// Draws a closing cross.
 	/// </summary>
@@ -436,7 +436,7 @@ class Stack : Panel
 {
 	public int Gap { get; set; } = Ui.S(16);
 	public bool AutoHeight { get; set; }
-
+	
 	/// <summary>
 	/// Creates an empty transparent panel.
 	/// </summary>
@@ -444,14 +444,14 @@ class Stack : Panel
 		SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.ResizeRedraw | ControlStyles.SupportsTransparentBackColor, true);
 		BackColor = Color.Transparent;
 	}
-
+	
 	/// <summary>
 	/// Keeps the scroll position when a control gets the focus.
 	/// </summary>
 	/// <param name="activeControl">Control that got the focus.</param>
 	/// <returns>The current position.</returns>
 	protected override Point ScrollToControl(Control activeControl) => DisplayRectangle.Location;
-
+	
 	/// <summary>
 	/// Places the controls and repeats this while their heights still change, then adjusts the scroll area or the own height.
 	/// </summary>
@@ -491,12 +491,12 @@ class Card : Stack
 	public int Radius { get; set; } = Ui.S(12);
 	public Color Fill { get; set; } = Ui.Surface;
 	public Color Edge { get; set; } = Ui.Border;
-
+	
 	/// <summary>
 	/// Creates an empty card that follows the height of its contents.
 	/// </summary>
 	public Card(){ Gap = 0; AutoHeight = true; }
-
+	
 	/// <summary>
 	/// Draws the background.
 	/// </summary>
@@ -511,7 +511,7 @@ class Card : Stack
 class TextBlock : Control
 {
 	public Color Color { get; set; } = Ui.Muted;
-
+	
 	/// <summary>
 	/// Creates a text block.
 	/// </summary>
@@ -525,24 +525,24 @@ class TextBlock : Control
 		if(color is { } c) Color = c;
 		Height = Ui.TextHeight(text, font, 400);
 	}
-
+	
 	/// <summary>
 	/// Adjusts the height to the text.
 	/// </summary>
 	void Fit(){ int h = Ui.TextHeight(Text, Font, Width); if(h != Height) Height = h; }
-
+	
 	/// <summary>
 	/// Adjusts the height after the width has changed.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnResize(EventArgs e){ base.OnResize(e); Fit(); }
-
+	
 	/// <summary>
 	/// Adjusts the height to a new text and draws it.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnTextChanged(EventArgs e){ base.OnTextChanged(e); Fit(); Invalidate(); }
-
+	
 	/// <summary>
 	/// Draws the text.
 	/// </summary>
@@ -557,7 +557,7 @@ class ToggleSwitch : Control
 {
 	bool _on, _hover;
 	public event EventHandler? CheckedChanged;
-
+	
 	/// <summary>
 	/// Creates a switch that is off.
 	/// </summary>
@@ -569,49 +569,49 @@ class ToggleSwitch : Control
 		TabStop = true;
 		AccessibleRole = AccessibleRole.CheckButton;
 	}
-
+	
 	public bool Checked
 	{
 		get => _on;
 		set { if(_on == value) return; _on = value; AccessibleDescription =(value) ? L.T("on") : L.T("off"); Invalidate(); CheckedChanged?.Invoke(this, EventArgs.Empty); }
 	}
-
+	
 	/// <summary>
 	/// Takes the focus and changes the state.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnClick(EventArgs e){ base.OnClick(e); Focus(); Checked = !Checked; }
-
+	
 	/// <summary>
 	/// Changes the state with the space bar.
 	/// </summary>
 	/// <param name="e">The key data.</param>
 	protected override void OnKeyDown(KeyEventArgs e){ base.OnKeyDown(e); if(e.KeyCode == Keys.Space){ Checked = !Checked; e.Handled = true; } }
-
+	
 	/// <summary>
 	/// Highlights the switch.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnMouseEnter(EventArgs e){ base.OnMouseEnter(e); _hover = true; Invalidate(); }
-
+	
 	/// <summary>
 	/// Ends the highlight.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnMouseLeave(EventArgs e){ base.OnMouseLeave(e); _hover = false; Invalidate(); }
-
+	
 	/// <summary>
 	/// Draws the switch with the focus frame.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnGotFocus(EventArgs e){ base.OnGotFocus(e); Invalidate(); }
-
+	
 	/// <summary>
 	/// Draws the switch without the focus frame.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnLostFocus(EventArgs e){ base.OnLostFocus(e); Invalidate(); }
-
+	
 	/// <summary>
 	/// Draws the track, the knob and the focus frame.
 	/// </summary>
@@ -646,7 +646,7 @@ class UiButton : Control, IButtonControl
 	public ButtonKind Kind { get; }
 	public Ui.IconPainter? Icon { get; set; }
 	public DialogResult DialogResult { get; set; }
-
+	
 	/// <summary>
 	/// Creates a button that is as wide as its contents.
 	/// </summary>
@@ -665,13 +665,13 @@ class UiButton : Control, IButtonControl
 		Height = Ui.S((kind == ButtonKind.Nav) ? 40 : 36);
 		FitWidth();
 	}
-
+	
 	public bool Selected
 	{
 		get => _selected;
 		set { _selected = value; Font =(Kind == ButtonKind.Nav) ? Ui.F(10f, value) : Font; Invalidate(); }
 	}
-
+	
 	/// <summary>
 	/// Adjusts the width to the text and the icon.
 	/// </summary>
@@ -680,60 +680,60 @@ class UiButton : Control, IButtonControl
 		if(Icon != null && Kind is ButtonKind.Primary or ButtonKind.Secondary or ButtonKind.Ghost) w += Ui.S(22);
 		Width = w;
 	}
-
+	
 	/// <summary>
 	/// Does nothing, because the default button of a window looks the same.
 	/// </summary>
 	/// <param name="value">Whether the button is the default one.</param>
 	public void NotifyDefault(bool value){ }
-
+	
 	/// <summary>
 	/// Presses the button from code.
 	/// </summary>
 	public void PerformClick() => OnClick(EventArgs.Empty);
-
+	
 	/// <summary>
 	/// Highlights the button.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnMouseEnter(EventArgs e){ base.OnMouseEnter(e); _hover = true; Invalidate(); }
-
+	
 	/// <summary>
 	/// Ends the highlight.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnMouseLeave(EventArgs e){ base.OnMouseLeave(e); _hover = _down = false; Invalidate(); }
-
+	
 	/// <summary>
 	/// Draws the button as pressed.
 	/// </summary>
 	/// <param name="e">The mouse data.</param>
 	protected override void OnMouseDown(MouseEventArgs e){ base.OnMouseDown(e); _down = true; Invalidate(); }
-
+	
 	/// <summary>
 	/// Draws the button as released.
 	/// </summary>
 	/// <param name="e">The mouse data.</param>
 	protected override void OnMouseUp(MouseEventArgs e){ base.OnMouseUp(e); _down = false; Invalidate(); }
-
+	
 	/// <summary>
 	/// Draws the button with the focus frame.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnGotFocus(EventArgs e){ base.OnGotFocus(e); Invalidate(); }
-
+	
 	/// <summary>
 	/// Draws the button without the focus frame.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnLostFocus(EventArgs e){ base.OnLostFocus(e); Invalidate(); }
-
+	
 	/// <summary>
 	/// Passes a new text to screen readers and draws it.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnTextChanged(EventArgs e){ base.OnTextChanged(e); AccessibleName = Text; Invalidate(); }
-
+	
 	/// <summary>
 	/// Presses the button with the space bar or Enter.
 	/// </summary>
@@ -742,14 +742,14 @@ class UiButton : Control, IButtonControl
 		base.OnKeyDown(e);
 		if(e.KeyCode is Keys.Space or Keys.Enter){ e.Handled = true; OnClick(EventArgs.Empty); }
 	}
-
+	
 	/// <summary>
 	/// Tells Windows which keys the button handles itself.
 	/// </summary>
 	/// <param name="k">Key to check.</param>
 	/// <returns>True for Enter and the space bar, otherwise the default answer.</returns>
 	protected override bool IsInputKey(Keys k) => k is Keys.Enter or Keys.Space || base.IsInputKey(k);
-
+	
 	/// <summary>
 	/// Draws the button according to its look and state.
 	/// </summary>
@@ -760,7 +760,7 @@ class UiButton : Control, IButtonControl
 		var r = new RectangleF(0, 0, Width, Height);
 		float rad = Ui.S(8);
 		Color fg =(Enabled) ? Ui.Text : Ui.Off;
-
+		
 		switch(Kind){
 			case ButtonKind.Primary:
 				Ui.FillRound(g, r, rad,(!Enabled) ? Ui.Off : (_down || _hover) ? Ui.AccentDark : Ui.Accent);
@@ -781,7 +781,7 @@ class UiButton : Control, IButtonControl
 				if(_selected) fg = Ui.Accent;
 				break;
 		}
-
+		
 		int pad = Ui.S(12), icon = Ui.S(18);
 		Rectangle text;
 		if(Kind == ButtonKind.Nav){
@@ -800,7 +800,7 @@ class UiButton : Control, IButtonControl
 			}
 			Ui.DrawText(g, Text, Font, new Rectangle(x, 0, Width - x, Height), fg);
 		}
-
+		
 		if(Focused && ShowFocusCues){
 			using var pen = new Pen(Ui.Text, 1) { DashStyle = DashStyle.Dot };
 			using var path = Ui.Round(new RectangleF(1, 1, Width - 3, Height - 3), rad);
@@ -824,7 +824,7 @@ class ItemRow : Control
 	public bool MonoSubtitle { get; set; }
 	public bool LineAbove { get; set; }
 	public Control? Trailing { get; private set; }
-
+	
 	/// <summary>
 	/// Creates a row.
 	/// </summary>
@@ -839,10 +839,10 @@ class ItemRow : Control
 		Height = Ui.S((subtitle.Length > 60) ? 76 : 68);
 		if(trailing != null){ Trailing = trailing; Controls.Add(trailing); }
 	}
-
+	
 	int TextLeft =>(TileText.Length > 0) ? Ui.S(16 + 40 + 14) : Ui.S(16);
 	int TextRight =>(Trailing != null) ? Trailing.Left - Ui.S(16) : Width - Ui.S(16);
-
+	
 	/// <summary>
 	/// Adjusts the height to the texts and places the control on the right.
 	/// </summary>
@@ -855,15 +855,15 @@ class ItemRow : Control
 		if(Height != want) Height = want;
 		if(Trailing != null) Trailing.Location = new Point(Width - Ui.S(16) - Trailing.Width,(Height - Trailing.Height) / 2);
 	}
-
+	
 	/// <summary>
 	/// Lays out and draws the row again after its size has changed.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnResize(EventArgs e){ base.OnResize(e); PerformLayout(); Invalidate(); }
-
+	
 	Font SubFont =>(MonoSubtitle) ? Ui.Mono(9f) : Ui.F(9f);
-
+	
 	/// <summary>
 	/// Draws the line, the tile, the texts and the badge.
 	/// </summary>
@@ -873,7 +873,7 @@ class ItemRow : Control
 		if(LineAbove) using(var pen = new Pen(Ui.Line)) g.DrawLine(pen, 0, 0, Width, 0);
 		if(TileText.Length > 0)
 			Ui.Tile(g, new Rectangle(Ui.S(16),(Height - Ui.S(40)) / 2, Ui.S(40), Ui.S(40)), TileBack, TileFore, TileText, Ui.F(10f, true));
-
+		
 		var titleFont = Ui.F(10.5f, true);
 		int th = Ui.TextHeight(Title, titleFont, 1000);
 		int sh =(Subtitle.Length > 0) ? Ui.TextHeight(Subtitle, SubFont, Math.Max(50, TextRight - TextLeft)) : 0;
@@ -899,7 +899,7 @@ class Segmented : Control
 	readonly string[] _items;
 	int _index, _hover = -1;
 	public event EventHandler? SelectedChanged;
-
+	
 	/// <summary>
 	/// Creates a bar with the first item selected.
 	/// </summary>
@@ -914,45 +914,45 @@ class Segmented : Control
 		Cursor = Cursors.Hand;
 		AccessibleRole = AccessibleRole.PageTabList;
 	}
-
+	
 	public string Selected
 	{
 		get => _items[_index];
 		set { int i = Array.IndexOf(_items, value); if(i >= 0 && i != _index){ _index = i; Invalidate(); SelectedChanged?.Invoke(this, EventArgs.Empty); } }
 	}
-
+	
 	/// <summary>
 	/// Finds the item at a horizontal position.
 	/// </summary>
 	/// <param name="x">Position in pixels from the left edge.</param>
 	/// <returns>Index of the nearest item.</returns>
 	int At(int x) => Math.Clamp((x - Ui.S(3)) * _items.Length / Math.Max(1, Width - Ui.S(6)), 0, _items.Length - 1);
-
+	
 	/// <summary>
 	/// Highlights the item under the mouse.
 	/// </summary>
 	/// <param name="e">The mouse data.</param>
 	protected override void OnMouseMove(MouseEventArgs e){ base.OnMouseMove(e); int h = At(e.X); if(h != _hover){ _hover = h; Invalidate(); } }
-
+	
 	/// <summary>
 	/// Ends the highlight.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnMouseLeave(EventArgs e){ base.OnMouseLeave(e); _hover = -1; Invalidate(); }
-
+	
 	/// <summary>
 	/// Takes the focus and selects the item under the mouse.
 	/// </summary>
 	/// <param name="e">The mouse data.</param>
 	protected override void OnMouseClick(MouseEventArgs e){ base.OnMouseClick(e); Focus(); Selected = _items[At(e.X)]; }
-
+	
 	/// <summary>
 	/// Tells Windows which keys the bar handles itself.
 	/// </summary>
 	/// <param name="k">Key to check.</param>
 	/// <returns>True for the left and right arrows, otherwise the default answer.</returns>
 	protected override bool IsInputKey(Keys k) => k is Keys.Left or Keys.Right || base.IsInputKey(k);
-
+	
 	/// <summary>
 	/// Selects the previous or the next item with the arrows.
 	/// </summary>
@@ -962,19 +962,19 @@ class Segmented : Control
 		if(e.KeyCode == Keys.Left) Selected = _items[Math.Max(0, _index - 1)];
 		if(e.KeyCode == Keys.Right) Selected = _items[Math.Min(_items.Length - 1, _index + 1)];
 	}
-
+	
 	/// <summary>
 	/// Draws the bar with the focus frame.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnGotFocus(EventArgs e){ base.OnGotFocus(e); Invalidate(); }
-
+	
 	/// <summary>
 	/// Draws the bar without the focus frame.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnLostFocus(EventArgs e){ base.OnLostFocus(e); Invalidate(); }
-
+	
 	/// <summary>
 	/// Draws the items and the focus frame.
 	/// </summary>
@@ -1006,7 +1006,7 @@ class Row : Panel
 	int _line = Ui.S(36);
 	public int Gap { get; set; } = Ui.S(10);
 	public int LineHeight { get => _line; set { _line = value; Height = value; } }
-
+	
 	/// <summary>
 	/// Creates an empty transparent row.
 	/// </summary>
@@ -1015,7 +1015,7 @@ class Row : Panel
 		BackColor = Color.Transparent;
 		Height = _line;
 	}
-
+	
 	/// <summary>
 	/// Places the controls from left to right, centred vertically in their line, and adjusts the height to the number of lines.
 	/// </summary>
@@ -1045,9 +1045,9 @@ sealed class HotkeyBox : TextBox
 {
 	Hotkey _value;
 	bool _recording;
-
+	
 	public event Action? ValueChanged;
-
+	
 	/// <summary>
 	/// Creates a field without a combination.
 	/// </summary>
@@ -1060,30 +1060,30 @@ sealed class HotkeyBox : TextBox
 		ForeColor = Ui.Text;
 		ShortcutsEnabled = false;
 	}
-
+	
 	public Hotkey Value
 	{
 		get => _value;
 		set { _value = value; ShowValue(); }
 	}
-
+	
 	/// <summary>
 	/// Shows the combination, or an invitation to press the keys while recording.
 	/// </summary>
 	void ShowValue() => Text =(_recording) ? L.T("Press the keys…") : (_value.IsSet) ? _value.ToString() : L.T("Not set");
-
+	
 	/// <summary>
 	/// Starts recording when the field gets the focus.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnEnter(EventArgs e){ base.OnEnter(e); _recording = true; ShowValue(); }
-
+	
 	/// <summary>
 	/// Stops recording when the field loses the focus.
 	/// </summary>
 	/// <param name="e">The event data.</param>
 	protected override void OnLeave(EventArgs e){ base.OnLeave(e); _recording = false; ShowValue(); }
-
+	
 	/// <summary>
 	/// Records the pressed combination. Escape cancels, Backspace and Delete clear the combination, and Tab moves on.
 	/// </summary>
@@ -1108,7 +1108,7 @@ sealed class HotkeyBox : TextBox
 		Finish();
 		return true;
 	}
-
+	
 	/// <summary>
 	/// Stops recording, reports the new combination and moves the focus to the next control.
 	/// </summary>

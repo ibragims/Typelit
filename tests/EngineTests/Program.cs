@@ -450,13 +450,13 @@ foreach(var(id, right, pairs) in new[] {
 	("ce", "нохчийн Нохчийн дешнаш кӀант хӀинца хьуна", new[] { ("кант", "кӀант"), ("хинца", "хӀинца"), ("дешнашь", "дешнаш"), ("нохчин", "нохчийн") }) }){
 	var wordList = SpellChecker.Load(Dictionaries.PathOf(id), true);
 	Check($"проверка {id}: верные слова", string.Join(",", right.Split(' ').Where(w => !wordList.Knows(w))), "");
-	foreach(var(wrong, expected) in pairs) Check($"подсказка {id}: {wrong}",(wordList.Knows(wrong)) ? "верное" :(wordList.Suggest(wrong, 3).Contains(expected)) ? expected : string.Join(",", wordList.Suggest(wrong, 3)), expected);
+	foreach(var(wrong, expected) in pairs) Check($"подсказка {id}: {wrong}",(wordList.Knows(wrong)) ? "верное" : (wordList.Suggest(wrong, 3).Contains(expected)) ? expected : string.Join(",", wordList.Suggest(wrong, 3)), expected);
 	var capitals = pairs[0].Item1.ToUpperInvariant();
 	Check($"слова для выделенного {id}: прописные", string.Join(",", wordList.Suggest(capitals, 5, true).Take(1)), pairs[0].Item2.ToUpperInvariant());
 	Check($"слова для выделенного {id}: первым то же, что при наборе", wordList.Suggest(pairs[0].Item1, 5, true).FirstOrDefault() ?? "", wordList.Suggest(pairs[0].Item1, 3).FirstOrDefault() ?? "-");
 	Check($"слова для выделенного {id}: не больше пяти",(wordList.Suggest(pairs[1].Item1, 5, true).Count is > 0 and <= 5) ? "да" : "нет", "да");
-	var (chosen, first) =(id == "inh") ? ("олхазар галга", "оалхазар гӀалгӀа") : ("дешнаш", "дешнаша");
-	Check($"слова для выделенного {id}: {chosen}", string.Join(" ", chosen.Split(' ').Zip(first.Split(' '),(w, f) =>(id == "inh") ? wordList.Suggest(w, 5, true).FirstOrDefault() :(wordList.Suggest(w, 5, true).Contains(f)) ? f : "нет")), first);
+	var(chosen, first) =(id == "inh") ? ("олхазар галга", "оалхазар гӀалгӀа") : ("дешнаш", "дешнаша");
+	Check($"слова для выделенного {id}: {chosen}", string.Join(" ", chosen.Split(' ').Zip(first.Split(' '),(w, f) =>(id == "inh") ? wordList.Suggest(w, 5, true).FirstOrDefault() : (wordList.Suggest(w, 5, true).Contains(f)) ? f : "нет")), first);
 	Check($"слова для выделенного {id}: без разрезанных", string.Join(",", pairs.SelectMany(p => wordList.Suggest(p.Item1, 5, true)).Where(w => w.Contains(' ') || w.Contains('-'))), "");
 	Check($"подсказка {id}: непохожее слово", string.Join(",", wordList.Suggest("щыщэщыщ", 3)), "");
 }

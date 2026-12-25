@@ -6,7 +6,7 @@ namespace Typelit;
 sealed class WelcomeForm : Form
 {
 	static WelcomeForm? _open;
-
+	
 	readonly Core _core;
 	readonly Action _openSettings;
 	readonly TextBlock _title = new("", Ui.F(16f, true), Ui.Text);
@@ -16,7 +16,7 @@ sealed class WelcomeForm : Form
 	readonly UiButton _next = new(L.T("Next"), ButtonKind.Primary);
 	int _step;
 	const int Steps = 3;
-
+	
 	/// <summary>
 	/// Opens the tour, or brings the open one to the front.
 	/// </summary>
@@ -31,7 +31,7 @@ sealed class WelcomeForm : Form
 		_open.Show();
 		_open.Activate();
 	}
-
+	
 	/// <summary>
 	/// Builds the window and shows the first step.
 	/// </summary>
@@ -52,7 +52,7 @@ sealed class WelcomeForm : Form
 		BackColor = Ui.Window;
 		DoubleBuffered = true;
 		ClientSize = new Size(Ui.S(560), Ui.S(400));
-
+		
 		int pad = Ui.S(32), top = Ui.S(104), width = ClientSize.Width - pad * 2;
 		_title.SetBounds(pad, top, width, Ui.S(32));
 		_body.SetBounds(pad, top + Ui.S(40), width, Ui.S(120));
@@ -67,7 +67,7 @@ sealed class WelcomeForm : Form
 		KeyDown +=(_, e) => { if(e.KeyCode == Keys.Escape) Close(); };
 		Go(0);
 	}
-
+	
 	/// <summary>
 	/// Applies the Typelit window style once the window exists.
 	/// </summary>
@@ -76,7 +76,7 @@ sealed class WelcomeForm : Form
 		base.OnHandleCreated(e);
 		Ui.Style(this);
 	}
-
+	
 	/// <summary>
 	/// Applies the colours of the theme once the window is visible.
 	/// </summary>
@@ -85,7 +85,7 @@ sealed class WelcomeForm : Form
 		base.OnShown(e);
 		Ui.Theme(this);
 	}
-
+	
 	/// <summary>
 	/// Shows a step of the tour.
 	/// </summary>
@@ -129,7 +129,7 @@ sealed class WelcomeForm : Form
 		if(IsHandleCreated) Ui.Theme(this);
 		Invalidate();
 	}
-
+	
 	/// <summary>
 	/// Creates the list that chooses a language for a Windows layout and saves the choice at once.
 	/// </summary>
@@ -156,7 +156,7 @@ sealed class WelcomeForm : Form
 		};
 		return box;
 	}
-
+	
 	/// <summary>
 	/// Draws the logo, the step number and the dots that show the progress.
 	/// </summary>
@@ -168,7 +168,7 @@ sealed class WelcomeForm : Form
 		else Ui.Tile(g, new Rectangle(pad, Ui.S(28), size, size), Ui.Blue, Color.White, Ui.Logo, Ui.F(18f, true));
 		Ui.DrawText(g, "Typelit", Ui.F(13f, true), new Rectangle(pad + size + Ui.S(14), Ui.S(28), Ui.S(200), Ui.S(26)), Ui.Text);
 		Ui.DrawText(g, L.F("Step {0} of {1}", _step + 1, Steps), Ui.F(9f), new Rectangle(pad + size + Ui.S(14), Ui.S(54), Ui.S(200), Ui.S(20)), Ui.Muted);
-
+		
 		int d = Ui.S(8), gap = Ui.S(6), x = ClientSize.Width - pad - Steps * d -(Steps - 1) * gap;
 		g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 		for(int i = 0; i < Steps; i++){

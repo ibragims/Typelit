@@ -12,12 +12,12 @@ sealed class SettingsForm : Form
 	readonly Core _core;
 	readonly AppSettings _s;
 	readonly System.Windows.Forms.Timer _statusTimer = new() { Interval = 400 };
-
+	
 	readonly StatusCard _statusCard;
 	readonly Action _exit;
 	readonly UiButton[] _nav = new UiButton[6];
 	readonly Stack[] _pages = new Stack[6];
-
+	
 	readonly Card _layoutsCard = new();
 	readonly Card _quickCard = new();
 	readonly ToggleSwitch _perApp = new() { AccessibleName = L.T("Remember the language for each app") };
@@ -34,7 +34,7 @@ sealed class SettingsForm : Form
 	bool _loading;
 	readonly Card _exclCard = new();
 	readonly ToggleSwitch _autostart = new(), _escape = new(), _learn = new(), _hint = new(), _sound = new(), _updates = new();
-
+	
 	/// <summary>
 	/// An item of a list that shows a text and stands for a value.
 	/// </summary>
@@ -47,7 +47,7 @@ sealed class SettingsForm : Form
 		/// <returns>The text of the item.</returns>
 		public override string ToString() => Text;
 	}
-
+	
 	/// <summary>
 	/// Builds the pages and shows one of them.
 	/// </summary>
@@ -60,7 +60,7 @@ sealed class SettingsForm : Form
 		_statusCard = new StatusCard(core);
 		_s = core.Settings.Clone();
 		_s.FirstRunDone = true;
-
+		
 		Text = L.T("Typelit settings");
 		Icon = Ui.AppIcon;
 		AutoScaleMode = AutoScaleMode.None;
@@ -71,22 +71,22 @@ sealed class SettingsForm : Form
 		ClientSize = new Size(Ui.S(1000), Ui.S(660));
 		MinimumSize = SizeFromClientSize(new Size(Ui.S(860), Ui.S(560)));
 		DoubleBuffered = true;
-
+		
 		_pages[0] = BuildLayoutsPage();
 		_pages[1] = BuildRulesPage();
 		_pages[2] = BuildExclusionsPage();
 		_pages[3] = BuildGeneralPage();
 		_pages[4] = BuildDictionariesPage();
 		_pages[5] = BuildShortcutsPage();
-
+		
 		var content = new Panel { Dock = DockStyle.Fill, BackColor = Ui.Window };
 		foreach(var p in _pages){ p.Dock = DockStyle.Fill; p.Visible = false; p.Padding = new Padding(Ui.S(24), Ui.S(16), Ui.S(24), Ui.S(20)); content.Controls.Add(p); }
 		_pages[0].AutoScroll = _pages[2].AutoScroll = _pages[3].AutoScroll = _pages[4].AutoScroll = _pages[5].AutoScroll = true;
-
+		
 		Controls.Add(content);
 		Controls.Add(BuildSideBar());
 		content.BringToFront();
-
+		
 		ShowPage(Math.Clamp(tab, 0, _pages.Length - 1));
 		_statusTimer.Tick +=(_, _) => _statusCard.Sync();
 		_statusTimer.Start();
@@ -94,7 +94,7 @@ sealed class SettingsForm : Form
 		FormClosing +=(_, _) => FlushSave();
 		FormClosed +=(_, _) => { _statusTimer.Dispose(); _saveTimer.Dispose(); };
 	}
-
+	
 	/// <summary>
 	/// Applies the Typelit window style once the window exists.
 	/// </summary>
@@ -103,7 +103,7 @@ sealed class SettingsForm : Form
 		base.OnHandleCreated(e);
 		Ui.Style(this, Ui.Side);
 	}
-
+	
 	/// <summary>
 	/// Applies the colours of the theme once the window is visible.
 	/// </summary>
@@ -112,7 +112,7 @@ sealed class SettingsForm : Form
 		base.OnShown(e);
 		Ui.Theme(this);
 	}
-
+	
 	/// <summary>
 	/// Creates the side bar with the page buttons, the version and the exit button.
 	/// </summary>
@@ -128,7 +128,7 @@ sealed class SettingsForm : Form
 			_nav[i].Click +=(_, _) => ShowPage(page);
 			stack.Controls.Add(_nav[i]);
 		}
-
+		
 		var info = new TextBlock(L.F("{0}: on / off", _core.Toggle.ToString()) + "\n" + L.T("Changes are saved at once"), Ui.F(8.5f)) { Dock = DockStyle.Bottom };
 		var foot = new Panel { Dock = DockStyle.Bottom, Height = Ui.S(34), BackColor = Color.Transparent };
 		var version = new TextBlock(L.F("Version {0}", Ui.Version), Ui.F(8.5f));
@@ -147,9 +147,9 @@ sealed class SettingsForm : Form
 		stack.BringToFront();
 		return side;
 	}
-
+	
 	public int CurrentPage { get; private set; }
-
+	
 	/// <summary>
 	/// Shows a page and marks its button.
 	/// </summary>
@@ -163,21 +163,21 @@ sealed class SettingsForm : Form
 		if(i == 0) FillBindings();
 		Ui.Theme(_pages[i]);
 	}
-
+	
 	/// <summary>
 	/// Creates the title of a page.
 	/// </summary>
 	/// <param name="text">Text of the title.</param>
 	/// <returns>The text block.</returns>
 	static TextBlock H1(string text) => new(text, Ui.F(19f, true), Ui.Text);
-
+	
 	/// <summary>
 	/// Creates an explanation in muted text.
 	/// </summary>
 	/// <param name="text">Text of the explanation.</param>
 	/// <returns>The text block.</returns>
 	static TextBlock Hint(string text) => new(text, Ui.F(9.5f), Ui.Muted);
-
+	
 	/// <summary>
 	/// Creates the top of a page.
 	/// </summary>
@@ -190,12 +190,12 @@ sealed class SettingsForm : Form
 		if(hint.Length > 0) s.Controls.Add(Hint(hint));
 		return s;
 	}
-
+	
 	/// <summary>
 	/// Scrolls the general page to its end.
 	/// </summary>
 	public void ScrollToEnd() => BeginInvoke(() => _pages[3].AutoScrollPosition = new Point(0, 100000));
-
+	
 	/// <summary>
 	/// Saves the edited settings together with the words learned and the update check made meanwhile, and puts them into effect. A failure is reported to the user.
 	/// </summary>
@@ -213,7 +213,7 @@ sealed class SettingsForm : Form
 		catch(Exception ex){ Log.Error("save settings", ex); MessageBox.Show(this, L.F("Could not save: {0}", ex.Message), "Typelit"); }
 		_statusCard.Sync();
 	}
-
+	
 	/// <summary>
 	/// Creates the page that gives each Windows layout a language.
 	/// </summary>
@@ -225,7 +225,7 @@ sealed class SettingsForm : Form
 		page.Controls.Add(_layoutsCard);
 		page.Controls.Add(Hint(L.T("Quick language switch: tick the languages the switch key goes through.")));
 		page.Controls.Add(_quickCard);
-
+		
 		var perAppCard = new Card();
 		perAppCard.Controls.Add(new ItemRow(L.T("Remember the language for each app"),
 			L.T("Turn on Russian in Firefox and it stays there, while other apps start with normal typing. This is a Windows setting: a separate input method for each window."), _perApp));
@@ -237,7 +237,7 @@ sealed class SettingsForm : Form
 				MessageBox.Show(this, L.T("Windows did not allow changing this setting. Turn it on yourself: Settings → Time & language → Typing → Advanced keyboard settings."), "Typelit");
 		};
 		page.Controls.Add(perAppCard);
-
+		
 		var buttons = new Row();
 		var win = new UiButton(L.T("Windows languages…"), ButtonKind.Ghost);
 		win.Click +=(_, _) => OpenUri("ms-settings:regionlanguage");
@@ -246,7 +246,7 @@ sealed class SettingsForm : Form
 		page.Controls.Add(Hint(L.T("Switch layouts with Win + Space or Alt + Shift.")));
 		return page;
 	}
-
+	
 	/// <summary>
 	/// Lists what a Windows layout can be set to.
 	/// </summary>
@@ -256,7 +256,7 @@ sealed class SettingsForm : Form
 		list.AddRange(_core.Layouts.Values.OrderBy(l => l.Name).Select(l => new Choice(l.Name, l.FileName)));
 		return list;
 	}
-
+	
 	/// <summary>
 	/// Fills the list of Windows layouts again, each with its language.
 	/// </summary>
@@ -295,7 +295,7 @@ sealed class SettingsForm : Form
 		}
 		_layoutsCard.ResumeLayout(true);
 		FillQuick();
-
+		
 		/// <summary>
 		/// Colours the tile of a Windows layout.
 		/// </summary>
@@ -306,8 +306,7 @@ sealed class SettingsForm : Form
 			row.TileFore =(bound) ? Ui.Accent : Ui.Muted;
 		}
 	}
-
-
+	
 	/// <summary>
 	/// Fills the list of languages for the quick switch key again.
 	/// </summary>
@@ -336,7 +335,7 @@ sealed class SettingsForm : Form
 		}
 		_quickCard.ResumeLayout(true);
 	}
-
+	
 	/// <summary>
 	/// Takes over the languages that were chosen outside the window, with the switch key or in the welcome tour.
 	/// </summary>
@@ -347,7 +346,7 @@ sealed class SettingsForm : Form
 		_s.Bindings = current.Bindings;
 		if(_pages[0].Visible) FillBindings();
 	}
-
+	
 	/// <summary>
 	/// Creates the page where languages and their rules are edited and tried out.
 	/// </summary>
@@ -355,7 +354,7 @@ sealed class SettingsForm : Form
 	Stack BuildRulesPage(){
 		var page = new Stack { Gap = Ui.S(14) };
 		page.Controls.Add(Header(L.T("Languages and rules"), L.T("What to type in Latin letters to get each letter. Changes are saved automatically.")));
-
+		
 		var bar = new Row();
 		_langBox.AccessibleName = L.T("Language");
 		_langBox.SelectedIndexChanged +=(_, _) =>
@@ -386,14 +385,14 @@ sealed class SettingsForm : Form
 			_langName.Width = name - missing + missing / 2;
 		};
 		page.Controls.Add(bar);
-
+		
 		var columns = new Panel { Tag = "fill", BackColor = Color.Transparent };
 		var rulesCard = new Card { AutoHeight = false, Padding = new Padding(Ui.S(14), Ui.S(10), Ui.S(14), Ui.S(10)), Gap = Ui.S(6) };
 		rulesCard.Controls.Add(new TextBlock(L.T("ALL RULES  ·  Del deletes a row"), Ui.F(8.5f, true), Ui.Muted));
 		StyleGrid(_rulesGrid);
 		_rulesGrid.Tag = "fill";
 		rulesCard.Controls.Add(_rulesGrid);
-
+		
 		var signsCard = new Card { Width = Ui.S(260), AutoHeight = false, Padding = new Padding(Ui.S(14), Ui.S(10), Ui.S(14), Ui.S(10)), Gap = Ui.S(8) };
 		signsCard.Controls.Add(new TextBlock(L.T("SIGNS FOR THE KEYBOARD"), Ui.F(8.5f, true), Ui.Muted));
 		_keyboard.AccessibleName = L.T("Keyboard");
@@ -401,7 +400,7 @@ sealed class SettingsForm : Form
 		signsCard.Controls.Add(_keyboard);
 		_signs.Tag = "fill";
 		signsCard.Controls.Add(_signs);
-
+		
 		columns.Controls.Add(rulesCard);
 		columns.Controls.Add(signsCard);
 		columns.Layout +=(_, _) =>
@@ -411,7 +410,7 @@ sealed class SettingsForm : Form
 			rulesCard.SetBounds(0, 0, columns.Width - signsCard.Width - gap, columns.Height);
 		};
 		page.Controls.Add(columns);
-
+		
 		var testCard = new Card { Padding = new Padding(Ui.S(14), Ui.S(10), Ui.S(14), Ui.S(12)), Gap = Ui.S(6) };
 		testCard.Controls.Add(new TextBlock(L.T("Try it"), Ui.F(10f, true), Ui.Text));
 		var testRow = new Panel { Height = Ui.S(36), BackColor = Color.Transparent };
@@ -435,14 +434,14 @@ sealed class SettingsForm : Form
 		};
 		testCard.Controls.Add(testRow);
 		page.Controls.Add(testCard);
-
+		
 		_keyboard.Selected = DefaultKeyboard();
 		_testIn.Text = Sample(_keyboard.Selected);
 		_keyboard.SelectedChanged +=(_, _) => { if(Lang.Keyboards.Select(Sample).Contains(_testIn.Text)) _testIn.Text = Sample(_keyboard.Selected); };
 		FillLanguages(_core.LastActiveLayout?.FileName);
 		return page;
 	}
-
+	
 	/// <summary>
 	/// Returns a sample text that uses the signs of a keyboard.
 	/// </summary>
@@ -454,7 +453,7 @@ sealed class SettingsForm : Form
 		"QWERTZ" => "Privet! mat#, obäyavlenie, moi#",
 		_ => "Privet! mat', ob`yavlenie, moi'",
 	};
-
+	
 	/// <summary>
 	/// Sets up the look, the columns and the events of the table with rules.
 	/// </summary>
@@ -499,7 +498,7 @@ sealed class SettingsForm : Form
 		g.UserDeletedRow +=(_, _) => Changed();
 		g.DataError +=(_, e) => e.ThrowException = false;
 	}
-
+	
 	/// <summary>
 	/// Fills the list of languages again and opens one of them.
 	/// </summary>
@@ -514,7 +513,7 @@ sealed class SettingsForm : Form
 		_loading = false;
 		LoadRules((_langBox.SelectedItem is Choice c && _core.Layouts.TryGetValue(c.Value, out var l)) ? l : null);
 	}
-
+	
 	/// <summary>
 	/// Opens a language for editing. The table works on copies of the rules.
 	/// </summary>
@@ -529,7 +528,7 @@ sealed class SettingsForm : Form
 		_loading = false;
 		UpdateTest();
 	}
-
+	
 	/// <summary>
 	/// Updates the test after an edit and saves the language a moment later.
 	/// </summary>
@@ -539,7 +538,7 @@ sealed class SettingsForm : Form
 		_saveTimer.Stop();
 		_saveTimer.Start();
 	}
-
+	
 	/// <summary>
 	/// Saves the language at once when a save is still waiting.
 	/// </summary>
@@ -548,7 +547,7 @@ sealed class SettingsForm : Form
 		_saveTimer.Stop();
 		SaveLanguage();
 	}
-
+	
 	/// <summary>
 	/// Builds a language from what the page currently contains, without incomplete rules.
 	/// </summary>
@@ -560,7 +559,7 @@ sealed class SettingsForm : Form
 		d.Rebuild();
 		return d;
 	}
-
+	
 	/// <summary>
 	/// Converts the test text with the edited rules and shows the signs for the chosen keyboard.
 	/// </summary>
@@ -576,7 +575,7 @@ sealed class SettingsForm : Form
 		}
 		catch { _testOut.Text = ""; }
 	}
-
+	
 	/// <summary>
 	/// Writes the edited language to its file and puts it into effect. A language without a name is not saved, and a failure is reported to the user.
 	/// </summary>
@@ -600,7 +599,7 @@ sealed class SettingsForm : Form
 		}
 		catch(Exception ex){ Log.Error("save language", ex); MessageBox.Show(this, L.F("Could not save the language: {0}", ex.Message), "Typelit"); }
 	}
-
+	
 	/// <summary>
 	/// Asks for a name and creates a language with the rules of the current one.
 	/// </summary>
@@ -620,7 +619,7 @@ sealed class SettingsForm : Form
 		_core.ReloadLayouts();
 		FillLanguages(Path.GetFileName(path));
 	}
-
+	
 	/// <summary>
 	/// Moves the file of the current language to the Recycle Bin after a confirmation and removes the language from the Windows layouts.
 	/// </summary>
@@ -640,21 +639,21 @@ sealed class SettingsForm : Form
 		Commit();
 		FillLanguages(null);
 	}
-
+	
 	/// <summary>
 	/// A keyboard that a rule can be limited to.
 	/// </summary>
 	/// <param name="Text">Text to show.</param>
 	/// <param name="Value">Keyboard kind, or an empty string for all keyboards.</param>
 	record KeyboardChoice(string Text, string Value);
-
+	
 	/// <summary>
 	/// Lists the keyboards that a rule can be limited to.
 	/// </summary>
 	/// <returns>All keyboards together and then each kind.</returns>
 	static List<KeyboardChoice> KeyboardChoices() =>
 		new[] { new KeyboardChoice(L.T("all"), "") }.Concat(Lang.Keyboards.Select(k => new KeyboardChoice(k, k))).ToList();
-
+	
 	/// <summary>
 	/// Finds the keyboard to show first: that of the last active window, or of a Windows layout that has a language.
 	/// </summary>
@@ -667,7 +666,7 @@ sealed class SettingsForm : Form
 		kind =(bound != null) ? KeyboardKinds.Of(bound.Handle) : "";
 		return(kind.Length > 0) ? kind : "QWERTY";
 	}
-
+	
 	/// <summary>
 	/// Creates the page with the programs in which Typelit stays silent.
 	/// </summary>
@@ -678,7 +677,7 @@ sealed class SettingsForm : Form
 			L.T("Transliteration is off in the apps you add here, such as games, terminals and password managers. The tray icon turns orange there.")));
 		page.Controls.Add(_exclCard);
 		FillExclusions();
-
+		
 		var buttons = new Row();
 		var pick = new UiButton(L.T("Pick from open windows"), ButtonKind.Primary);
 		pick.Click +=(_, _) => PickRunning(pick);
@@ -693,7 +692,7 @@ sealed class SettingsForm : Form
 		page.Controls.Add(buttons);
 		return page;
 	}
-
+	
 	/// <summary>
 	/// Fills the list of excluded programs again.
 	/// </summary>
@@ -725,7 +724,7 @@ sealed class SettingsForm : Form
 		}
 		_exclCard.ResumeLayout(true);
 	}
-
+	
 	/// <summary>
 	/// Adds a program to the exclusions unless it is already there, and saves the settings.
 	/// </summary>
@@ -738,7 +737,7 @@ sealed class SettingsForm : Form
 		Commit();
 		FillExclusions();
 	}
-
+	
 	/// <summary>
 	/// Shows a menu with the open programs to choose an exclusion from.
 	/// </summary>
@@ -754,7 +753,7 @@ sealed class SettingsForm : Form
 		menu.Closed +=(_, _) => BeginInvoke(menu.Dispose);
 		menu.Show(anchor, new Point(0, anchor.Height + Ui.S(4)));
 	}
-
+	
 	/// <summary>
 	/// Lists the programs that have a window with a title, without Typelit itself.
 	/// </summary>
@@ -777,7 +776,7 @@ sealed class SettingsForm : Form
 		}
 		return result.OrderBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase).Select(kv =>(kv.Key, kv.Value)).ToList();
 	}
-
+	
 	/// <summary>
 	/// Creates the page where spelling dictionaries are downloaded and turned on.
 	/// </summary>
@@ -788,7 +787,7 @@ sealed class SettingsForm : Form
 		foreach(var info in Dictionaries.Known) page.Controls.Add(BuildDictionary(info));
 		return page;
 	}
-
+	
 	/// <summary>
 	/// Creates the card of a dictionary with its switch and its buttons.
 	/// </summary>
@@ -810,7 +809,7 @@ sealed class SettingsForm : Form
 		card.Controls.Add(row);
 		card.Controls.Add(body);
 		bool showing = false;
-
+		
 		/// <summary>
 		/// Brings the row and the buttons up to date with the file on this computer.
 		/// </summary>
@@ -824,7 +823,7 @@ sealed class SettingsForm : Form
 			update.Visible = delete.Visible = version != null;
 			ShowStatus((version == null) ? L.F("Not downloaded · {0} MB",(info.Size / 1048576.0).ToString("0.0")) : L.F("Version {0}", version));
 		}
-
+		
 		/// <summary>
 		/// Shows a text under the name of the dictionary.
 		/// </summary>
@@ -834,7 +833,7 @@ sealed class SettingsForm : Form
 			row.PerformLayout();
 			row.Invalidate();
 		}
-
+		
 		/// <summary>
 		/// Turns the dictionary on or off in the settings.
 		/// </summary>
@@ -844,7 +843,7 @@ sealed class SettingsForm : Form
 			if(on) _s.SpellCheck.Add(info.Id);
 			Commit();
 		}
-
+		
 		/// <summary>
 		/// Downloads the published version. A dictionary that was not there before is turned on.
 		/// </summary>
@@ -867,7 +866,7 @@ sealed class SettingsForm : Form
 			buttons.Enabled = true;
 			ShowState();
 		}
-
+		
 		toggle.CheckedChanged +=(_, _) => { if(!showing) Use(toggle.Checked); };
 		download.Click +=(_, _) => Fetch();
 		update.Click +=(_, _) => Fetch();
@@ -881,7 +880,7 @@ sealed class SettingsForm : Form
 		ShowState();
 		return card;
 	}
-
+	
 	/// <summary>
 	/// Creates the page with the key combinations.
 	/// </summary>
@@ -890,7 +889,7 @@ sealed class SettingsForm : Form
 		var page = new Stack();
 		page.Controls.Add(Header(L.T("Shortcuts"), ""));
 		var keys = new Card();
-
+		
 		/// <summary>
 		/// Adds a row with a key combination to the page.
 		/// </summary>
@@ -914,7 +913,7 @@ sealed class SettingsForm : Form
 		page.Controls.Add(keys);
 		return page;
 	}
-
+	
 	/// <summary>
 	/// Creates the page with the status, the interface language and the other options.
 	/// </summary>
@@ -923,7 +922,7 @@ sealed class SettingsForm : Form
 		var page = new Stack();
 		page.Controls.Add(Header(L.T("General"), ""));
 		page.Controls.Add(_statusCard);
-
+		
 		var langCard = new Card();
 		var langBox = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = Ui.S(180), AccessibleName = L.T("Interface language") };
 		langBox.Items.AddRange(L.Languages.Select(l =>(object)new Choice((l.Code == "en" || l.English.Length == 0) ? l.Name : $"{l.Name} ({l.English})", l.Code)).ToArray());
@@ -943,9 +942,9 @@ sealed class SettingsForm : Form
 			TileFore = Ui.Accent,
 		});
 		page.Controls.Add(langCard);
-
+		
 		var card = new Card();
-
+		
 		/// <summary>
 		/// Adds a row with a switch to the page.
 		/// </summary>
@@ -982,7 +981,7 @@ sealed class SettingsForm : Form
 			Add(_updates, L.T("Check for updates"), L.T("Once a day Typelit looks for a new version and tells you about it"), _s.CheckUpdates,
 				v => { _s.CheckUpdates = v; Commit(); });
 		page.Controls.Add(card);
-
+		
 		var buttons = new Row();
 		var cheat = new UiButton(L.T("Show cheat sheet"), ButtonKind.Secondary, Ui.IconTable);
 		cheat.Click +=(_, _) =>
@@ -1004,7 +1003,7 @@ sealed class SettingsForm : Form
 		};
 		buttons.Controls.Add(forget);
 		page.Controls.Add(buttons);
-
+		
 		var transfer = new Row();
 		var export = new UiButton(L.T("Export settings…"), ButtonKind.Secondary);
 		export.Click +=(_, _) => ExportSettings();
@@ -1027,7 +1026,7 @@ sealed class SettingsForm : Form
 		page.Controls.Add(BuildAbout());
 		return page;
 	}
-
+	
 	/// <summary>
 	/// Turns starting with Windows on or off. The Store build shows the state Windows kept and opens its startup settings when Windows refuses to turn it on.
 	/// </summary>
@@ -1042,7 +1041,7 @@ sealed class SettingsForm : Form
 		if(enabled) OpenUri("ms-settings:startupapps");
 #endif
 	}
-
+	
 	/// <summary>
 	/// Asks for a file and saves the settings and languages to it.
 	/// </summary>
@@ -1060,7 +1059,7 @@ sealed class SettingsForm : Form
 		}
 		catch(Exception ex){ Log.Error("export", ex); MessageBox.Show(this, L.F("Could not save: {0}", ex.Message), "Typelit"); }
 	}
-
+	
 	/// <summary>
 	/// Asks for an exported file and a confirmation, replaces the settings with those in the file and closes the window.
 	/// </summary>
@@ -1085,7 +1084,7 @@ sealed class SettingsForm : Form
 		}
 		catch(Exception ex){ Log.Error("import", ex); MessageBox.Show(this, L.F("Could not save: {0}", ex.Message), "Typelit"); }
 	}
-
+	
 	/// <summary>
 	/// Creates the card with the version, the copyright and the links.
 	/// </summary>
@@ -1112,7 +1111,7 @@ sealed class SettingsForm : Form
 		card.Controls.Add(links);
 		return card;
 	}
-
+	
 	/// <summary>
 	/// Opens an address, a file or a folder with the program that Windows uses for it. Failures are only logged.
 	/// </summary>
@@ -1130,7 +1129,7 @@ sealed class SignsList : Control
 {
 	List<Rule> _rules = new();
 	string _note = "";
-
+	
 	/// <summary>
 	/// Creates an empty list.
 	/// </summary>
@@ -1139,7 +1138,7 @@ sealed class SignsList : Control
 		BackColor = Color.Transparent;
 		AccessibleRole = AccessibleRole.List;
 	}
-
+	
 	/// <summary>
 	/// Shows other rules.
 	/// </summary>
@@ -1150,7 +1149,7 @@ sealed class SignsList : Control
 		AccessibleName = string.Join(", ", rules.Select(r => $"{r.Source} — {r.Result}"));
 		Invalidate();
 	}
-
+	
 	/// <summary>
 	/// Draws the remark and as many rules as fit.
 	/// </summary>

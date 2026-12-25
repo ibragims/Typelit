@@ -25,7 +25,7 @@ sealed record Status(string Key, Color Color, string Title, string Subtitle, Lay
 		var name = NameOf(hkl);
 		var kb = KeyboardKinds.Of(hkl);
 		var where = name +((kb.Length > 0) ? " · " + kb : "");
-
+		
 		if(excluded)
 			return new("excl", Ui.Orange, L.T("Excluded app"), L.F("{0}.exe: Typelit stays silent here", core.LastWindowProcess), layout, name, kb);
 		if(layout == null)
@@ -34,7 +34,7 @@ sealed record Status(string Key, Color Color, string Title, string Subtitle, Lay
 			return new("off", Ui.Grey, L.T("Transliteration off"), L.F("{0}: turn on", core.Toggle.ToString()), layout, name, kb);
 		return new("on:" + layout.FileName + kb, Ui.Accent, L.T("Transliteration on"), layout.Name + " · " + name, layout, name, kb);
 	}
-
+	
 	/// <summary>
 	/// Finds the name of a Windows layout.
 	/// </summary>
@@ -45,6 +45,6 @@ sealed record Status(string Key, Color Color, string Title, string Subtitle, Lay
 			if(l.Handle == hkl) return l.LayoutName;
 		return L.T("Windows layout");
 	}
-
+	
 	public string Tooltip =>(Key.StartsWith("on:")) ? $"Typelit: {Layout!.Name}, {LayoutName}" : "Typelit: " + Title.ToLowerInvariant();
 }

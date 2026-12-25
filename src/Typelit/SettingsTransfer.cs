@@ -17,9 +17,9 @@ static class SettingsTransfer
 		public AppSettings Settings { get; set; } = new();
 		public Dictionary<string, string> Languages { get; set; } = new();
 	}
-
+	
 	static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
-
+	
 	/// <summary>
 	/// Writes the settings and all language files to one file.
 	/// </summary>
@@ -32,7 +32,7 @@ static class SettingsTransfer
 				package.Languages[Path.GetFileName(f)] = File.ReadAllText(f);
 		File.WriteAllText(path, JsonSerializer.Serialize(package, Json));
 	}
-
+	
 	/// <summary>
 	/// Reads an exported file, checks its format and its language files and repairs its settings.
 	/// </summary>
@@ -51,7 +51,7 @@ static class SettingsTransfer
 		package.Settings.Normalize();
 		return package;
 	}
-
+	
 	/// <summary>
 	/// Writes the languages and settings from an exported file to the settings folder. A language file with other contents is kept as a .bak copy.
 	/// </summary>

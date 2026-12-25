@@ -9,7 +9,7 @@ sealed class StatusCard : Card
 	readonly ToggleSwitch _switch = new() { AccessibleName = L.T("Transliteration") };
 	readonly HeaderView _header = new();
 	bool _updating;
-
+	
 	/// <summary>
 	/// Builds the card and shows the current status.
 	/// </summary>
@@ -18,7 +18,7 @@ sealed class StatusCard : Card
 		_core = core;
 		Padding = new Padding(Ui.S(16), Ui.S(14), Ui.S(16), Ui.S(14));
 		Gap = Ui.S(12);
-
+		
 		var top = new Panel { Height = Ui.S(52), BackColor = Color.Transparent };
 		top.Controls.Add(_header);
 		top.Controls.Add(_switch);
@@ -34,7 +34,7 @@ sealed class StatusCard : Card
 		Controls.Add(new Legend());
 		Sync();
 	}
-
+	
 	/// <summary>
 	/// Shows the current status and sets the switch without reacting to it as a click.
 	/// </summary>
@@ -47,7 +47,7 @@ sealed class StatusCard : Card
 		_header.Set(st.Color,(st.Key.StartsWith("on:")) ? st.Layout!.Name : st.Title,
 			(st.Key == "excl") ? st.Subtitle : st.LayoutName +((st.Keyboard.Length > 0) ? " · " + st.Keyboard : ""));
 	}
-
+	
 	/// <summary>
 	/// Top of the card with the status icon, title and status line.
 	/// </summary>
@@ -55,7 +55,7 @@ sealed class StatusCard : Card
 	{
 		Color _color = Ui.Accent;
 		string _title = "", _sub = "";
-
+		
 		/// <summary>
 		/// Creates an empty header.
 		/// </summary>
@@ -64,7 +64,7 @@ sealed class StatusCard : Card
 			BackColor = Color.Transparent;
 			AccessibleRole = AccessibleRole.StaticText;
 		}
-
+		
 		/// <summary>
 		/// Shows another status and lets the card adjust the height when something changed.
 		/// </summary>
@@ -78,30 +78,30 @@ sealed class StatusCard : Card
 			Parent?.PerformLayout();
 			Invalidate();
 		}
-
+		
 		static int TextLeft => Ui.S(48) + Ui.S(14);
-
+		
 		/// <summary>
 		/// Measures the title at the given header width.
 		/// </summary>
 		/// <param name="width">Header width in pixels.</param>
 		/// <returns>Title height in pixels, at least one line.</returns>
 		int TitleHeight(int width) => Math.Max(Ui.S(24), Ui.TextHeight(_title, Ui.F(12f, true), width - TextLeft));
-
+		
 		/// <summary>
 		/// Measures the status line under the title at the given header width.
 		/// </summary>
 		/// <param name="width">Header width in pixels.</param>
 		/// <returns>Status line height in pixels, at least one line.</returns>
 		int SubHeight(int width) => Math.Max(Ui.S(18), Ui.TextHeight(_sub, Ui.F(8.5f), width - TextLeft));
-
+		
 		/// <summary>
 		/// Returns the header height that shows the whole title and status line at the given width.
 		/// </summary>
 		/// <param name="width">Header width in pixels.</param>
 		/// <returns>Header height in pixels.</returns>
 		public int HeightFor(int width) => Ui.S(52) + TitleHeight(width) - Ui.S(24) + SubHeight(width) - Ui.S(18);
-
+		
 		/// <summary>
 		/// Draws the icon, the title and the status line.
 		/// </summary>
@@ -114,7 +114,7 @@ sealed class StatusCard : Card
 			Ui.DrawText(e.Graphics, _sub, Ui.F(8.5f), new Rectangle(x, Ui.S(5) + th, Width - x, sh), Ui.Muted, wrap: sh > Ui.S(18));
 		}
 	}
-
+	
 	/// <summary>
 	/// Explanation of the four icon colours.
 	/// </summary>
@@ -122,7 +122,7 @@ sealed class StatusCard : Card
 	{
 		readonly(Color Back, string Text)[] _items = {(Ui.Accent, L.T("transliteration")),(Ui.Blue, L.T("normal typing")),(Ui.Orange, L.T("excluded")),(Ui.Grey, L.T("off")) };
 		readonly string _title = L.T("Icon colour");
-
+		
 		/// <summary>
 		/// Creates the explanation with a text for screen readers.
 		/// </summary>
@@ -133,7 +133,7 @@ sealed class StatusCard : Card
 			AccessibleName = L.T("Icon colour: green is transliteration, blue is normal typing, orange is an excluded app, grey is off");
 			Height = Ui.S(30);
 		}
-
+		
 		/// <summary>
 		/// Places the title and the four colours next to each other and starts a new line when one does not fit.
 		/// </summary>
@@ -149,7 +149,7 @@ sealed class StatusCard : Card
 			}
 			return places;
 		}
-
+		
 		/// <summary>
 		/// Makes the explanation tall enough for its lines.
 		/// </summary>
@@ -159,7 +159,7 @@ sealed class StatusCard : Card
 			int want = Places()[^1].Y + Ui.S(18);
 			if(Height != want) Height = want;
 		}
-
+		
 		/// <summary>
 		/// Draws the line, the title and the four icons with their labels.
 		/// </summary>

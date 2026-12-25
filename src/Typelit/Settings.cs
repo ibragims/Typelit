@@ -25,7 +25,7 @@ public sealed class AppSettings
 	public List<string> Exclusions { get; set; } = new();
 	public bool FirstRunDone { get; set; }
 	public string UiLanguage { get; set; } = "en";
-
+	
 	/// <summary>
 	/// Copies the settings together with their lists, so that changes to the copy leave the original alone.
 	/// </summary>
@@ -50,7 +50,7 @@ public sealed class AppSettings
 		FirstRunDone = FirstRunDone,
 		UiLanguage = UiLanguage,
 	};
-
+	
 	/// <summary>
 	/// Copies lists of words together with the words in them.
 	/// </summary>
@@ -58,7 +58,7 @@ public sealed class AppSettings
 	/// <returns>The copy, whose keys do not depend on case.</returns>
 	public static Dictionary<string, List<string>> CopyWords(Dictionary<string, List<string>> words) =>
 		words.ToDictionary(kv => kv.Key, kv => new List<string>(kv.Value), StringComparer.OrdinalIgnoreCase);
-
+	
 	/// <summary>
 	/// Lists the languages that the quick switch key goes through. Without a choice by the user these are the languages in use and Russian.
 	/// </summary>
@@ -66,9 +66,9 @@ public sealed class AppSettings
 	/// <returns>File names of the chosen languages that exist, without duplicates.</returns>
 	public List<string> QuickList(ICollection<string> available) =>
 		(QuickLanguages ?? Bindings.Values.Append("russian.lzu").ToList()).Where(f => available.Contains(f)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-
+	
 	static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
-
+	
 #if STORE
 	static string DefaultDataDir => StoreApp.DataDir;
 #else
@@ -77,9 +77,9 @@ public sealed class AppSettings
 	public static string DataDir =>(Environment.GetEnvironmentVariable("TYPELIT_DATA") is { Length: > 0 } d) ? d : DefaultDataDir;
 	public static string LayoutsDir => Path.Combine(DataDir, "Layouts");
 	static string FilePath => Path.Combine(DataDir, "settings.json");
-
+	
 	public static bool Exists => File.Exists(FilePath);
-
+	
 	/// <summary>
 	/// Replaces missing values with the default ones, drops empty entries and joins stored words of the same language, so that a damaged or hand-made file cannot break the program.
 	/// </summary>
@@ -96,7 +96,7 @@ public sealed class AppSettings
 		Exclusions =(Exclusions ?? new()).Where(e => !string.IsNullOrWhiteSpace(e)).ToList();
 		UiLanguage ??= defaults.UiLanguage;
 	}
-
+	
 	/// <summary>
 	/// Joins lists of words whose keys differ only in case and drops empty and repeated words.
 	/// </summary>
@@ -104,7 +104,7 @@ public sealed class AppSettings
 	/// <returns>The repaired lists.</returns>
 	static Dictionary<string, List<string>> JoinWords(Dictionary<string, List<string>>? words) =>
 		(words ?? new()).GroupBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.SelectMany(kv => kv.Value ?? new()).Where(w => !string.IsNullOrWhiteSpace(w)).Distinct(StringComparer.OrdinalIgnoreCase).ToList(), StringComparer.OrdinalIgnoreCase);
-
+	
 	/// <summary>
 	/// Reads the settings from disk. A file that another program is using is tried again for two seconds, and a damaged file is kept as a .bad copy.
 	/// </summary>
@@ -132,7 +132,7 @@ public sealed class AppSettings
 			}
 		}
 	}
-
+	
 	/// <summary>
 	/// Writes the settings to disk and creates the settings folder when needed. The old file is replaced only after the new one is complete.
 	/// </summary>
@@ -145,7 +145,7 @@ public sealed class AppSettings
 		}
 		File.Move(temp, FilePath, true);
 	}
-
+	
 #if STORE
 	public static bool Autostart
 	{
@@ -155,7 +155,7 @@ public sealed class AppSettings
 #else
 	const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 	const string RunName = "Typelit";
-
+	
 	public static bool Autostart
 	{
 		get
@@ -179,7 +179,7 @@ public sealed class AppSettings
 static class AdminStart
 {
 	public const string TaskName = "Typelit";
-
+	
 #if STORE
 	public static bool Installed => false;
 #else
@@ -209,7 +209,7 @@ static class Log
 	/// <param name="where">What the program was doing.</param>
 	/// <param name="ex">Error to log.</param>
 	public static void Error(string where, Exception ex) => Write($"ERROR {where}: {ex}");
-
+	
 	/// <summary>
 	/// Adds a line with the current time to the log, starting a new log once it is over a million bytes. Failures are ignored.
 	/// </summary>

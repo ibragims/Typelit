@@ -10,9 +10,9 @@ static class Brand
 {
 	static readonly Dictionary<string, byte[]?> Files = new();
 	static readonly Dictionary<(string, int), Bitmap?> Images = new();
-
+	
 	public const string AppName = "normal-typing";
-
+	
 	/// <summary>
 	/// Finds the icon name that belongs to a status colour.
 	/// </summary>
@@ -20,7 +20,7 @@ static class Brand
 	/// <returns>The icon name, or null when the colour is not a status colour.</returns>
 	public static string? NameOf(Color c) =>
 		(c == Ui.Accent) ? "transliteration" : (c == Ui.Blue) ? "normal-typing" : (c == Ui.Orange) ? "excluded" : (c == Ui.Grey) ? "off" : null;
-
+	
 	/// <summary>
 	/// Opens an embedded resource.
 	/// </summary>
@@ -28,7 +28,7 @@ static class Brand
 	/// <returns>The resource stream, or null when it does not exist.</returns>
 	static Stream? Resource(string pattern) =>
 		Assembly.GetExecutingAssembly().GetManifestResourceStream(string.Format(pattern, "Typelit"));
-
+	
 	/// <summary>
 	/// Reads an embedded .ico file and remembers the result.
 	/// </summary>
@@ -45,7 +45,7 @@ static class Brand
 		Files[name] = data;
 		return data;
 	}
-
+	
 	/// <summary>
 	/// Creates an icon from an embedded .ico file.
 	/// </summary>
@@ -57,9 +57,9 @@ static class Brand
 		using var ms = new MemoryStream(data);
 		return(size > 0) ? new Icon(ms, new Size(size, size)) : new Icon(ms);
 	}
-
+	
 	static readonly int[] TraySizes = Assembly.GetExecutingAssembly().GetManifestResourceNames().Where(n => n.StartsWith("tray/")).Select(n =>(int.TryParse(n.Split('/', '\\')[1], out var s)) ? s : 0).Where(s => s > 0).Distinct().Order().ToArray();
-
+	
 	/// <summary>
 	/// Creates a tray icon from the embedded image closest to the wanted size, or from the .ico file when there is no such image.
 	/// </summary>
@@ -85,7 +85,7 @@ static class Brand
 		ico.Position = 0;
 		return new Icon(ico, new Size(size, size));
 	}
-
+	
 	/// <summary>
 	/// Draws an embedded icon as a smoothly scaled picture and remembers the result.
 	/// </summary>

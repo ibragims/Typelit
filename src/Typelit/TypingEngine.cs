@@ -19,13 +19,13 @@ public sealed class TypingEngine
 	string _out = "";
 	string _before = "";
 	bool _caps;
-
+	
 	public ISet<string> Learned { get; set; } = new HashSet<string>();
 	public event Action<string>? Learn;
-
+	
 	public Layout? Layout { get; private set; }
 	public string PendingSource => _src;
-
+	
 	/// <summary>
 	/// Switches to another language and drops the unfinished combination when it differs from the current one.
 	/// </summary>
@@ -34,12 +34,12 @@ public sealed class TypingEngine
 		if(!ReferenceEquals(layout, Layout)) Reset();
 		Layout = layout;
 	}
-
+	
 	/// <summary>
 	/// Forgets the unfinished combination and the word before it.
 	/// </summary>
 	public void Reset(){ _src = ""; _out = ""; _before = ""; }
-
+	
 	/// <summary>
 	/// Lists what the unfinished combination can still become, shortest first and without combinations switched off for this word.
 	/// </summary>
@@ -48,14 +48,14 @@ public sealed class TypingEngine
 		if(Layout == null || _src.Length == 0) return Array.Empty<(string, string)>();
 		return Layout.EffectiveRules.Where(r => r.Source.Length > _src.Length && r.Source.StartsWith(_src,(Layout.ExactCase) ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase)).Where(r => !Learned.Contains(_before.ToLowerInvariant() + r.Source.ToLowerInvariant())).OrderBy(r => r.Source.Length).ThenBy(r => r.Source, StringComparer.Ordinal).Select(r =>(r.Source[_src.Length..], r.Result)).Take(4).ToList();
 	}
-
+	
 	/// <summary>
 	/// Tells whether the user has switched off a combination in the current word.
 	/// </summary>
 	/// <param name="src">Combination to check.</param>
 	/// <returns>True when the word up to and including the combination is among the learned words.</returns>
 	bool Blocked(string src) => Learned.Count > 0 && Learned.Contains((_before + src).ToLowerInvariant());
-
+	
 	/// <summary>
 	/// Handles a typed character: extends the unfinished combination, starts a new one or lets the character through.
 	/// </summary>
@@ -67,7 +67,7 @@ public sealed class TypingEngine
 		_caps = capsLock;
 		var s2 = _src + c;
 		if(_src.Length > 0 && Layout.IsPrefix(s2, capsLock) && !Blocked(s2)) return Replace(s2);
-
+		
 		var before =(char.IsLetter(c) || Layout.IsPrefix(c.ToString(), capsLock)) ? _before + _src : "";
 		Reset();
 		_before = before;
@@ -78,7 +78,7 @@ public sealed class TypingEngine
 		}
 		return Replace(one);
 	}
-
+	
 	/// <summary>
 	/// Makes the given text the unfinished combination and works out the smallest change to the letters already on the screen.
 	/// </summary>
@@ -93,7 +93,7 @@ public sealed class TypingEngine
 		_out = newOut;
 		return action;
 	}
-
+	
 	/// <summary>
 	/// Handles Escape: undoes the unfinished combination. A single key gives the text that its rule sets for Escape, or else the key itself, and the letters of a longer combination are converted one by one and reported as learned.
 	/// </summary>

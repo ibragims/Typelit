@@ -20,7 +20,7 @@ public sealed class Layout
 {
 	public static readonly string[] Keyboards = { "AZERTY", "QWERTY", "QWERTZ" };
 	const string Fallback = "QWERTY";
-
+	
 	public string Name { get; set; } = "";
 	public string Code { get; set; } = "";
 	public string FilePath { get; set; } = "";
@@ -29,14 +29,14 @@ public sealed class Layout
 	public List<Rule> Rules { get; } = new();
 	public string Keyboard { get; private set; } = "";
 	public List<Rule> EffectiveRules { get; private set; } = new();
-
+	
 	Dictionary<string, Rule> _map = new();
 	HashSet<string> _prefixes = new();
 	int _maxLen = 1;
 	readonly Dictionary<string, Layout> _variants = new();
-
+	
 	public string FileName => Path.GetFileName(FilePath);
-
+	
 	/// <summary>
 	/// Converts letters to lower case and leaves other characters unchanged.
 	/// </summary>
@@ -47,7 +47,7 @@ public sealed class Layout
 		foreach(var c in s) sb.Append((char.IsLetter(c)) ? char.ToLowerInvariant(c) : c);
 		return sb.ToString();
 	}
-
+	
 	/// <summary>
 	/// Chooses the keyboard section whose rules apply to a keyboard.
 	/// </summary>
@@ -55,7 +55,7 @@ public sealed class Layout
 	/// <returns>The keyboard itself when it has rules of its own, otherwise QWERTY.</returns>
 	public string SectionFor(string keyboard) =>
 		(keyboard.Length > 0 && Rules.Any(r => r.Keyboard == keyboard)) ? keyboard : Fallback;
-
+	
 	/// <summary>
 	/// Returns the variant of this language for a keyboard and remembers it until the rules change.
 	/// </summary>
@@ -71,7 +71,7 @@ public sealed class Layout
 		_variants[keyboard] = v;
 		return v;
 	}
-
+	
 	/// <summary>
 	/// Recalculates the rules in effect and the lookup tables after the rules have changed. Rules for the keyboard win over general rules with the same letters.
 	/// </summary>
@@ -90,14 +90,14 @@ public sealed class Layout
 		}
 		EffectiveRules = _map.Values.ToList();
 	}
-
+	
 	/// <summary>
 	/// Converts typed text to the form used in the lookup tables.
 	/// </summary>
 	/// <param name="s">Typed text.</param>
 	/// <returns>The same text when case matters in this language, otherwise the text in lower case.</returns>
 	string Key(string s) =>(ExactCase) ? s : Norm(s);
-
+	
 	/// <summary>
 	/// Undoes the effect of Caps Lock when case matters in this language, so that a key gives the same letter with Caps Lock on and off.
 	/// </summary>
@@ -106,7 +106,7 @@ public sealed class Layout
 	/// <returns>The text as it would be without Caps Lock, or the same text when case does not matter.</returns>
 	string WithoutCaps(string s, bool capsLock) =>
 		(ExactCase && capsLock) ? string.Concat(s.Select(c =>(char.IsUpper(c)) ? char.ToLowerInvariant(c) : char.ToUpperInvariant(c))) : s;
-
+	
 	/// <summary>
 	/// Tells whether a rule starts with the typed text or equals it.
 	/// </summary>
@@ -114,7 +114,7 @@ public sealed class Layout
 	/// <param name="capsLock">Whether Caps Lock is on.</param>
 	/// <returns>True when the text is, or can still become, a combination.</returns>
 	public bool IsPrefix(string src, bool capsLock = false) => _prefixes.Contains(Key(WithoutCaps(src, capsLock))) ||(ExactCase && _prefixes.Contains(Norm(src)));
-
+	
 	/// <summary>
 	/// Finds the rule for a complete combination. When case matters and there is no exact match, the lower-case rule is used.
 	/// </summary>
@@ -123,7 +123,7 @@ public sealed class Layout
 	/// <returns>The rule, or null when there is none.</returns>
 	public Rule? Find(string src, bool capsLock = false) =>
 		(_map.TryGetValue(Key(WithoutCaps(src, capsLock)), out var r)) ? r : (ExactCase && _map.TryGetValue(Norm(src), out r)) ? r : null;
-
+	
 	/// <summary>
 	/// Converts Latin text to the alphabet of this language, always taking the longest matching combination.
 	/// </summary>
@@ -148,7 +148,7 @@ public sealed class Layout
 		}
 		return sb.ToString();
 	}
-
+	
 	/// <summary>
 	/// Gives a letter the case of the combination that was typed for it. The Armenian և has no capital of its own and becomes Եվ or ԵՎ, and the palochka Ӏ stays a capital, as it is written in every word.
 	/// </summary>
@@ -171,7 +171,7 @@ public sealed class Layout
 			return(char.IsUpper(result[0])) ? result.ToLowerInvariant() : result.ToUpperInvariant();
 		return result;
 	}
-
+	
 	/// <summary>
 	/// Converts text in the alphabet of this language back to Latin letters, using the shortest combination for each letter.
 	/// </summary>
@@ -197,7 +197,7 @@ public sealed class Layout
 		}
 		return sb.ToString();
 	}
-
+	
 	/// <summary>
 	/// Loads a language from an .lzu file. Lines that are not valid rules are skipped, a result may contain spaces, text after // at the end of a rule is ignored, and a missing name or code is derived from the file name or the name.
 	/// </summary>
@@ -236,7 +236,7 @@ public sealed class Layout
 		layout.Rebuild();
 		return layout;
 	}
-
+	
 	/// <summary>
 	/// Writes the language to an .lzu file and makes that file its own.
 	/// </summary>

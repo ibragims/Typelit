@@ -1,9 +1,9 @@
 ﻿#define AppName "Typelit"
 #ifndef AppVersion
-  #define VerFile FileOpen(AddBackslash(SourcePath) + "..\version.txt")
-  #define AppVersion Trim(FileRead(VerFile))
-  #expr FileClose(VerFile)
-  #undef VerFile
+	#define VerFile FileOpen(AddBackslash(SourcePath) + "..\version.txt")
+	#define AppVersion Trim(FileRead(VerFile))
+	#expr FileClose(VerFile)
+	#undef VerFile
 #endif
 #define AppExe "Typelit.exe"
 
@@ -247,74 +247,79 @@ Filename: "{app}\{#AppExe}"; Parameters: "--admin-task off"; Flags: runhidden wa
 
 [Code]
 const
-  DotNetUrl = 'https://download.microsoft.com/download/91e2a7be-db21-4df0-be3e-56aa8b96af02/5fe82fec-2fb4-4a85-871a-859550d33f4c/windowsdesktop-runtime-10.0.16-win-x64.exe';
-  DotNetSha256 = 'cb64d47d25e65b95d9a33acacabc8742bf432db2cc687e0642765566fc3a3fd3';
-  DotNetFile = 'windowsdesktop-runtime-10-win-x64.exe';
+	DotNetUrl = 'https://download.microsoft.com/download/91e2a7be-db21-4df0-be3e-56aa8b96af02/5fe82fec-2fb4-4a85-871a-859550d33f4c/windowsdesktop-runtime-10.0.16-win-x64.exe';
+	DotNetSha256 = 'cb64d47d25e65b95d9a33acacabc8742bf432db2cc687e0642765566fc3a3fd3';
+	DotNetFile = 'windowsdesktop-runtime-10-win-x64.exe';
 
 var
-  DownloadPage: TDownloadWizardPage;
+	DownloadPage: TDownloadWizardPage;
 
+{ Tells whether the .NET 10 Desktop Runtime for x64 is installed. }
 function DotNetInstalled: Boolean;
 var
-  FindRec: TFindRec;
+	FindRec: TFindRec;
 begin
-  Result := FindFirst(ExpandConstant('{commonpf64}\dotnet\shared\Microsoft.WindowsDesktop.App\10.*'), FindRec);
-  if Result then FindClose(FindRec);
+	Result := FindFirst(ExpandConstant('{commonpf64}\dotnet\shared\Microsoft.WindowsDesktop.App\10.*'), FindRec);
+	if Result then FindClose(FindRec);
 end;
 
 { Tells whether the chosen folder is in Program Files, where only administrators can replace the program. }
 function InProgramFiles: Boolean;
 begin
-  Result := Pos(Lowercase(ExpandConstant('{commonpf64}\')), Lowercase(ExpandFileName(WizardDirValue))) = 1;
+	Result := Pos(Lowercase(ExpandConstant('{commonpf64}\')), Lowercase(ExpandFileName(WizardDirValue))) = 1;
 end;
 
+{ Prepares the page that shows the download of the .NET Desktop Runtime. }
 procedure InitializeWizard;
 begin
-  DownloadPage := CreateDownloadPage(CustomMessage('DotNetTitle'), CustomMessage('DotNetDesc'), nil);
+	DownloadPage := CreateDownloadPage(CustomMessage('DotNetTitle'), CustomMessage('DotNetDesc'), nil);
 end;
 
+{ Downloads the .NET Desktop Runtime when it is missing and the user starts the installation from the page with the number CurPageID. Returns False when the download fails, so that the wizard stays on the page. }
 function NextButtonClick(CurPageID: Integer): Boolean;
 begin
-  Result := True;
-  if (CurPageID <> wpReady) or DotNetInstalled then exit;
-  DownloadPage.Clear;
-  DownloadPage.Add(DotNetUrl, DotNetFile, DotNetSha256);
-  DownloadPage.Show;
-  try
-    try
-      DownloadPage.Download;
-    except
-      if not DownloadPage.AbortedByUser then
-        SuppressibleMsgBox(FmtMessage(CustomMessage('DotNetFailed'), [GetExceptionMessage]), mbCriticalError, MB_OK, IDOK);
-      Result := False;
-    end;
-  finally
-    DownloadPage.Hide;
-  end;
+	Result := True;
+	if(CurPageID <> wpReady) or DotNetInstalled then exit;
+	DownloadPage.Clear;
+	DownloadPage.Add(DotNetUrl, DotNetFile, DotNetSha256);
+	DownloadPage.Show;
+	try
+		try
+			DownloadPage.Download;
+		except
+			if not DownloadPage.AbortedByUser then
+				SuppressibleMsgBox(FmtMessage(CustomMessage('DotNetFailed'), [GetExceptionMessage]), mbCriticalError, MB_OK, IDOK);
+			Result := False;
+		end;
+	finally
+		DownloadPage.Hide;
+	end;
 end;
 
+{ Runs the downloaded installer of the .NET Desktop Runtime. Returns an error message, or an empty string when the runtime is installed or was not downloaded. }
 function InstallDotNet: String;
 var
-  Code: Integer;
-  Installer: String;
+	Code: Integer;
+	Installer: String;
 begin
-  Result := '';
-  Installer := ExpandConstant('{tmp}\' + DotNetFile);
-  if DotNetInstalled or not FileExists(Installer) then exit;
-  WizardForm.PreparingLabel.Caption := CustomMessage('DotNetInstalling');
-  WizardForm.PreparingLabel.Visible := True;
-  if not Exec(Installer, '/install /quiet /norestart', '', SW_SHOW, ewWaitUntilTerminated, Code) then
-    Result := FmtMessage(CustomMessage('DotNetFailed'), [SysErrorMessage(Code)])
-  else if (Code <> 0) and (Code <> 3010) and (Code <> 1641) then
-    Result := FmtMessage(CustomMessage('DotNetFailed'), ['code ' + IntToStr(Code)])
-  else if not DotNetInstalled then
-    Result := FmtMessage(CustomMessage('DotNetFailed'), ['not found after install']);
+	Result := '';
+	Installer := ExpandConstant('{tmp}\' + DotNetFile);
+	if DotNetInstalled or not FileExists(Installer) then exit;
+	WizardForm.PreparingLabel.Caption := CustomMessage('DotNetInstalling');
+	WizardForm.PreparingLabel.Visible := True;
+	if not Exec(Installer, '/install /quiet /norestart', '', SW_SHOW, ewWaitUntilTerminated, Code) then
+		Result := FmtMessage(CustomMessage('DotNetFailed'), [SysErrorMessage(Code)])
+	else if(Code <> 0) and(Code <> 3010) and(Code <> 1641) then
+		Result := FmtMessage(CustomMessage('DotNetFailed'), ['code ' + IntToStr(Code)])
+	else if not DotNetInstalled then
+		Result := FmtMessage(CustomMessage('DotNetFailed'), ['not found after install']);
 end;
 
+{ Closes the running program and installs the .NET Desktop Runtime before the files are copied. NeedsRestart is left unchanged. Returns an error message, or an empty string when the installation can go on. }
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
-  Code: Integer;
+	Code: Integer;
 begin
-  Exec(ExpandConstant('{sys}\taskkill.exe'), '/im {#AppExe} /f', '', SW_HIDE, ewWaitUntilTerminated, Code);
-  Result := InstallDotNet;
+	Exec(ExpandConstant('{sys}\taskkill.exe'), '/im {#AppExe} /f', '', SW_HIDE, ewWaitUntilTerminated, Code);
+	Result := InstallDotNet;
 end;

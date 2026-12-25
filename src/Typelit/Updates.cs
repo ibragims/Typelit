@@ -10,20 +10,20 @@ namespace Typelit;
 static class Updates
 {
 	public const string Repo = "ibragims/Typelit";
-
+	
 #if STORE
 	public static bool Enabled => false;
 #else
 	public static bool Enabled => Repo.Length > 0;
 #endif
-
+	
 	/// <summary>
 	/// A published version of Typelit.
 	/// </summary>
 	/// <param name="Version">Version number.</param>
 	/// <param name="Url">Address of its download page.</param>
 	public sealed record Release(string Version, string Url);
-
+	
 	/// <summary>
 	/// Asks GitHub for the latest published version.
 	/// </summary>
@@ -39,7 +39,7 @@ static class Updates
 		var version = tag.TrimStart('v', 'V');
 		return(Version.TryParse(version, out _) && url.StartsWith("https://github.com/")) ? new Release(version, url) : null;
 	}
-
+	
 	/// <summary>
 	/// Tells whether a version is newer than the running one.
 	/// </summary>
@@ -47,7 +47,7 @@ static class Updates
 	/// <returns>True when both numbers are valid and the given one is higher.</returns>
 	public static bool IsNewer(string version) =>
 		Version.TryParse(version, out var v) && Version.TryParse(Ui.Version, out var mine) && v > mine;
-
+	
 	/// <summary>
 	/// Looks for a new version and offers to open its download page. Failures and the lack of a new version are shown as well.
 	/// </summary>
@@ -68,7 +68,7 @@ static class Updates
 		if(MessageBox.Show(owner, L.F("Typelit {0} is available. Open the download page?", r.Version), "Typelit", MessageBoxButtons.YesNo) == DialogResult.Yes)
 			Open(r.Url);
 	}
-
+	
 	/// <summary>
 	/// Opens an address in the default browser. Failures are only logged.
 	/// </summary>

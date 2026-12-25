@@ -8,7 +8,7 @@ namespace Typelit;
 static class Sounds
 {
 	static SoundPlayer? _on, _off;
-
+	
 	/// <summary>
 	/// Plays the sound for a change of the status. Failures are only logged.
 	/// </summary>
@@ -21,7 +21,7 @@ static class Sounds
 		}
 		catch(Exception ex){ Log.Error("sound", ex); }
 	}
-
+	
 	/// <summary>
 	/// Creates a player with a ready short tone.
 	/// </summary>
@@ -32,7 +32,7 @@ static class Sounds
 		player.Load();
 		return player;
 	}
-
+	
 	/// <summary>
 	/// Builds a tone that fades in and out as a mono 16-bit WAV file.
 	/// </summary>

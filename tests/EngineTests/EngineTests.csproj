@@ -1,28 +1,28 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
-    <UseWindowsForms>true</UseWindowsForms>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>Typelit.Tests</RootNamespace>
-  </PropertyGroup>
-  <ItemGroup>
-    <Compile Include="..\..\src\Typelit\Layout.cs" Link="Layout.cs" />
-    <Compile Include="..\..\src\Typelit\TypingEngine.cs" Link="TypingEngine.cs" />
-    <Compile Include="..\..\src\Typelit\WordTracker.cs" Link="WordTracker.cs" />
-    <Compile Include="..\..\src\Typelit\SpellChecker.cs" Link="SpellChecker.cs" />
-    <Compile Include="..\..\src\Typelit\Dictionaries.cs" Link="Dictionaries.cs" />
-    <PackageReference Include="WeCantSpell.Hunspell" Version="7.0.1" />
-    <EmbeddedResource Include="..\..\Dictionaries\catalog.json" LogicalName="catalog.json" />
-    <Compile Include="..\..\src\Typelit\Hotkey.cs" Link="Hotkey.cs" />
-    <Compile Include="..\..\src\Typelit\Settings.cs" Link="Settings.cs" />
-    <Compile Include="..\..\src\Typelit\SettingsTransfer.cs" Link="SettingsTransfer.cs" />
-    <Compile Include="..\..\src\Typelit\AdminTask.cs" Link="AdminTask.cs" />
-    <Compile Include="..\..\src\Typelit\Core.cs" Link="Core.cs" />
-    <Compile Include="..\..\src\Typelit\BundledLanguages.cs" Link="BundledLanguages.cs" />
-    <Compile Include="..\..\src\Typelit\Native.cs" Link="Native.cs" />
-    <Compile Include="..\..\src\Typelit\KeyboardKinds.cs" Link="KeyboardKinds.cs" />
-    <Compile Include="..\..\src\Typelit\L*.cs" Exclude="..\..\src\Typelit\Layout*.cs" LinkBase="L" />
-  </ItemGroup>
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<UseWindowsForms>true</UseWindowsForms>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>Typelit.Tests</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Include="..\..\src\Typelit\Layout.cs" Link="Layout.cs" />
+		<Compile Include="..\..\src\Typelit\TypingEngine.cs" Link="TypingEngine.cs" />
+		<Compile Include="..\..\src\Typelit\WordTracker.cs" Link="WordTracker.cs" />
+		<Compile Include="..\..\src\Typelit\SpellChecker.cs" Link="SpellChecker.cs" />
+		<Compile Include="..\..\src\Typelit\Dictionaries.cs" Link="Dictionaries.cs" />
+		<PackageReference Include="WeCantSpell.Hunspell" Version="7.0.1" />
+		<EmbeddedResource Include="..\..\Dictionaries\catalog.json" LogicalName="catalog.json" />
+		<Compile Include="..\..\src\Typelit\Hotkey.cs" Link="Hotkey.cs" />
+		<Compile Include="..\..\src\Typelit\Settings.cs" Link="Settings.cs" />
+		<Compile Include="..\..\src\Typelit\SettingsTransfer.cs" Link="SettingsTransfer.cs" />
+		<Compile Include="..\..\src\Typelit\AdminTask.cs" Link="AdminTask.cs" />
+		<Compile Include="..\..\src\Typelit\Core.cs" Link="Core.cs" />
+		<Compile Include="..\..\src\Typelit\BundledLanguages.cs" Link="BundledLanguages.cs" />
+		<Compile Include="..\..\src\Typelit\Native.cs" Link="Native.cs" />
+		<Compile Include="..\..\src\Typelit\KeyboardKinds.cs" Link="KeyboardKinds.cs" />
+		<Compile Include="..\..\src\Typelit\L*.cs" Exclude="..\..\src\Typelit\Layout*.cs" LinkBase="L" />
+	</ItemGroup>
 </Project>

@@ -29,16 +29,16 @@ static class Dictionaries
 	const string Address = "https://raw.githubusercontent.com/ibragims/Typelit/main/Dictionaries/";
 	const string CatalogName = "catalog.json";
 	const int LargestFile = 50_000_000;
-
+	
 	static readonly JsonSerializerOptions Json = new() { PropertyNameCaseInsensitive = true };
-
+	
 	public static IReadOnlyList<DictionaryInfo> Known { get; } = ReadBundled();
-
+	
 	/// <summary>
 	/// Reports the identifier of a dictionary whose file was replaced or deleted.
 	/// </summary>
 	public static event Action<string>? Changed;
-
+	
 	/// <summary>
 	/// Reads the list of dictionaries that is built into the program.
 	/// </summary>
@@ -47,14 +47,14 @@ static class Dictionaries
 		using var stream = typeof(Dictionaries).Assembly.GetManifestResourceStream(CatalogName)!;
 		return JsonSerializer.Deserialize<List<DictionaryInfo>>(stream, Json)!;
 	}
-
+	
 	/// <summary>
 	/// Returns the place of a dictionary on this computer.
 	/// </summary>
 	/// <param name="id">Identifier of the dictionary.</param>
 	/// <returns>Path of the file, whether it exists or not.</returns>
 	public static string PathOf(string id) => Path.Combine(AppSettings.DataDir, "Dictionaries", id + ".zip");
-
+	
 	/// <summary>
 	/// Reads which version of a dictionary is on this computer.
 	/// </summary>
@@ -71,7 +71,7 @@ static class Dictionaries
 		}
 		catch(Exception ex){ Log.Error("dictionary " + id, ex); return null; }
 	}
-
+	
 	/// <summary>
 	/// Downloads the published version of a dictionary, unless it is on this computer already.
 	/// </summary>
@@ -94,7 +94,7 @@ static class Dictionaries
 		Changed?.Invoke(id);
 		return true;
 	}
-
+	
 	/// <summary>
 	/// Reads a published file from GitHub, or from the folder in the TYPELIT_DICTIONARIES variable when it is set.
 	/// </summary>
@@ -105,7 +105,7 @@ static class Dictionaries
 		using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(2), MaxResponseContentBufferSize = LargestFile };
 		return await http.GetByteArrayAsync(Address + name);
 	}
-
+	
 	/// <summary>
 	/// Deletes a dictionary from this computer.
 	/// </summary>

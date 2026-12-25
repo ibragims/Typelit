@@ -10,7 +10,7 @@ static class KeyboardKinds
 {
 	const uint ScanQ = 0x10, ScanY = 0x15, MAPVK_VSC_TO_VK = 1;
 	static readonly Dictionary<IntPtr, string> Cache = new();
-
+	
 	/// <summary>
 	/// Translates between scan codes and virtual key codes for a Windows layout.
 	/// </summary>
@@ -19,7 +19,7 @@ static class KeyboardKinds
 	/// <param name="hkl">Windows layout to use.</param>
 	/// <returns>The translated code, or zero when there is none.</returns>
 	[DllImport("user32.dll")] static extern uint MapVirtualKeyEx(uint code, uint mapType, IntPtr hkl);
-
+	
 	/// <summary>
 	/// Returns the keyboard kind of a Windows layout and remembers it.
 	/// </summary>
@@ -33,7 +33,7 @@ static class KeyboardKinds
 			return kind;
 		}
 	}
-
+	
 	/// <summary>
 	/// Works out the keyboard kind from the letters on two keys.
 	/// </summary>
@@ -45,7 +45,7 @@ static class KeyboardKinds
 		if(q != 'q') return "";
 		return(CharAt(ScanY, hkl) == 'z') ? "QWERTZ" : "QWERTY";
 	}
-
+	
 	/// <summary>
 	/// Finds the character that a physical key types without modifiers.
 	/// </summary>

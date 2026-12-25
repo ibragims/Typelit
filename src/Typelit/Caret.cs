@@ -13,7 +13,7 @@ static class Caret
 	/// </summary>
 	[StructLayout(LayoutKind.Sequential)]
 	struct RECT { public int Left, Top, Right, Bottom; }
-
+	
 	/// <summary>
 	/// Native description of the windows and the caret of a thread.
 	/// </summary>
@@ -25,13 +25,13 @@ static class Caret
 		public IntPtr hwndActive, hwndFocus, hwndCapture, hwndMenuOwner, hwndMoveSize, hwndCaret;
 		public RECT rcCaret;
 	}
-
+	
 	/// <summary>
 	/// Native point.
 	/// </summary>
 	[StructLayout(LayoutKind.Sequential)]
 	struct POINT { public int X, Y; }
-
+	
 	/// <summary>
 	/// Reads which windows of a thread are active, focused and hold the caret.
 	/// </summary>
@@ -39,7 +39,7 @@ static class Caret
 	/// <param name="info">Structure to fill; its size field must be set.</param>
 	/// <returns>True when the information was read.</returns>
 	[DllImport("user32.dll")] static extern bool GetGUIThreadInfo(uint threadId, ref GUITHREADINFO info);
-
+	
 	/// <summary>
 	/// Converts a point from window coordinates to screen coordinates.
 	/// </summary>
@@ -47,7 +47,7 @@ static class Caret
 	/// <param name="p">Point to convert in place.</param>
 	/// <returns>True when the point was converted.</returns>
 	[DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr hwnd, ref POINT p);
-
+	
 	/// <summary>
 	/// Asks a window for an accessibility object, such as its caret.
 	/// </summary>
@@ -58,7 +58,7 @@ static class Caret
 	/// <returns>Zero on success, otherwise an error code.</returns>
 	[DllImport("oleacc.dll")]
 	static extern int AccessibleObjectFromWindow(IntPtr hwnd, uint id, ref Guid iid, [MarshalAs(UnmanagedType.Interface)] out object? obj);
-
+	
 	/// <summary>
 	/// Reads the style of a window.
 	/// </summary>
@@ -66,14 +66,14 @@ static class Caret
 	/// <param name="index">Which value to read.</param>
 	/// <returns>The value, or zero when it cannot be read.</returns>
 	[DllImport("user32.dll")] static extern int GetWindowLong(IntPtr hwnd, int index);
-
+	
 	const int GWL_STYLE = -16;
 	const int ES_PASSWORD = 0x20;
 	const int STATE_SYSTEM_PROTECTED = 0x20000000;
 	const uint OBJID_CLIENT = 0xFFFFFFFC;
 	const uint OBJID_CARET = 0xFFFFFFF8;
 	static Guid IID_IAccessible = new("618736E0-3C3D-11CF-810C-00AA00389B71");
-
+	
 	/// <summary>
 	/// Finds the caret of the active window, first through Windows itself and then through accessibility for apps that draw their own caret.
 	/// </summary>
@@ -84,13 +84,13 @@ static class Caret
 		var tid = Native.GetWindowThreadProcessId(fg, out _);
 		var info = new GUITHREADINFO { cbSize = Marshal.SizeOf<GUITHREADINFO>() };
 		if(!GetGUIThreadInfo(tid, ref info)) return null;
-
+		
 		if(info.hwndCaret != IntPtr.Zero && info.rcCaret.Bottom > info.rcCaret.Top){
 			var p = new POINT { X = info.rcCaret.Left, Y = info.rcCaret.Top };
 			ClientToScreen(info.hwndCaret, ref p);
 			return new Rectangle(p.X, p.Y, Math.Max(1, info.rcCaret.Right - info.rcCaret.Left), info.rcCaret.Bottom - info.rcCaret.Top);
 		}
-
+		
 		var target =(info.hwndFocus != IntPtr.Zero) ? info.hwndFocus : fg;
 		object? obj = null;
 		try
@@ -104,7 +104,7 @@ static class Caret
 		catch { return null; }
 		finally { if(obj != null && Marshal.IsComObject(obj)) Marshal.ReleaseComObject(obj); }
 	}
-
+	
 	/// <summary>
 	/// Tells whether the user is typing in a password field, as far as the app reports it.
 	/// </summary>
@@ -129,7 +129,7 @@ static class Caret
 			if(obj != null && Marshal.IsComObject(obj)) Marshal.ReleaseComObject(obj);
 		}
 	}
-
+	
 	public static bool IsElevated
 	{
 		get
@@ -150,7 +150,7 @@ static class Caret
 sealed class HintWindow : Form
 {
 	string _text = "";
-
+	
 	/// <summary>
 	/// Creates the hidden hint window.
 	/// </summary>
@@ -164,9 +164,9 @@ sealed class HintWindow : Form
 		Font = Ui.F(9.5f);
 		SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
 	}
-
+	
 	protected override bool ShowWithoutActivation => true;
-
+	
 	protected override CreateParams CreateParams
 	{
 		get
@@ -176,7 +176,7 @@ sealed class HintWindow : Form
 			return cp;
 		}
 	}
-
+	
 	/// <summary>
 	/// Applies the Typelit window style once the window exists.
 	/// </summary>
@@ -185,7 +185,7 @@ sealed class HintWindow : Form
 		base.OnHandleCreated(e);
 		Ui.Style(this);
 	}
-
+	
 	/// <summary>
 	/// Shows a text under or above the caret, or on the other side when there is no room.
 	/// </summary>
@@ -202,7 +202,7 @@ sealed class HintWindow : Form
 		Location = Place(Size, caret, above);
 		if(!Visible) Show();
 	}
-
+	
 	/// <summary>
 	/// Finds the place for a window next to the caret that stays on the screen.
 	/// </summary>
@@ -216,7 +216,7 @@ sealed class HintWindow : Form
 		int under = caret.Bottom + Ui.S(6), over = caret.Top - size.Height - Ui.S(6);
 		return new Point(x,((above && over >= screen.Top) || under + size.Height > screen.Bottom) ? over : under);
 	}
-
+	
 	/// <summary>
 	/// Draws the frame and the text of the hint.
 	/// </summary>

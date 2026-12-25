@@ -10,7 +10,7 @@ namespace Typelit;
 static class AdminTask
 {
 	const string MarkerKey = @"Software\IbraGims\Typelit";
-
+	
 	/// <summary>
 	/// Builds the Task Scheduler definition that starts Typelit at sign-in with the highest available rights.
 	/// </summary>
@@ -33,7 +33,7 @@ static class AdminTask
           <Actions Context="Author"><Exec><Command>{SecurityElement.Escape(exe)}</Command></Exec></Actions>
         </Task>
         """;
-
+	
 	/// <summary>
 	/// Tells whether a program is in Program Files, where only administrators can replace it.
 	/// </summary>
@@ -41,7 +41,7 @@ static class AdminTask
 	/// <returns>True when the program is in a folder inside Program Files.</returns>
 	public static bool InProgramFiles(string exe) =>
 		Path.GetFullPath(exe).StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
-
+	
 	/// <summary>
 	/// Creates or replaces the sign-in task for the running program and marks it as installed in the registry. Needs administrator rights. The task definition is written next to the program, where other programs of the user cannot change it before Task Scheduler reads it.
 	/// </summary>
@@ -61,7 +61,7 @@ static class AdminTask
 		k.SetValue("AdminStart", 1, RegistryValueKind.DWord);
 		Log.Write($"admin task installed for {user}");
 	}
-
+	
 	/// <summary>
 	/// Deletes the sign-in task and its registry mark. A task that does not exist is not an error.
 	/// </summary>
@@ -70,7 +70,7 @@ static class AdminTask
 		using var k = Registry.LocalMachine.OpenSubKey(MarkerKey, true);
 		k?.DeleteValue("AdminStart", false);
 	}
-
+	
 	/// <summary>
 	/// Runs schtasks.exe without a window and waits for it to finish.
 	/// </summary>

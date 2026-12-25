@@ -10,9 +10,9 @@ namespace Typelit;
 /// <param name="Key">Main key, or no key when the combination is not set.</param>
 public readonly record struct Hotkey(bool Ctrl, bool Alt, bool Shift, bool Win, Keys Key){
 	public static readonly Hotkey None = default;
-
+	
 	public bool IsSet => Key != Keys.None;
-
+	
 	/// <summary>
 	/// Tells whether a key press is exactly this combination. Both keys that can carry the backslash count as the same key.
 	/// </summary>
@@ -24,14 +24,14 @@ public readonly record struct Hotkey(bool Ctrl, bool Alt, bool Shift, bool Win, 
 	/// <returns>True when the combination is set and the press matches it.</returns>
 	public bool Matches(uint vk, bool ctrl, bool alt, bool shift, bool win) =>
 		IsSet && OneBackslash(Key) == OneBackslash((Keys)vk) && Ctrl == ctrl && Alt == alt && Shift == shift && Win == win;
-
+	
 	/// <summary>
 	/// Replaces the additional backslash key of European keyboards with the ordinary one, because both have the same name in the settings.
 	/// </summary>
 	/// <param name="k">Key to replace.</param>
 	/// <returns>The ordinary backslash key for either of them, otherwise the same key.</returns>
 	static Keys OneBackslash(Keys k) =>(k == Keys.OemBackslash) ? Keys.OemPipe : k;
-
+	
 	/// <summary>
 	/// Tells whether a key only modifies other keys.
 	/// </summary>
@@ -39,7 +39,7 @@ public readonly record struct Hotkey(bool Ctrl, bool Alt, bool Shift, bool Win, 
 	/// <returns>True for Ctrl, Shift, Alt and the Windows key, left or right.</returns>
 	public static bool IsModifier(Keys k) => k is Keys.ControlKey or Keys.LControlKey or Keys.RControlKey
 		or Keys.ShiftKey or Keys.LShiftKey or Keys.RShiftKey or Keys.Menu or Keys.LMenu or Keys.RMenu or Keys.LWin or Keys.RWin;
-
+	
 	/// <summary>
 	/// Tells whether a combination can be used without getting in the way of typing.
 	/// </summary>
@@ -47,7 +47,7 @@ public readonly record struct Hotkey(bool Ctrl, bool Alt, bool Shift, bool Win, 
 	/// <returns>True when it has a main key and either Ctrl, Alt or Win, or a key that types nothing, such as F1.</returns>
 	public static bool Allowed(Hotkey h) =>
 		h.IsSet && !IsModifier(h.Key) &&(h.Ctrl || h.Alt || h.Win || h.Key is >= Keys.F1 and <= Keys.F24 or Keys.Scroll or Keys.Pause);
-
+	
 	/// <summary>
 	/// Writes the combination in the form that settings store and windows show.
 	/// </summary>
@@ -62,7 +62,7 @@ public readonly record struct Hotkey(bool Ctrl, bool Alt, bool Shift, bool Win, 
 		parts.Add(KeyName(Key));
 		return string.Join("+", parts);
 	}
-
+	
 	/// <summary>
 	/// Names a key the way it is written in a combination.
 	/// </summary>
@@ -86,7 +86,7 @@ public readonly record struct Hotkey(bool Ctrl, bool Alt, bool Shift, bool Win, 
 		Keys.OemBackslash or Keys.OemPipe => "\\",
 		_ => k.ToString(),
 	};
-
+	
 	/// <summary>
 	/// Reads a combination from its text form.
 	/// </summary>
@@ -110,7 +110,7 @@ public readonly record struct Hotkey(bool Ctrl, bool Alt, bool Shift, bool Win, 
 		var h = new Hotkey(ctrl, alt, shift, win, key);
 		return(Allowed(h)) ? h : None;
 	}
-
+	
 	/// <summary>
 	/// Reads the main key of a combination from its name.
 	/// </summary>

@@ -10,17 +10,17 @@ namespace Typelit;
 static class StoreApp
 {
 	const string StartupTaskId = "TypelitStartup";
-
+	
 	public static string DataDir => ApplicationData.Current.LocalFolder.Path;
-
+	
 	public static string? SystemLanguage => GlobalizationPreferences.Languages.FirstOrDefault()?.Split('-')[0];
-
+	
 	public static bool Autostart
 	{
 		get => Task.Run(ReadAutostartAsync).GetAwaiter().GetResult();
 		set => Task.Run(() => WriteAutostartAsync(value)).GetAwaiter().GetResult();
 	}
-
+	
 	/// <summary>
 	/// Reads whether Windows starts the package at sign-in.
 	/// </summary>
@@ -29,7 +29,7 @@ static class StoreApp
 		var task = await StartupTask.GetAsync(StartupTaskId);
 		return IsEnabled(task);
 	}
-
+	
 	/// <summary>
 	/// Asks Windows to turn the startup task on or off. Windows keeps a choice the user made in its own settings.
 	/// </summary>
@@ -41,7 +41,7 @@ static class StoreApp
 		if(enabled) await task.RequestEnableAsync();
 		else task.Disable();
 	}
-
+	
 	/// <summary>
 	/// Tells whether a startup task is currently enabled.
 	/// </summary>

@@ -35,13 +35,13 @@ static class Program
 			catch(Exception ex){ Log.Error("setup", ex); return 1; }
 			return 0;
 		}
-
+		
 #if STORE
 		if(!AppSettings.Exists) new AppSettings { UiLanguage = L.Normalize(StoreApp.SystemLanguage) }.Save();
 #endif
 		if(LoadSettings() is not { } stored) return 1;
 		L.Set(stored.UiLanguage);
-
+		
 		Mutex mutex;
 		bool first;
 		try { mutex = new Mutex(true,(Environment.GetEnvironmentVariable("TYPELIT_TEST") == "1") ? @"Local\Typelit.Test" : @"Local\Typelit.SingleInstance", out first); }
@@ -54,12 +54,12 @@ static class Program
 			MessageBox.Show(L.T("Typelit is already running: its icon is in the tray, next to the clock."), "Typelit", MessageBoxButtons.OK, MessageBoxIcon.Information);
 			return 0;
 		}
-
+		
 		ApplicationConfiguration.Initialize();
 		Application.ThreadException +=(_, e) => Log.Error("ui", e.Exception);
 		AppDomain.CurrentDomain.UnhandledException +=(_, e) => Log.Error("unhandled",(Exception)e.ExceptionObject);
 		Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
-
+		
 		if(LoadSettings() is not { } settings) return 1;
 		bool firstRun = !settings.FirstRunDone;
 		BundledLanguages.Prepare(Path.Combine(AppContext.BaseDirectory, "Layouts"));
@@ -68,9 +68,9 @@ static class Program
 		RemoveHiddenBindings(settings);
 		settings.FirstRunDone = true;
 		settings.Save();
-
+		
 		using var core = new Core(settings);
-
+		
 		if(args.Length is 2 or 3 && args[0] == "--preview"){
 			var preview = new TrayApp(core);
 			int tab = Array.IndexOf(new[] { "settings", "rules", "exclusions", "general", "dictionaries", "shortcuts" }, args[1]);
@@ -81,14 +81,14 @@ static class Program
 			Application.Run(preview);
 			return 0;
 		}
-
+		
 		try { core.Start(); }
 		catch(Exception ex){
 			Log.Error("start", ex);
 			MessageBox.Show(ex.Message, "Typelit", MessageBoxButtons.OK, MessageBoxIcon.Error);
 			return 1;
 		}
-
+		
 		var app = new TrayApp(core);
 		if(firstRun){
 			WelcomeForm.ShowFor(core,() => app.ShowSettings(0));
@@ -100,7 +100,7 @@ static class Program
 		Application.Run(app);
 		return 0;
 	}
-
+	
 	/// <summary>
 	/// Reads the settings and tells the user when the file stays unreadable, so that it is never replaced with default settings.
 	/// </summary>
@@ -113,7 +113,7 @@ static class Program
 			return null;
 		}
 	}
-
+	
 	/// <summary>
 	/// Removes the language choices for Windows layouts that are no longer in the user's language list.
 	/// </summary>
@@ -126,7 +126,7 @@ static class Program
 			s.Bindings.Remove(key);
 		}
 	}
-
+	
 	/// <summary>
 	/// Chooses Russian for the US English layout on the first start, provided that there is another layout for normal typing.
 	/// </summary>
