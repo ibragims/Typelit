@@ -16,9 +16,9 @@ swiftc -O Engine/*.swift Tests/main.swift -o "$OUT/tests"
 
 echo "== App"
 for arch in arm64 x86_64; do
-  swiftc -O -target "$arch-apple-macos11.0" \
-    -framework Cocoa -framework InputMethodKit -framework Carbon \
-    Engine/*.swift App/*.swift -o "$OUT/Typelit-$arch"
+	swiftc -O -target "$arch-apple-macos11.0" \
+		-framework Cocoa -framework InputMethodKit -framework Carbon \
+		Engine/*.swift App/*.swift -o "$OUT/Typelit-$arch"
 done
 
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/Layouts"
@@ -29,7 +29,7 @@ plutil -replace CFBundleVersion -string "$VERSION" "$APP/Contents/Info.plist"
 cp -R Resources/en.lproj "$APP/Contents/Resources/"
 cp Resources/Typelit.icns "$APP/Contents/Resources/"
 tiffutil -cathidpicheck "$ROOT/Icons/tray/16/Typelit-transliteration.png" "$ROOT/Icons/tray/32/Typelit-transliteration.png" \
-  -out "$APP/Contents/Resources/menu.tiff" >/dev/null
+	-out "$APP/Contents/Resources/menu.tiff" >/dev/null
 cp "$ROOT"/Layouts/*.lzu "$APP/Contents/Resources/Layouts/"
 cp "$ROOT/LICENSE.txt" "$APP/Contents/Resources/"
 codesign --force --deep --sign - "$APP"

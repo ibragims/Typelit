@@ -1,39 +1,58 @@
 import Foundation
 
-let layoutsDir = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "../Layouts"
+let layoutsDir = (CommandLine.arguments.count > 1) ? CommandLine.arguments[1] : "../Layouts"
 var failed = 0
 var passed = 0
 
+/// Loads a language for the tests and ends the program when it cannot be read.
+///
+/// - Parameter name: File name of the language without the extension.
+/// - Returns: The loaded language.
 func load(_ name: String) -> Layout {
-    guard let l = Layout.load((layoutsDir as NSString).appendingPathComponent(name + ".lzu")) else {
-        print("FAIL cannot read \(name).lzu in \(layoutsDir)")
-        exit(1)
-    }
-    return l
+	guard let l = Layout.load((layoutsDir as NSString).appendingPathComponent(name + ".lzu")) else {
+		print("FAIL cannot read \(name).lzu in \(layoutsDir)")
+		exit(1)
+	}
+	return l
 }
 
+/// Types text key by key with a new engine.
+///
+/// - Parameters:
+///   - layout: Language to type in.
+///   - keys: Keys to press; the character U+001B stands for Escape.
+///   - caps: Whether Caps Lock is on.
+///   - learned: Words that are already learned.
+///   - learnedOut: Receives the words that Escape teaches.
+/// - Returns: Text that stands in the window at the end.
 func type(_ layout: Layout, _ keys: String, caps: Bool = false, learned: Set<String> = [], learnedOut: ((String) -> Void)? = nil) -> String {
-    let engine = TypingEngine()
-    engine.setLayout(layout)
-    engine.learned = learned
-    engine.learn = learnedOut
-    var box: [Character] = []
-    for k in keys {
-        let a = k == "\u{1b}" ? engine.onEscape() : engine.onChar(k, capsLock: caps)
-        if !a.swallow {
-            if k != "\u{1b}" { box.append(k) }
-            continue
-        }
-        box.removeLast(a.backspaces)
-        box.append(contentsOf: a.text)
-    }
-    return String(box)
+	let engine = TypingEngine()
+	engine.setLayout(layout)
+	engine.learned = learned
+	engine.learn = learnedOut
+	var box: [Character] = []
+	for k in keys {
+		let a = (k == "\u{1b}") ? engine.onEscape() : engine.onChar(k, capsLock: caps)
+		if !a.swallow {
+			if k != "\u{1b}" { box.append(k) }
+			continue
+		}
+		box.removeLast(a.backspaces)
+		box.append(contentsOf: a.text)
+	}
+	return String(box)
 }
 
-func check(_ name: String, _ actual: String, _ expected: String) {
-    if actual == expected { passed += 1; return }
-    failed += 1
-    print("FAIL \(name): expected \"\(expected)\", got \"\(actual)\"")
+/// Compares a result with the expected one, counts it and prints a failure.
+///
+/// - Parameters:
+///   - name: Name of the check.
+///   - actual: Result of the program.
+///   - expected: Result that is expected.
+func check(_ name: String, _ actual: String, _ expected: String){
+	if actual == expected { passed += 1; return }
+	failed += 1
+	print("FAIL \(name): expected \"\(expected)\", got \"\(actual)\"")
 }
 
 let ru = load("russian")
@@ -138,7 +157,7 @@ check("QWERTY: ù не правило", type(ruQw, "ù"), "ù")
 check("QWERTZ: # = ь", type(ruQz, "mat#"), "мать")
 check("другая клавиатура = QWERTY", type(ru.forKeyboard(""), "mat'"), "мать")
 check("буквы общие для всех", type(ruAz, "zhuk") + type(ruQz, "zhuk"), "жукжук")
-check("шпаргалка AZERTY без '", ruAz.effectiveRules.contains { $0.source == "'" } ? "есть" : "нет", "нет")
+check("шпаргалка AZERTY без '", (ruAz.effectiveRules.contains { $0.source == "'" }) ? "есть" : "нет", "нет")
 
 let spacedPath = NSTemporaryDirectory() + "typelit-test-\(ProcessInfo.processInfo.processIdentifier).lzu"
 try! "a = б в\nc = г д | e f\nh = ж // note\ni = |".write(toFile: spacedPath, atomically: true, encoding: .utf8)
@@ -168,4 +187,4 @@ check("Mac AZERTY: # даёт Ь", type(ruAz, KeyMap.azerty("#")), "Ь")
 check("Mac AZERTY: @ Esc = @", KeyMap.back(type(ruAz, KeyMap.azerty("@") + "\u{1b}")), "@")
 
 print("\(passed) passed, \(failed) failed")
-exit(failed == 0 ? 0 : 1)
+exit((failed == 0) ? 0 : 1)
