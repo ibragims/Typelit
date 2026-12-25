@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Krok {0} z {1}",
     "Dictionaries": "Słowniki",
     "Shortcuts": "Skróty klawiszowe",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit sprawdza każde ukończone słowo i pokazuje obok kursora, jak się je pisze. Tekst się nie zmienia, a to, co piszesz, nie opuszcza tego komputera.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit szuka zaznaczonego słowa w słowniku jego języka i pokazuje słowa, którymi można je zastąpić. Klawisze są na stronie „Skróty klawiszowe”. Twój tekst nie jest nigdzie wysyłany.",
     "Download": "Pobierz",
     "Update": "Aktualizuj",
     "Source": "Źródło",

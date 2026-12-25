@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Schritt {0} von {1}",
     "Dictionaries": "Wörterbücher",
     "Shortcuts": "Tastenkürzel",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit prüft jedes fertige Wort und zeigt neben dem Cursor, wie es geschrieben wird. Ihr Text ändert sich nicht, und nichts, was Sie tippen, verlässt diesen Computer.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit schlägt das markierte Wort im Wörterbuch seiner Sprache nach und zeigt Wörter, durch die es ersetzt werden kann. Die Tasten dafür stehen auf der Seite „Tastenkürzel“. Ihr Text wird nirgendwohin gesendet.",
     "Download": "Herunterladen",
     "Update": "Aktualisieren",
     "Source": "Quelle",

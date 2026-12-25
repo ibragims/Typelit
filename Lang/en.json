@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Step {0} of {1}",
     "Dictionaries": "Dictionaries",
     "Shortcuts": "Shortcuts",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.",
     "Download": "Download",
     "Update": "Update",
     "Source": "Source",

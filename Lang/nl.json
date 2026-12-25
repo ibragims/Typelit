@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Stap {0} van {1}",
     "Dictionaries": "Woordenboeken",
     "Shortcuts": "Sneltoetsen",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit controleert elk woord dat u afmaakt en toont naast de cursor hoe het wordt geschreven. Uw tekst verandert niet en niets van wat u typt verlaat deze computer.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit zoekt het geselecteerde woord op in het woordenboek van die taal en toont woorden om het te vervangen. De toetsen staan op de pagina 'Sneltoetsen'. Uw tekst wordt nergens naartoe gestuurd.",
     "Download": "Downloaden",
     "Update": "Bijwerken",
     "Source": "Bron",

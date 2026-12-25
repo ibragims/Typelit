@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Korak {0} od {1}",
     "Dictionaries": "Rječnici",
     "Shortcuts": "Prečaci",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit provjerava svaku dovršenu riječ i pokraj pokazivača prikazuje kako se piše. Vaš se tekst ne mijenja i ništa što tipkate ne napušta ovo računalo.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit traži odabranu riječ u rječniku njezina jezika i prikazuje riječi kojima se može zamijeniti. Tipke za to nalaze se na stranici „Prečaci”. Vaš se tekst nikamo ne šalje.",
     "Download": "Preuzmi",
     "Update": "Ažuriraj",
     "Source": "Izvor",

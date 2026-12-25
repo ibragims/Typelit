@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Trinn {0} av {1}",
     "Dictionaries": "Ordbøker",
     "Shortcuts": "Hurtigtaster",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit kontrollerer hvert ord du skriver ferdig, og viser ved markøren hvordan det staves. Teksten din endres ikke, og ingenting av det du skriver, forlater denne datamaskinen.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit slår opp det merkede ordet i ordboken for språket og viser ord det kan erstattes med. Tastene finner du på siden «Hurtigtaster». Teksten din sendes ingen steder.",
     "Download": "Last ned",
     "Update": "Oppdater",
     "Source": "Kilde",

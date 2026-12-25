@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Vaihe {0}/{1}",
     "Dictionaries": "Sanastot",
     "Shortcuts": "Pikanäppäimet",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit tarkistaa jokaisen valmiin sanan ja näyttää kohdistimen vieressä, miten se kirjoitetaan. Tekstisi ei muutu, eikä mikään kirjoittamasi poistu tältä tietokoneelta.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit etsii valitun sanan sen kielen sanakirjasta ja näyttää sanoja, joilla sen voi korvata. Näppäimet ovat sivulla ”Pikanäppäimet”. Tekstiäsi ei lähetetä minnekään.",
     "Download": "Lataa",
     "Update": "Päivitä",
     "Source": "Lähde",

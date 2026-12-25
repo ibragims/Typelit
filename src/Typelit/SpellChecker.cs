@@ -11,7 +11,6 @@ sealed class SpellChecker
 	const string Doubled = "бвгджзйклмнпрстфхцчшщ";
 	const string Softened = "аоуяюе";
 	const string Ejective = "гкптхцч";
-	const int ShortWord = 4;
 	const char Palochka = '\u04CF';
 	const char TypedPalochka = '\u04C0';
 	static readonly string[] Alike = { "ао", "еи", "еэ", "яе", "яи", "ыи", "ьъ", "зс", "дт", "бп", "гк", "вф", "шщ", "жш", "оё" };
@@ -68,20 +67,19 @@ sealed class SpellChecker
 	public bool Knows(string word) => _words.Check(word.Replace(TypedPalochka, Palochka));
 	
 	/// <summary>
-	/// Finds the most likely right spellings of an unknown word, or the words similar to a known one. Words that sound the same come first, and a dictionary that lacks many words gives only those unless a wide search is asked for.
+	/// Finds the most likely right spellings of an unknown word, or the words similar to a known one. Words that sound the same come first, then those that only look similar.
 	/// </summary>
 	/// <param name="word">Word to compare with.</param>
 	/// <param name="count">Largest number of spellings to return.</param>
-	/// <param name="wide">Whether to add words that only look similar in any dictionary.</param>
 	/// <returns>The spellings, the most likely one first; the list is empty when nothing is similar.</returns>
-	public List<string> Suggest(string word, int count, bool wide = false){
+	public List<string> Suggest(string word, int count){
 		bool capitals = word.Length > 1 && word == word.ToUpperInvariant();
 		word = word.Replace(TypedPalochka, Palochka);
 		var lower = word.ToLowerInvariant();
-		var near =((wide) ? VowelEdits(lower).Concat(Edits(lower)) : Edits(lower)).Prepend(lower).Distinct().ToList();
+		var near = VowelEdits(lower).Concat(Edits(lower)).Prepend(lower).Distinct().ToList();
 		var found = near.Select(Known).OfType<string>().Where(w => !w.Equals(word, StringComparison.OrdinalIgnoreCase)).ToList();
-		if(found.Count == 0 &&(!_partial || wide || word.Length > ShortWord)) found = near.SelectMany(Edits).Distinct().Select(Known).OfType<string>().ToList();
-		return found.Concat((_partial && !wide) ? Array.Empty<string>() : _words.Suggest(word).Where(w => !_partial || !IsSplit(w, word))).Select(w =>(capitals) ? w.ToUpperInvariant() : (char.IsUpper(word[0])) ? Capital(w) : w).Where(w => w != word).DistinctBy(w => w.Replace('ё', 'е')).Take(count).Select(w => w.Replace(Palochka, TypedPalochka)).ToList();
+		if(found.Count == 0) found = near.SelectMany(Edits).Distinct().Select(Known).OfType<string>().ToList();
+		return found.Concat(_words.Suggest(word).Where(w => !_partial || !IsSplit(w, word))).Select(w =>(capitals) ? w.ToUpperInvariant() : (char.IsUpper(word[0])) ? Capital(w) : w).Where(w => w != word).DistinctBy(w => w.Replace('ё', 'е')).Take(count).Select(w => w.Replace(Palochka, TypedPalochka)).ToList();
 	}
 	
 	/// <summary>

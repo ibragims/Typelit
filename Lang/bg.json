@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Стъпка {0} от {1}",
     "Dictionaries": "Речници",
     "Shortcuts": "Клавишни комбинации",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit проверява всяка завършена дума и показва до курсора как се пише. Самият текст не се променя и нищо от написаното не напуска този компютър.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit търси избраната дума в речника на нейния език и показва думи за замяна. Клавишите за това са на страницата „Клавишни комбинации“. Текстът ви не се изпраща никъде.",
     "Download": "Изтегляне",
     "Update": "Обновяване",
     "Source": "Източник",

@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Pasul {0} din {1}",
     "Dictionaries": "Dicționare",
     "Shortcuts": "Combinații de taste",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit verifică fiecare cuvânt terminat și arată lângă cursor cum se scrie. Textul dvs. nu se schimbă și nimic din ce tastați nu părăsește acest computer.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit caută cuvântul selectat în dicționarul limbii lui și arată cuvinte cu care poate fi înlocuit. Tastele sunt pe pagina „Combinații de taste”. Textul dvs. nu este trimis nicăieri.",
     "Download": "Descărcați",
     "Update": "Actualizați",
     "Source": "Sursă",

@@ -10,8 +10,8 @@ Typelit is a free program by IbraGims that turns text typed in Latin letters int
 
 ## What Typelit sees while it works
 
-- **Keys you press.** To change letters as you type, Typelit reads key presses and keeps only the last words, at most 100 characters, in memory. This text is not saved, except for the learned words described below. On Windows, key presses are read with a Windows keyboard hook. On macOS, Typelit is an ordinary input method.
-- **Spelling (Windows, from 3.1.0).** If you turn on a dictionary in Settings → Dictionaries, Typelit compares each finished word with that dictionary on your computer. The words are not sent anywhere. Typelit shows no spelling hints in password fields that Windows reports as such.
+- **Keys you press.** To change letters as you type, Typelit reads key presses and keeps only the current word or combination in memory (version 3.1.0 for Windows: the last words, at most 100 characters). This text is not saved, except for the learned words described below. On Windows, key presses are read with a Windows keyboard hook. On macOS, Typelit is an ordinary input method.
+- **Spelling (Windows, from 3.1.0).** If you turn on a dictionary in Settings → Dictionaries, Typelit compares a word with it on your computer only when you select the word and press the "words for the selected text" shortcut. Version 3.1.0 also compared each finished word while you typed, except in password fields that Windows reports as such. The words are not sent anywhere.
 - **The active program and keyboard layout (Windows).** Typelit checks which program is in front and which layout it uses, to know whether to convert the text and whether the program is on your exclusion list.
 - **Selected text and the clipboard (Windows).** Only when you press the "convert selected text" shortcut, Typelit copies the selected text, converts it, pastes the result and then puts back what was on the clipboard. When you press the "words for the selected text" shortcut (from 3.1.0), Typelit copies the selected word in the same way to look it up in the dictionary on your computer. If Windows clipboard history or sync is turned on, Windows itself may keep this text.
 
@@ -60,8 +60,8 @@ Typelit - бесплатная программа от IbraGims, которая 
 
 ## Что Typelit видит во время работы
 
-- **Нажатия клавиш.** Чтобы менять буквы при наборе, Typelit читает нажатия и держит в памяти только последние слова, не больше 100 знаков. Этот текст не сохраняется, кроме выученных слов, о которых сказано ниже. В Windows нажатия читаются через клавиатурный перехватчик Windows. В macOS Typelit работает как обычный метод ввода.
-- **Правописание (Windows, с 3.1.0).** Если включить словарь в разделе «Настройки» → «Словари», Typelit сверяет каждое законченное слово с этим словарём на вашем компьютере. Слова никуда не отправляются. В полях пароля, о которых сообщает Windows, подсказок нет.
+- **Нажатия клавиш.** Чтобы менять буквы при наборе, Typelit читает нажатия и держит в памяти только текущее слово или сочетание (версия 3.1.0 для Windows - последние слова, не больше 100 знаков). Этот текст не сохраняется, кроме выученных слов, о которых сказано ниже. В Windows нажатия читаются через клавиатурный перехватчик Windows. В macOS Typelit работает как обычный метод ввода.
+- **Правописание (Windows, с 3.1.0).** Если включить словарь в разделе «Настройки» → «Словари», Typelit сверяет слово с ним на вашем компьютере, только когда вы выделили это слово и нажали сочетание «слова для выделенного текста». Версия 3.1.0 сверяла ещё и каждое законченное слово при наборе, кроме полей пароля, о которых сообщает Windows. Слова никуда не отправляются.
 - **Активная программа и раскладка (Windows).** Typelit проверяет, какая программа сейчас открыта и какая в ней раскладка, чтобы понять, нужно ли переводить текст и нет ли программы в исключениях.
 - **Выделенный текст и буфер обмена (Windows).** Только когда вы нажимаете сочетание «перевести выделенный текст», Typelit копирует выделенное, переводит, вставляет результат и возвращает в буфер то, что там было. По сочетанию «слова для выделенного текста» (с 3.1.0) Typelit так же копирует выделенное слово, чтобы найти его в словаре на вашем компьютере. Если в Windows включены журнал или синхронизация буфера обмена, этот текст может сохранить сама Windows.
 

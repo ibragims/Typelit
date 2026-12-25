@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Чекор {0} од {1}",
     "Dictionaries": "Речници",
     "Shortcuts": "Комбинации на копчиња",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit го проверува секој завршен збор и покажува до курсорот како се пишува. Вашиот текст не се менува и ништо што пишувате не го напушта овој компјутер.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit го бара избраниот збор во речникот на неговиот јазик и покажува зборови за замена. Копчињата за ова се на страницата „Комбинации на копчиња“. Вашиот текст не се испраќа никаде.",
     "Download": "Преземи",
     "Update": "Ажурирај",
     "Source": "Извор",

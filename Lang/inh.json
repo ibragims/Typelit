@@ -148,7 +148,7 @@
     "Step {0} of {1}": "{1} кхоачамах {0} баьб",
     "Dictionaries": "Дошлоргаш",
     "Shortcuts": "Лакаш",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit-о хӀара яздаь даьнна дош тахк, хайтарга юхе из нийса мишта язду а хьахьокх. Шун йоазув хувцалац, аш яздер укх компьютера чура арадалац.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit-о хержа дош цун метта дошлорг чу лох, хувца йиш йола дешаш хьахьокх. Цунна эша лакаш «Лакаш» яхача оагӀон тӀа я. Шун йоазув цхьаннахьа дӀа а дахьийтац.",
     "Download": "Чуяккха",
     "Update": "Кердадаккха",
     "Source": "Хьаст",

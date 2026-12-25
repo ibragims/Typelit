@@ -48,41 +48,6 @@ void Check(string name, string actual, string expected){
 	Console.WriteLine($"FAIL {name}: expected \"{expected}\", got \"{actual}\"");
 }
 
-/// <summary>
-/// Types keys as the program does and returns the words that would be checked.
-/// </summary>
-/// <param name="keys">Keys to press in Russian: Escape and Backspace are control characters, \r moves the caret and \a is a digit of the numeric keypad.</param>
-/// <returns>The finished words, separated by commas.</returns>
-string Finished(string keys){
-	var engine = new TypingEngine();
-	engine.SetLayout(ru);
-	var tracker = new WordTracker();
-	var words = new List<string>();
-	foreach(var k in keys){
-		if(k is '\b' or '\r' or '\a') engine.Reset();
-		if(k == '\b'){ tracker.Backspace(); continue; }
-		if(k == '\r'){ tracker.Clear(); continue; }
-		if(k == '\a'){ tracker.SkipWord(); continue; }
-		var a =(k == '\x1b') ? engine.OnEscape() : engine.OnChar(k, false);
-		if(k == '\x1b' && !a.Swallow){ tracker.Clear(); continue; }
-		if(tracker.Type(a.Backspaces,(a.Swallow) ? a.Text : k.ToString()) is { } word) words.Add(word);
-	}
-	return string.Join(",", words);
-}
-
-Check("слова: пробел и знаки", Finished("privet, kak dela? "), "привет,как,дела");
-Check("слова: сочетания букв", Finished("shhuka zhuk "), "щука,жук");
-Check("слова: Escape внутри слова", Finished("s" + "h" + "\x1b" + "ema "), "схема");
-Check("слова: дефис", Finished("kto-to - "), "кто-то");
-Check("слова: Backspace в слове", Finished("domm\b "), "дом");
-Check("слова: Backspace возвращает к слову", Finished("dom \bik "), "дом,домик");
-Check("слова: начало слова неизвестно", Finished("\bom dom "), "дом");
-Check("слова: курсор переставлен", Finished("do\rkot "), "кот");
-Check("слова: цифры цифрового блока", Finished("\aom dom "), "дом");
-Check("слова: цифры, одна буква и сокращения", Finished("dom2 i SSSR "), "");
-Check("слова: адрес почты", Finished("ivan@mail.ru "), "ру");
-Check("слова: очень длинное", Finished(new string('a', 150) + " dom "), "дом");
-
 Check("простое слово", Type(ru, "privet"), "привет");
 Check("ж ш ч щ", Type(ru, "zhushchsx"), "жушчщ");
 Check("заглавные", Type(ru, "Privet, Mir!"), "Привет, Мир!");
@@ -356,7 +321,7 @@ string PressInList(Core core, params uint[] keys){
 }
 Check("список слов: клавиши не доходят до окна, удержание Enter тоже", PressInList(holding, 0x28, 0x0D), "28 D True");
 foreach(var(text, expected) in new[] { ("галгай", "|галгай|"), (" «кто-то», ", " «|кто-то|», "), ("два слова", "нет"), ("слово\r\n", "нет"), ("", "нет"), (" ... ", "нет"), ("гӀалгӀай ", "|гӀалгӀай| ") })
-	Check($"выделенное слово: '{text.Trim()}'",(WordTracker.Single(text) is { } one) ? $"{one.Before}|{one.Word}|{one.After}" : "нет", expected);
+	Check($"выделенное слово: '{text.Trim()}'",(SelectedWord.Find(text) is { } one) ? $"{one.Before}|{one.Word}|{one.After}" : "нет", expected);
 
 var greekFile = Path.Combine(AppSettings.LayoutsDir, "greek.lzu");
 var bulgarianFile = Path.Combine(AppSettings.LayoutsDir, "bulgarian.lzu");
@@ -436,8 +401,8 @@ var checker = SpellChecker.Load(Dictionaries.PathOf("ru"), false);
 Check("проверка: верные слова", string.Join(",", new[] { "привет", "Москва", "ёлка", "елка", "кто-то", "сделаем" }.Where(w => !checker.Knows(w))), "");
 Check("проверка: ошибки", string.Join(",", new[] { "привед", "карова", "сабака", "зделать", "росия" }.Where(checker.Knows)), "");
 foreach(var(wrong, right) in new[] { ("карова", "корова"), ("Сабака", "Собака"), ("зделать", "сделать"), ("росия", "Россия"), ("москва", "Москва"), ("програма", "программа") })
-	Check("подсказка: " + wrong, checker.Suggest(wrong, 3).FirstOrDefault() ?? "", right);
-Check("подсказка: не больше трёх",(checker.Suggest("кот", 3).Count <= 3) ? "да" : "нет", "да");
+	Check("слова для выделенного ru: " + wrong, checker.Suggest(wrong, 5).FirstOrDefault() ?? "", right);
+Check("слова для выделенного ru: не больше пяти",(checker.Suggest("кот", 5).Count is > 0 and <= 5) ? "да" : "нет", "да");
 foreach(var info in Dictionaries.Known){
 	var file = Path.Combine(published, info.File);
 	Check($"словари: {info.Id}: язык, размер и сумма", File.Exists(Path.Combine(layoutsDir, info.Layout)) + " " + new FileInfo(file).Length + " " + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(file))).ToLowerInvariant(), "True " + info.Size + " " + info.Sha256);
@@ -450,15 +415,15 @@ foreach(var(id, right, pairs) in new[] {
 	("ce", "нохчийн Нохчийн дешнаш кӀант хӀинца хьуна", new[] { ("кант", "кӀант"), ("хинца", "хӀинца"), ("дешнашь", "дешнаш"), ("нохчин", "нохчийн") }) }){
 	var wordList = SpellChecker.Load(Dictionaries.PathOf(id), true);
 	Check($"проверка {id}: верные слова", string.Join(",", right.Split(' ').Where(w => !wordList.Knows(w))), "");
-	foreach(var(wrong, expected) in pairs) Check($"подсказка {id}: {wrong}",(wordList.Knows(wrong)) ? "верное" : (wordList.Suggest(wrong, 3).Contains(expected)) ? expected : string.Join(",", wordList.Suggest(wrong, 3)), expected);
+	foreach(var(wrong, expected) in pairs) Check($"слова для выделенного {id}: {wrong}",(wordList.Knows(wrong)) ? "верное" : (wordList.Suggest(wrong, 5).Contains(expected)) ? expected : string.Join(",", wordList.Suggest(wrong, 5)), expected);
 	var capitals = pairs[0].Item1.ToUpperInvariant();
-	Check($"слова для выделенного {id}: прописные", string.Join(",", wordList.Suggest(capitals, 5, true).Take(1)), pairs[0].Item2.ToUpperInvariant());
-	Check($"слова для выделенного {id}: первым то же, что при наборе", wordList.Suggest(pairs[0].Item1, 5, true).FirstOrDefault() ?? "", wordList.Suggest(pairs[0].Item1, 3).FirstOrDefault() ?? "-");
-	Check($"слова для выделенного {id}: не больше пяти",(wordList.Suggest(pairs[1].Item1, 5, true).Count is > 0 and <= 5) ? "да" : "нет", "да");
+	Check($"слова для выделенного {id}: прописные", string.Join(",", wordList.Suggest(capitals, 5).Take(1)), pairs[0].Item2.ToUpperInvariant());
+	Check($"слова для выделенного {id}: первым самое похожее", wordList.Suggest(pairs[0].Item1, 5).FirstOrDefault() ?? "", pairs[0].Item2);
+	Check($"слова для выделенного {id}: не больше пяти",(wordList.Suggest(pairs[1].Item1, 5).Count is > 0 and <= 5) ? "да" : "нет", "да");
 	var(chosen, first) =(id == "inh") ? ("олхазар галга", "оалхазар гӀалгӀа") : ("дешнаш", "дешнаша");
-	Check($"слова для выделенного {id}: {chosen}", string.Join(" ", chosen.Split(' ').Zip(first.Split(' '),(w, f) =>(id == "inh") ? wordList.Suggest(w, 5, true).FirstOrDefault() : (wordList.Suggest(w, 5, true).Contains(f)) ? f : "нет")), first);
-	Check($"слова для выделенного {id}: без разрезанных", string.Join(",", pairs.SelectMany(p => wordList.Suggest(p.Item1, 5, true)).Where(w => w.Contains(' ') || w.Contains('-'))), "");
-	Check($"подсказка {id}: непохожее слово", string.Join(",", wordList.Suggest("щыщэщыщ", 3)), "");
+	Check($"слова для выделенного {id}: {chosen}", string.Join(" ", chosen.Split(' ').Zip(first.Split(' '),(w, f) =>(id == "inh") ? wordList.Suggest(w, 5).FirstOrDefault() : (wordList.Suggest(w, 5).Contains(f)) ? f : "нет")), first);
+	Check($"слова для выделенного {id}: без разрезанных", string.Join(",", pairs.SelectMany(p => wordList.Suggest(p.Item1, 5)).Where(w => w.Contains(' ') || w.Contains('-'))), "");
+	Check($"слова для выделенного {id}: непохожее слово", string.Join(",", wordList.Suggest("щыщэщыщ", 5)), "");
 }
 var ingush = SpellChecker.Load(Dictionaries.PathOf("inh"), true);
 Check("проверка inh: описок и обрывков нет", string.Join(",", "галга вӀаштехьа кашете борга-каш лхазар лхазарий ашка нашка царча цеи шка".Split(' ').Where(ingush.Knows)), "");

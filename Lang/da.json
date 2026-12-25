@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Trin {0} af {1}",
     "Dictionaries": "Ordbøger",
     "Shortcuts": "Genveje",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit kontrollerer hvert ord, du skriver færdigt, og viser ved markøren, hvordan det staves. Din tekst ændres ikke, og intet af det, du skriver, forlader denne computer.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit slår det markerede ord op i ordbogen for sproget og viser ord, det kan erstattes med. Tasterne findes på siden »Genveje«. Din tekst sendes ingen steder hen.",
     "Download": "Hent",
     "Update": "Opdater",
     "Source": "Kilde",

@@ -59,18 +59,6 @@ static class Caret
 	[DllImport("oleacc.dll")]
 	static extern int AccessibleObjectFromWindow(IntPtr hwnd, uint id, ref Guid iid, [MarshalAs(UnmanagedType.Interface)] out object? obj);
 	
-	/// <summary>
-	/// Reads the style of a window.
-	/// </summary>
-	/// <param name="hwnd">Window to ask.</param>
-	/// <param name="index">Which value to read.</param>
-	/// <returns>The value, or zero when it cannot be read.</returns>
-	[DllImport("user32.dll")] static extern int GetWindowLong(IntPtr hwnd, int index);
-	
-	const int GWL_STYLE = -16;
-	const int ES_PASSWORD = 0x20;
-	const int STATE_SYSTEM_PROTECTED = 0x20000000;
-	const uint OBJID_CLIENT = 0xFFFFFFFC;
 	const uint OBJID_CARET = 0xFFFFFFF8;
 	static Guid IID_IAccessible = new("618736E0-3C3D-11CF-810C-00AA00389B71");
 	
@@ -103,31 +91,6 @@ static class Caret
 		}
 		catch { return null; }
 		finally { if(obj != null && Marshal.IsComObject(obj)) Marshal.ReleaseComObject(obj); }
-	}
-	
-	/// <summary>
-	/// Tells whether the user is typing in a password field, as far as the app reports it.
-	/// </summary>
-	/// <returns>True for a password field; false for other fields and when the app does not tell.</returns>
-	public static bool InPasswordField(){
-		var tid = Native.GetWindowThreadProcessId(Native.GetForegroundWindow(), out _);
-		var info = new GUITHREADINFO { cbSize = Marshal.SizeOf<GUITHREADINFO>() };
-		if(!GetGUIThreadInfo(tid, ref info) || info.hwndFocus == IntPtr.Zero) return false;
-		if(Native.ClassName(info.hwndFocus).Contains("Edit", StringComparison.OrdinalIgnoreCase) &&(GetWindowLong(info.hwndFocus, GWL_STYLE) & ES_PASSWORD) != 0) return true;
-		object? obj = null, focus = null;
-		try
-		{
-			if(AccessibleObjectFromWindow(info.hwndFocus, OBJID_CLIENT, ref IID_IAccessible, out obj) != 0 || obj is not Accessibility.IAccessible window) return false;
-			focus = window.accFocus;
-			var state =(focus is Accessibility.IAccessible field) ? field.accState[0] : window.accState[focus ?? 0];
-			return state is int flags &&(flags & STATE_SYSTEM_PROTECTED) != 0;
-		}
-		catch { return false; }
-		finally
-		{
-			if(focus != null && Marshal.IsComObject(focus)) Marshal.ReleaseComObject(focus);
-			if(obj != null && Marshal.IsComObject(obj)) Marshal.ReleaseComObject(obj);
-		}
 	}
 	
 	public static bool IsElevated

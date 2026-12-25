@@ -148,7 +148,7 @@
     "Step {0} of {1}": "{0}/{1}. lépés",
     "Dictionaries": "Szótárak",
     "Shortcuts": "Billentyűparancsok",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "A Typelit minden befejezett szót ellenőriz, és a kurzor mellett megmutatja a helyes írásmódot. A szövege nem változik, és semmi, amit beír, nem hagyja el ezt a számítógépet.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "A Typelit megkeresi a kijelölt szót a nyelv szótárában, és szavakat kínál a cseréjéhez. Az ehhez tartozó billentyűk a(z) „Billentyűparancsok” oldalon vannak. A szövegét nem küldi el sehová.",
     "Download": "Letöltés",
     "Update": "Frissítés",
     "Source": "Forrás",

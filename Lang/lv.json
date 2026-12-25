@@ -148,7 +148,7 @@
     "Step {0} of {1}": "{0}. solis no {1}",
     "Dictionaries": "Vārdnīcas",
     "Shortcuts": "Īsinājumtaustiņi",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit pārbauda katru pabeigto vārdu un blakus kursoram parāda, kā to raksta. Jūsu teksts nemainās, un nekas no rakstītā neatstāj šo datoru.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit meklē atlasīto vārdu tā valodas vārdnīcā un rāda vārdus, ar kuriem to aizstāt. Taustiņi ir lapā “Īsinājumtaustiņi”. Jūsu teksts nekur netiek sūtīts.",
     "Download": "Lejupielādēt",
     "Update": "Atjaunināt",
     "Source": "Avots",

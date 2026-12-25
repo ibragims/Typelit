@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Etapa {0} de {1}",
     "Dictionaries": "Dicionários",
     "Shortcuts": "Atalhos de teclado",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "O Typelit verifica cada palavra concluída e mostra ao lado do cursor como ela se escreve. Seu texto não muda, e nada do que você digita sai deste computador.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "O Typelit procura a palavra selecionada no dicionário do idioma dela e mostra palavras para substituí-la. As teclas estão na página “Atalhos de teclado”. Seu texto não é enviado a lugar nenhum.",
     "Download": "Baixar",
     "Update": "Atualizar",
     "Source": "Fonte",

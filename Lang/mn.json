@@ -148,7 +148,7 @@
     "Step {0} of {1}": "{1}-ийн {0}-р алхам",
     "Dictionaries": "Толь бичгүүд",
     "Shortcuts": "Товчны хослолууд",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit бичиж дууссан үг бүрийг шалгаж, зөв бичлэгийг нь курсорын хажууд харуулна. Таны бичвэр өөрчлөгдөхгүй бөгөөд бичсэн зүйл тань энэ компьютерээс гарахгүй.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit сонгосон үгийг тухайн хэлний толь бичгээс хайж, солих үгсийг харуулна. Үүний товчнууд «Товчны хослолууд» хуудсанд бий. Таны бичвэрийг хаашаа ч илгээхгүй.",
     "Download": "Татах",
     "Update": "Шинэчлэх",
     "Source": "Эх сурвалж",

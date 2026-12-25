@@ -148,7 +148,7 @@
     "Step {0} of {1}": "{0} veiksmas iš {1}",
     "Dictionaries": "Žodynai",
     "Shortcuts": "Spartieji klavišai",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit tikrina kiekvieną užbaigtą žodį ir šalia žymeklio parodo, kaip jis rašomas. Jūsų tekstas nesikeičia, ir niekas, ką rašote, nepalieka šio kompiuterio.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit ieško pažymėto žodžio jo kalbos žodyne ir rodo žodžius, kuriais jį galima pakeisti. Klavišai yra puslapyje „Spartieji klavišai“. Jūsų tekstas niekur nesiunčiamas.",
     "Download": "Atsisiųsti",
     "Update": "Atnaujinti",
     "Source": "Šaltinis",

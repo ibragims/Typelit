@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Крок {0} з {1}",
     "Dictionaries": "Слоўнікі",
     "Shortcuts": "Спалучэнні клавіш",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit правярае кожнае скончанае слова і паказвае каля курсора, як яно пішацца. Сам тэкст не змяняецца, і тое, што вы друкуеце, нікуды не адпраўляецца.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit шукае выдзеленае слова ў слоўніку яго мовы і паказвае словы для замены. Клавішы для гэтага - на старонцы «Спалучэнні клавіш». Ваш тэкст нікуды не адпраўляецца.",
     "Download": "Спампаваць",
     "Update": "Абнавіць",
     "Source": "Крыніца",

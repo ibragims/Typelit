@@ -148,7 +148,7 @@
     "Step {0} of {1}": "{0}/{1}-кадам",
     "Dictionaries": "Сөздүктөр",
     "Shortcuts": "Баскычтардын айкалыштары",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit ар бир бүткөн сөздү текшерип, курсордун жанында анын туура жазылышын көрсөтөт. Текстиңиз өзгөрбөйт жана жазганыңыз бул компьютерден чыкпайт.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit тандалган сөздү анын тилинин сөздүгүнөн издеп, алмаштырууга боло турган сөздөрдү көрсөтөт. Анын баскычтары «Баскычтардын айкалыштары» барагында. Текстиңиз эч жакка жөнөтүлбөйт.",
     "Download": "Жүктөп алуу",
     "Update": "Жаңыртуу",
     "Source": "Булак",

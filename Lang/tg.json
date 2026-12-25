@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Қадами {0} аз {1}",
     "Dictionaries": "Луғатҳо",
     "Shortcuts": "Омехтаҳои тугмаҳо",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit ҳар як калимаи анҷомёфтаро месанҷад ва дар назди курсор навишти дурусти онро нишон медиҳад. Матни шумо тағйир намеёбад ва навиштаҳоятон аз ин компютер берун намераванд.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit калимаи интихобшударо дар луғати забони он меҷӯяд ва калимаҳоро барои иваз нишон медиҳад. Тугмаҳо барои ин дар саҳифаи «Омехтаҳои тугмаҳо» ҳастанд. Матни шумо ба ҳеҷ ҷо фиристода намешавад.",
     "Download": "Боргирӣ",
     "Update": "Навсозӣ",
     "Source": "Манбаъ",

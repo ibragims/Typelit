@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Addım {0} / {1}",
     "Dictionaries": "Lüğətlər",
     "Shortcuts": "Qısayollar",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit bitirdiyiniz hər sözü yoxlayır və kursorun yanında onun düzgün yazılışını göstərir. Mətniniz dəyişmir və yazdığınız heç nə bu kompüterdən çıxmır.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit seçilmiş sözü onun dilinin lüğətində axtarır və əvəz etmək üçün sözlər göstərir. Bunun düymələri «Qısayollar» səhifəsindədir. Mətniniz heç yerə göndərilmir.",
     "Download": "Endir",
     "Update": "Yenilə",
     "Source": "Mənbə",

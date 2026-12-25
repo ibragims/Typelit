@@ -148,7 +148,7 @@
     "Step {0} of {1}": "{1} dan {0}-qadam",
     "Dictionaries": "Lugʻatlar",
     "Shortcuts": "Tugmalar birikmalari",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit tugatilgan har bir soʻzni tekshiradi va kursor yonida uning toʻgʻri yozilishini koʻrsatadi. Matningiz oʻzgarmaydi va yozganlaringiz bu kompyuterdan chiqmaydi.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit tanlangan soʻzni uning tili lugʻatidan qidiradi va almashtirish uchun soʻzlarni koʻrsatadi. Buning tugmalari “Tugmalar birikmalari” sahifasida. Matningiz hech qayerga yuborilmaydi.",
     "Download": "Yuklab olish",
     "Update": "Yangilash",
     "Source": "Manba",

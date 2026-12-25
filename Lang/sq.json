@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Hapi {0} nga {1}",
     "Dictionaries": "Fjalorët",
     "Shortcuts": "Shkurtoret",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit kontrollon çdo fjalë të përfunduar dhe tregon pranë kursorit si shkruhet. Teksti juaj nuk ndryshon dhe asgjë që shtypni nuk del nga ky kompjuter.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit e kërkon fjalën e zgjedhur në fjalorin e gjuhës së saj dhe tregon fjalë për ta zëvendësuar. Tastet janë në faqen «Shkurtoret». Teksti juaj nuk dërgohet askund.",
     "Download": "Shkarko",
     "Update": "Përditëso",
     "Source": "Burimi",

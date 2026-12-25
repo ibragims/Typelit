@@ -10,7 +10,7 @@
 	<ItemGroup>
 		<Compile Include="..\..\src\Typelit\Layout.cs" Link="Layout.cs" />
 		<Compile Include="..\..\src\Typelit\TypingEngine.cs" Link="TypingEngine.cs" />
-		<Compile Include="..\..\src\Typelit\WordTracker.cs" Link="WordTracker.cs" />
+		<Compile Include="..\..\src\Typelit\SelectedWord.cs" Link="SelectedWord.cs" />
 		<Compile Include="..\..\src\Typelit\SpellChecker.cs" Link="SpellChecker.cs" />
 		<Compile Include="..\..\src\Typelit\Dictionaries.cs" Link="Dictionaries.cs" />
 		<PackageReference Include="WeCantSpell.Hunspell" Version="7.0.1" />

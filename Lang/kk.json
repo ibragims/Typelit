@@ -148,7 +148,7 @@
     "Step {0} of {1}": "{1} қадамның {0}-қадамы",
     "Dictionaries": "Сөздіктер",
     "Shortcuts": "Пернелер тіркесімдері",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit әр аяқталған сөзді тексеріп, меңзердің жанында оның дұрыс жазылуын көрсетеді. Мәтініңіз өзгермейді және жазғаныңыз бұл компьютерден шықпайды.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit таңдалған сөзді оның тілінің сөздігінен іздеп, ауыстыруға болатын сөздерді көрсетеді. Оның пернелері «Пернелер тіркесімдері» бетінде. Мәтініңіз ешқайда жіберілмейді.",
     "Download": "Жүктеп алу",
     "Update": "Жаңарту",
     "Source": "Дереккөз",

@@ -20,7 +20,6 @@ sealed class Core : IDisposable
 	public event Action<Layout>? LanguageSwitched;
 	
 	readonly TypingEngine _engine = new();
-	readonly WordTracker _typed = new();
 	readonly HookProc _kbProc, _msProc;
 	IntPtr _kbHook, _msHook;
 	
@@ -83,12 +82,6 @@ sealed class Core : IDisposable
 	}
 	
 	public event Action? PendingChanged;
-	
-	/// <summary>
-	/// Reports a word that has just been finished together with its language.
-	/// </summary>
-	public event Action<Layout, string>? WordTyped;
-	
 	public event Action? CaretMoved;
 	public event Action? SuggestRequested;
 	
@@ -98,26 +91,17 @@ sealed class Core : IDisposable
 	public Func<uint, bool, bool>? ListKey { get; set; }
 	
 	/// <summary>
-	/// Leaves the word at the caret out of the spelling check, because Typelit has just inserted it.
-	/// </summary>
-	public void SkipWord(){
-		DropCombination();
-		_typed.SkipWord();
-	}
-	
-	/// <summary>
-	/// Drops the unfinished combination and the word being typed, because the caret may be somewhere else.
+	/// Drops the unfinished combination and reports that the caret may be somewhere else.
 	/// </summary>
 	void ResetEngine(){
 		DropCombination();
-		_typed.Clear();
 		CaretMoved?.Invoke();
 	}
-	
+
 	/// <summary>
 	/// Drops the unfinished combination and reports that it is gone.
 	/// </summary>
-	void DropCombination(){
+	public void DropCombination(){
 		bool had = _engine.PendingSource.Length > 0;
 		_engine.Reset();
 		if(had) PendingChanged?.Invoke();
@@ -380,7 +364,7 @@ sealed class Core : IDisposable
 		}
 		
 		var layout =(_lastExcluded) ? null : LayoutFor(hkl);
-		if(layout == null){ _engine.SetLayout(null); _typed.Clear(); return false; }
+		if(layout == null){ _engine.SetLayout(null); return false; }
 		LastActiveLayout = layout;
 		
 		if(!altGr && _convert.Matches(vk, ctrl, alt, shift, win)){
@@ -412,21 +396,16 @@ sealed class Core : IDisposable
 		if(vk == VK_ESCAPE){
 			if(!Settings.UseEscape){ ResetEngine(); return false; }
 			var undo = _engine.OnEscape();
-			if(undo.Swallow) _typed.Type(undo.Backspaces, undo.Text);
-			else ResetEngine();
+			if(!undo.Swallow) ResetEngine();
 			return Apply(undo, vk);
 		}
-		
-		if(vk is >= VK_NUMPAD0 and <= VK_DIVIDE){ ResetEngine(); _typed.SkipWord(); return false; }
-		if(vk == VK_BACK){ DropCombination(); _typed.Backspace(); return false; }
-		
+
+		if(vk is >= VK_NUMPAD0 and <= VK_DIVIDE){ ResetEngine(); return false; }
+		if(vk == VK_BACK){ DropCombination(); return false; }
+
 		var ch = CharFor(vk, k.scanCode, shift, hkl);
 		if(ch == null){ ResetEngine(); return false; }
-		var change = _engine.OnChar(ch.Value, _caps);
-		var word = _typed.Type(change.Backspaces,(change.Swallow) ? change.Text : ch.Value.ToString());
-		bool hidden = Apply(change, vk);
-		if(word != null) WordTyped?.Invoke(layout, word);
-		return hidden;
+		return Apply(_engine.OnChar(ch.Value, _caps), vk);
 	}
 	
 	/// <summary>

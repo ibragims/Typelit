@@ -783,7 +783,7 @@ sealed class SettingsForm : Form
 	/// <returns>The page.</returns>
 	Stack BuildDictionariesPage(){
 		var page = new Stack();
-		page.Controls.Add(Header(L.T("Dictionaries"), L.T("Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.")));
+		page.Controls.Add(Header(L.T("Dictionaries"), L.T("Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.")));
 		foreach(var info in Dictionaries.Known) page.Controls.Add(BuildDictionary(info));
 		return page;
 	}

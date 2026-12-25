@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Steg {0} av {1}",
     "Dictionaries": "Ordlistor",
     "Shortcuts": "Kortkommandon",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit kontrollerar varje ord du skriver klart och visar vid markören hur det stavas. Din text ändras inte och inget av det du skriver lämnar den här datorn.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit slår upp det markerade ordet i språkets ordbok och visar ord att ersätta det med. Tangenterna finns på sidan ”Kortkommandon”. Din text skickas ingenstans.",
     "Download": "Ladda ned",
     "Update": "Uppdatera",
     "Source": "Källa",

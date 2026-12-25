@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Βήμα {0} από {1}",
     "Dictionaries": "Λεξικά",
     "Shortcuts": "Συντομεύσεις",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Το Typelit ελέγχει κάθε λέξη που ολοκληρώνετε και δείχνει δίπλα στον δρομέα πώς γράφεται. Το κείμενό σας δεν αλλάζει και τίποτα από όσα πληκτρολογείτε δεν φεύγει από αυτόν τον υπολογιστή.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Το Typelit αναζητά την επιλεγμένη λέξη στο λεξικό της γλώσσας της και δείχνει λέξεις για αντικατάσταση. Τα πλήκτρα βρίσκονται στη σελίδα «Συντομεύσεις». Το κείμενό σας δεν αποστέλλεται πουθενά.",
     "Download": "Λήψη",
     "Update": "Ενημέρωση",
     "Source": "Πηγή",

@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Pas {0} de {1}",
     "Dictionaries": "Diccionaris",
     "Shortcuts": "Dreceres de teclat",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit comprova cada paraula acabada i mostra al costat del cursor com s'escriu. El vostre text no canvia i res del que escriviu no surt d'aquest ordinador.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit cerca la paraula seleccionada al diccionari de la seva llengua i mostra paraules per substituir-la. Les tecles són a la pàgina «Dreceres de teclat». El vostre text no s'envia enlloc.",
     "Download": "Baixa",
     "Update": "Actualitza",
     "Source": "Font",

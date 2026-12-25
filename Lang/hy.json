@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Քայլ {0}՝ {1}-ից",
     "Dictionaries": "Բառարաններ",
     "Shortcuts": "Դյուրանցումներ",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit-ը ստուգում է յուրաքանչյուր ավարտված բառ և կուրսորի կողքին ցույց է տալիս դրա ճիշտ գրությունը։ Ձեր տեքստը չի փոխվում, և ձեր գրածը դուրս չի գալիս այս համակարգչից։",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit-ը ընտրված բառը փնտրում է դրա լեզվի բառարանում և ցույց է տալիս փոխարինող բառեր։ Դրա ստեղները «Դյուրանցումներ» էջում են։ Ձեր տեքստը ոչ մի տեղ չի ուղարկվում։",
     "Download": "Ներբեռնել",
     "Update": "Թարմացնել",
     "Source": "Աղբյուր",

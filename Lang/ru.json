@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Шаг {0} из {1}",
     "Dictionaries": "Словари",
     "Shortcuts": "Сочетания клавиш",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit проверяет каждое законченное слово и показывает рядом с курсором, как оно пишется. Сам текст не меняется, и то, что вы печатаете, никуда не отправляется.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit ищет выделенное слово в словаре его языка и показывает слова для замены. Клавиши для этого - на странице «Сочетания клавиш». Ваш текст никуда не отправляется.",
     "Download": "Скачать",
     "Update": "Обновить",
     "Source": "Источник",

@@ -148,7 +148,7 @@
     "Step {0} of {1}": "Passo {0} di {1}",
     "Dictionaries": "Dizionari",
     "Shortcuts": "Scorciatoie",
-    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit controlla ogni parola completata e mostra accanto al cursore come si scrive. Il vostro testo non cambia e nulla di ciò che digitate lascia questo computer.",
+    "Typelit looks up a selected word in the dictionary of its language and lists words to replace it with. The keys for this are on the Shortcuts page. Your text is not sent anywhere.": "Typelit cerca la parola selezionata nel dizionario della sua lingua e mostra parole con cui sostituirla. I tasti sono nella pagina «Scorciatoie». Il vostro testo non viene inviato da nessuna parte.",
     "Download": "Scarica",
     "Update": "Aggiorna",
     "Source": "Fonte",

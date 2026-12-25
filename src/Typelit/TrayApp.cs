@@ -24,7 +24,6 @@ sealed class TrayApp : ApplicationContext
 	readonly HintWindow _spelling = new();
 	readonly System.Windows.Forms.Timer _spellingTimer = new() { Interval = 6000 };
 	readonly Dictionary<string, Task<SpellChecker>> _checkers = new();
-	int _spellingTurn;
 	readonly ChoiceWindow _choices = new();
 	(IntPtr Window, string Before, string After) _selection;
 	bool? _wasOn;
@@ -48,7 +47,6 @@ sealed class TrayApp : ApplicationContext
 		_core.PendingChanged += QueueHint;
 		_core.LanguageSwitched +=layout => _ui.BeginInvoke(() => OnLanguageSwitched(layout));
 		_core.StateChanged +=() => _ui.BeginInvoke(LoadCheckers);
-		_core.WordTyped += CheckWord;
 		_core.CaretMoved += HideSpelling;
 		_core.CaretMoved += HideChoices;
 		_core.SuggestRequested += RequestSuggest;
@@ -337,54 +335,14 @@ sealed class TrayApp : ApplicationContext
 	});
 	
 	/// <summary>
-	/// Finds the dictionary that belongs to a language.
-	/// </summary>
-	/// <param name="layout">Language to look up.</param>
-	/// <returns>The dictionary, or null when there is none for the language.</returns>
-	static DictionaryInfo? DictionaryOf(Layout layout) => Dictionaries.Known.FirstOrDefault(d => d.Layout.Equals(layout.FileName, StringComparison.OrdinalIgnoreCase));
-	
-	/// <summary>
 	/// Finds the checker for a language.
 	/// </summary>
 	/// <param name="layout">Language to look up.</param>
 	/// <returns>The checker, which may still be loading, or null when no dictionary is turned on for the language.</returns>
-	Task<SpellChecker>? CheckerOf(Layout layout) =>(DictionaryOf(layout) is { } info) ? _checkers.GetValueOrDefault(info.Id) : null;
-	
+	Task<SpellChecker>? CheckerOf(Layout layout) =>(Dictionaries.Known.FirstOrDefault(d => d.Layout.Equals(layout.FileName, StringComparison.OrdinalIgnoreCase)) is { } info) ? _checkers.GetValueOrDefault(info.Id) : null;
+
 	/// <summary>
-	/// Checks a finished word outside the keyboard hook and shows the right spelling when the dictionary does not know it.
-	/// </summary>
-	/// <param name="layout">Language of the word.</param>
-	/// <param name="word">The finished word.</param>
-	void CheckWord(Layout layout, string word){
-		if(DictionaryOf(layout) is not { } info || CheckerOf(layout) is not { } loading) return;
-		int turn = ++_spellingTurn;
-		_ui.BeginInvoke(async() =>
-		{
-			try
-			{
-				var found = await Task.Run(async() =>
-				{
-					var checker = await loading;
-					return(checker.Knows(word)) ? null : checker.Suggest(word, 3);
-				});
-				if(found != null && turn == _spellingTurn &&(found.Count > 0 || !info.Partial)) ShowSpelling(word, found);
-			}
-			catch(Exception ex){ Log.Error("spelling", ex); }
-		});
-	}
-	
-	/// <summary>
-	/// Shows the right spellings of an unknown word above the caret, except in a password field.
-	/// </summary>
-	/// <param name="word">The unknown word.</param>
-	/// <param name="found">Its likely spellings, which can be empty.</param>
-	void ShowSpelling(string word, List<string> found){
-		if(Caret.Find() is not { } caret || Caret.InPasswordField()) return;
-		ShowSpellingText((found.Count > 0) ? $"{word} → {string.Join(" · ", found)}" : L.F("{0}: not in the dictionary", word), caret);
-	}
-	
-	/// <summary>
-	/// Shows a text about spelling above the caret for a few seconds.
+	/// Shows a message about the selected word above the caret for a few seconds.
 	/// </summary>
 	/// <param name="text">Text to show.</param>
 	/// <param name="caret">Caret in screen coordinates.</param>
@@ -395,10 +353,9 @@ sealed class TrayApp : ApplicationContext
 	}
 	
 	/// <summary>
-	/// Hides the spelling hint and drops a check that is still running.
+	/// Hides the message about the selected word.
 	/// </summary>
 	void HideSpelling(){
-		_spellingTurn++;
 		_spellingTimer.Stop();
 		if(_spelling.Visible) _spelling.Hide();
 	}
@@ -443,11 +400,11 @@ sealed class TrayApp : ApplicationContext
 		if(await SelectionConverter.ReadAsync() is not { } text || Native.GetForegroundWindow() != window) return;
 		var caret = Caret.Find() ?? new Rectangle(Cursor.Position, new Size(1, Ui.S(18)));
 		if(CheckerOf(layout) is not { } loading){ ShowSpellingText(L.F("{0}: no dictionary is turned on", layout.Name), caret); return; }
-		if(WordTracker.Single(text) is not { } found){ ShowSpellingText(L.T("Select one word first"), caret); return; }
+		if(SelectedWord.Find(text) is not { } found){ ShowSpellingText(L.T("Select one word first"), caret); return; }
 		var(known, words) = await Task.Run(async() =>
 		{
 			var checker = await loading;
-			return(checker.Knows(found.Word), checker.Suggest(found.Word, 5, true));
+			return(checker.Knows(found.Word), checker.Suggest(found.Word, 5));
 		});
 		if(Native.GetForegroundWindow() != window) return;
 		var correct = L.F("{0}: spelled correctly", found.Word);
@@ -473,7 +430,7 @@ sealed class TrayApp : ApplicationContext
 	void Insert(string word){
 		if(Native.GetForegroundWindow() != _selection.Window) return;
 		Native.SendText(0, _selection.Before + word + _selection.After);
-		_core.SkipWord();
+		_core.DropCombination();
 	}
 	
 	/// <summary>
