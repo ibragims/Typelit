@@ -10,6 +10,11 @@
   <ItemGroup>
     <Compile Include="..\..\src\Typelit\Layout.cs" Link="Layout.cs" />
     <Compile Include="..\..\src\Typelit\TypingEngine.cs" Link="TypingEngine.cs" />
+    <Compile Include="..\..\src\Typelit\WordTracker.cs" Link="WordTracker.cs" />
+    <Compile Include="..\..\src\Typelit\SpellChecker.cs" Link="SpellChecker.cs" />
+    <Compile Include="..\..\src\Typelit\Dictionaries.cs" Link="Dictionaries.cs" />
+    <PackageReference Include="WeCantSpell.Hunspell" Version="7.0.1" />
+    <EmbeddedResource Include="..\..\Dictionaries\catalog.json" LogicalName="catalog.json" />
     <Compile Include="..\..\src\Typelit\Hotkey.cs" Link="Hotkey.cs" />
     <Compile Include="..\..\src\Typelit\Settings.cs" Link="Settings.cs" />
     <Compile Include="..\..\src\Typelit\SettingsTransfer.cs" Link="SettingsTransfer.cs" />

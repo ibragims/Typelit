@@ -145,6 +145,20 @@
     "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Πράσινο: η μεταγραφή είναι ενεργή. Μπλε: κανονική πληκτρολόγηση. Πορτοκαλί: αυτή η εφαρμογή εξαιρείται. Γκρι: ανενεργό. Κάντε κλικ στο εικονίδιο στην περιοχή ειδοποιήσεων για να ανοίξετε τις ρυθμίσεις· ο πίνακας βοήθειας με όλα τα γράμματα βρίσκεται στις Ρυθμίσεις → Γενικά.",
     "Open settings": "Άνοιγμα ρυθμίσεων",
     "Done": "Τέλος",
-    "Step {0} of {1}": "Βήμα {0} από {1}"
+    "Step {0} of {1}": "Βήμα {0} από {1}",
+    "Dictionaries": "Λεξικά",
+    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Το Typelit ελέγχει κάθε λέξη που ολοκληρώνετε και δείχνει δίπλα στον δρομέα πώς γράφεται. Το κείμενό σας δεν αλλάζει και τίποτα από όσα πληκτρολογείτε δεν φεύγει από αυτόν τον υπολογιστή.",
+    "Add a word to the dictionary": "Προσθήκη λέξης στο λεξικό",
+    "Press these keys while the hint is showing if the word is correct.": "Πατήστε αυτά τα πλήκτρα όσο φαίνεται η υπόδειξη, αν η λέξη είναι σωστή.",
+    "Download": "Λήψη",
+    "Update": "Ενημέρωση",
+    "Source": "Πηγή",
+    "My words, one per line": "Οι λέξεις μου, μία ανά γραμμή",
+    "Author: {0} · Licence: {1}": "Δημιουργός: {0} · Άδεια: {1}",
+    "Not downloaded · {0} MB": "Δεν έχει ληφθεί · {0} MB",
+    "Downloading…": "Γίνεται λήψη…",
+    "Could not download the dictionary: {0}": "Δεν ήταν δυνατή η λήψη του λεξικού: {0}",
+    "{0}: not in the dictionary": "{0}: δεν υπάρχει στο λεξικό",
+    "{0}: add to the dictionary": "{0}: προσθήκη στο λεξικό"
   }
 }

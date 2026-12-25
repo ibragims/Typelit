@@ -145,6 +145,20 @@
     "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.",
     "Open settings": "Open settings",
     "Done": "Done",
-    "Step {0} of {1}": "Step {0} of {1}"
+    "Step {0} of {1}": "Step {0} of {1}",
+    "Dictionaries": "Dictionaries",
+    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.",
+    "Add a word to the dictionary": "Add a word to the dictionary",
+    "Press these keys while the hint is showing if the word is correct.": "Press these keys while the hint is showing if the word is correct.",
+    "Download": "Download",
+    "Update": "Update",
+    "Source": "Source",
+    "My words, one per line": "My words, one per line",
+    "Author: {0} · Licence: {1}": "Author: {0} · Licence: {1}",
+    "Not downloaded · {0} MB": "Not downloaded · {0} MB",
+    "Downloading…": "Downloading…",
+    "Could not download the dictionary: {0}": "Could not download the dictionary: {0}",
+    "{0}: not in the dictionary": "{0}: not in the dictionary",
+    "{0}: add to the dictionary": "{0}: add to the dictionary"
   }
 }

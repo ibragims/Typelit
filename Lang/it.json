@@ -145,6 +145,20 @@
     "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Verde: traslitterazione attivata. Blu: digitazione normale. Arancione: questa app è esclusa. Grigio: disattivato. Fate clic sull'icona nell'area di notifica per aprire le impostazioni; il promemoria con tutte le lettere è in Impostazioni → Generale.",
     "Open settings": "Apri impostazioni",
     "Done": "Fine",
-    "Step {0} of {1}": "Passo {0} di {1}"
+    "Step {0} of {1}": "Passo {0} di {1}",
+    "Dictionaries": "Dizionari",
+    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit controlla ogni parola completata e mostra accanto al cursore come si scrive. Il vostro testo non cambia e nulla di ciò che digitate lascia questo computer.",
+    "Add a word to the dictionary": "Aggiungi una parola al dizionario",
+    "Press these keys while the hint is showing if the word is correct.": "Premete questi tasti mentre il suggerimento è visibile se la parola è corretta.",
+    "Download": "Scarica",
+    "Update": "Aggiorna",
+    "Source": "Fonte",
+    "My words, one per line": "Le mie parole, una per riga",
+    "Author: {0} · Licence: {1}": "Autore: {0} · Licenza: {1}",
+    "Not downloaded · {0} MB": "Non scaricato · {0} MB",
+    "Downloading…": "Download in corso…",
+    "Could not download the dictionary: {0}": "Impossibile scaricare il dizionario: {0}",
+    "{0}: not in the dictionary": "{0}: non è nel dizionario",
+    "{0}: add to the dictionary": "{0}: aggiungi al dizionario"
   }
 }

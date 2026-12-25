@@ -145,6 +145,20 @@
     "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Зелений значок: трансліт увімкнено. Синій: звичайне введення. Помаранчевий: програма у винятках. Сірий: вимкнено. Клацніть значок у треї, щоб відкрити налаштування; шпаргалка з усіма літерами — в Налаштування → Загальне.",
     "Open settings": "Відкрити налаштування",
     "Done": "Готово",
-    "Step {0} of {1}": "Крок {0} з {1}"
+    "Step {0} of {1}": "Крок {0} з {1}",
+    "Dictionaries": "Словники",
+    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit перевіряє кожне завершене слово й показує біля курсора, як воно пишеться. Сам текст не змінюється, і те, що ви друкуєте, нікуди не надсилається.",
+    "Add a word to the dictionary": "Додати слово до словника",
+    "Press these keys while the hint is showing if the word is correct.": "Натисніть ці клавіші, поки видно підказку, якщо слово написано правильно.",
+    "Download": "Завантажити",
+    "Update": "Оновити",
+    "Source": "Джерело",
+    "My words, one per line": "Мої слова, по одному в рядку",
+    "Author: {0} · Licence: {1}": "Автор: {0} · Ліцензія: {1}",
+    "Not downloaded · {0} MB": "Не завантажено · {0} МБ",
+    "Downloading…": "Завантаження…",
+    "Could not download the dictionary: {0}": "Не вдалося завантажити словник: {0}",
+    "{0}: not in the dictionary": "{0}: немає в словнику",
+    "{0}: add to the dictionary": "{0}: додати до словника"
   }
 }

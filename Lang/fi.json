@@ -145,6 +145,20 @@
     "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Vihreä: translitterointi on päällä. Sininen: tavallinen kirjoitus. Oranssi: tämä sovellus on ohitettu. Harmaa: pois päältä. Napsauta ilmoitusalueen kuvaketta avataksesi asetukset; lunttilappu kaikkine kirjaimineen on kohdassa Asetukset → Yleiset.",
     "Open settings": "Avaa asetukset",
     "Done": "Valmis",
-    "Step {0} of {1}": "Vaihe {0}/{1}"
+    "Step {0} of {1}": "Vaihe {0}/{1}",
+    "Dictionaries": "Sanastot",
+    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit tarkistaa jokaisen valmiin sanan ja näyttää kohdistimen vieressä, miten se kirjoitetaan. Tekstisi ei muutu, eikä mikään kirjoittamasi poistu tältä tietokoneelta.",
+    "Add a word to the dictionary": "Lisää sana sanastoon",
+    "Press these keys while the hint is showing if the word is correct.": "Paina näitä näppäimiä vihjeen näkyessä, jos sana on oikein.",
+    "Download": "Lataa",
+    "Update": "Päivitä",
+    "Source": "Lähde",
+    "My words, one per line": "Omat sanat, yksi riviä kohden",
+    "Author: {0} · Licence: {1}": "Tekijä: {0} · Lisenssi: {1}",
+    "Not downloaded · {0} MB": "Ei ladattu · {0} Mt",
+    "Downloading…": "Ladataan…",
+    "Could not download the dictionary: {0}": "Sanaston lataaminen epäonnistui: {0}",
+    "{0}: not in the dictionary": "{0}: ei sanastossa",
+    "{0}: add to the dictionary": "{0}: lisää sanastoon"
   }
 }

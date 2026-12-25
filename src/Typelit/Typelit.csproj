@@ -29,6 +29,9 @@
 		<Compile Remove="StoreApp.cs" />
 	</ItemGroup>
   <ItemGroup>
+    <PackageReference Include="WeCantSpell.Hunspell" Version="7.0.1" />
+    <EmbeddedResource Include="..\..\Dictionaries\catalog.json" LogicalName="catalog.json" />
+    <None Include="..\..\THIRD-PARTY.txt" Link="THIRD-PARTY.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="..\..\LICENSE.txt" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <EmbeddedResource Include="..\..\Icons\ico\*.ico" LogicalName="icons/%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\Icons\tray\**\*.png" LogicalName="tray/%(RecursiveDir)%(Filename)%(Extension)" />

@@ -145,6 +145,20 @@
     "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Баьццара: транслит латийна. Сийна: Ӏадатан язъяр. Оранжеви: хӀара программа исключенешкахь ю. Сира: дӀайайина. Настройкаш схьаелла треехь йолчу иконкина тӀе таӀайе; массо а элпаш долу шпаргалка Настройкаш → Юкъара чохь ю.",
     "Open settings": "Настройкаш схьаелла",
     "Done": "Кийча ю",
-    "Step {0} of {1}": "ТӀегӀа {0} {1}-х"
+    "Step {0} of {1}": "ТӀегӀа {0} {1}-х",
+    "Dictionaries": "Дошамаш",
+    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit-с хӀора яздина даьлла дош толлу, курсорна уллохь и нийса муха яздо гойту. Шун текст хийцалуш яц, аш яздийриг хӀокху компьютер чуьра арадолуш дац.",
+    "Add a word to the dictionary": "Дошаме дош тӀетоха",
+    "Press these keys while the hint is showing if the word is correct.": "Дош нийса яздина делахь, хьехам гуш болуш хӀара клавишаш таӀае.",
+    "Download": "Чуяккха",
+    "Update": "Карлаяккха",
+    "Source": "Хьост",
+    "My words, one per line": "Сан дешнаш, хӀора могӀарехь цхьацца",
+    "Author: {0} · Licence: {1}": "Автор: {0} · Лицензи: {1}",
+    "Not downloaded · {0} MB": "Чуяьккхина яц · {0} МБ",
+    "Downloading…": "Чуйоккху…",
+    "Could not download the dictionary: {0}": "Дошам чуяккха ца делира: {0}",
+    "{0}: not in the dictionary": "{0}: дошам чохь дац",
+    "{0}: add to the dictionary": "{0}: дошаме тӀетоха"
   }
 }

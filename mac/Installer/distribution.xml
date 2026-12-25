@@ -13,6 +13,8 @@
 	<choices-outline>
 		<line choice="app"/>
 		<line choice="russian"/>
+		<line choice="ingush"/>
+		<line choice="chechen"/>
 		<line choice="chechen-ingush"/>
 		<line choice="armenian"/>
 		<line choice="belarusian"/>
@@ -28,6 +30,12 @@
 	</choice>
 	<choice id="russian" title="Русский" start_selected="true">
 		<pkg-ref id="com.ibragims.pkg.Typelit.russian"/>
+	</choice>
+	<choice id="ingush" title="ГӀалгӀай" start_selected="false">
+		<pkg-ref id="com.ibragims.pkg.Typelit.ingush"/>
+	</choice>
+	<choice id="chechen" title="Нохчийн" start_selected="false">
+		<pkg-ref id="com.ibragims.pkg.Typelit.chechen"/>
 	</choice>
 	<choice id="chechen-ingush" title="ГӀалгӀай / Нохчийн" start_selected="false">
 		<pkg-ref id="com.ibragims.pkg.Typelit.chechen-ingush"/>
@@ -58,6 +66,8 @@
 	</choice>
 	<pkg-ref id="com.ibragims.pkg.Typelit">Typelit.pkg</pkg-ref>
 	<pkg-ref id="com.ibragims.pkg.Typelit.russian">russian.pkg</pkg-ref>
+	<pkg-ref id="com.ibragims.pkg.Typelit.ingush">ingush.pkg</pkg-ref>
+	<pkg-ref id="com.ibragims.pkg.Typelit.chechen">chechen.pkg</pkg-ref>
 	<pkg-ref id="com.ibragims.pkg.Typelit.chechen-ingush">chechen-ingush.pkg</pkg-ref>
 	<pkg-ref id="com.ibragims.pkg.Typelit.armenian">armenian.pkg</pkg-ref>
 	<pkg-ref id="com.ibragims.pkg.Typelit.belarusian">belarusian.pkg</pkg-ref>

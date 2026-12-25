@@ -15,8 +15,8 @@ sealed class SettingsForm : Form
 
 	readonly StatusCard _statusCard;
 	readonly Action _exit;
-	readonly UiButton[] _nav = new UiButton[4];
-	readonly Stack[] _pages = new Stack[4];
+	readonly UiButton[] _nav = new UiButton[5];
+	readonly Stack[] _pages = new Stack[5];
 
 	readonly Card _layoutsCard = new();
 	readonly Card _quickCard = new();
@@ -76,16 +76,17 @@ sealed class SettingsForm : Form
 		_pages[1] = BuildRulesPage();
 		_pages[2] = BuildExclusionsPage();
 		_pages[3] = BuildGeneralPage();
+		_pages[4] = BuildDictionariesPage();
 
 		var content = new Panel { Dock = DockStyle.Fill, BackColor = Ui.Window };
 		foreach(var p in _pages){ p.Dock = DockStyle.Fill; p.Visible = false; p.Padding = new Padding(Ui.S(24), Ui.S(16), Ui.S(24), Ui.S(20)); content.Controls.Add(p); }
-		_pages[0].AutoScroll = _pages[2].AutoScroll = _pages[3].AutoScroll = true;
+		_pages[0].AutoScroll = _pages[2].AutoScroll = _pages[3].AutoScroll = _pages[4].AutoScroll = true;
 
 		Controls.Add(content);
 		Controls.Add(BuildSideBar());
 		content.BringToFront();
 
-		ShowPage(Math.Clamp(tab, 0, 3));
+		ShowPage(Math.Clamp(tab, 0, _pages.Length - 1));
 		_statusTimer.Tick +=(_, _) => _statusCard.Sync();
 		_statusTimer.Start();
 		_saveTimer.Tick +=(_, _) => { _saveTimer.Stop(); SaveLanguage(); };
@@ -118,9 +119,9 @@ sealed class SettingsForm : Form
 	Control BuildSideBar(){
 		var side = new Panel { Dock = DockStyle.Left, Width = Ui.S(244), BackColor = Ui.Side, Padding = new Padding(Ui.S(12), Ui.S(12), Ui.S(12), Ui.S(16)) };
 		var stack = new Stack { Gap = Ui.S(4), Dock = DockStyle.Fill };
-		string[] names = { L.T("Layouts"), L.T("Languages and rules"), L.T("Exclusions"), L.T("General") };
-		Ui.IconPainter[] icons = { Ui.IconKeyboard, Ui.IconLetters, Ui.IconBlock, Ui.IconSliders };
-		foreach(int i in new[] { 3, 0, 1, 2 }){
+		string[] names = { L.T("Layouts"), L.T("Languages and rules"), L.T("Exclusions"), L.T("General"), L.T("Dictionaries") };
+		Ui.IconPainter[] icons = { Ui.IconKeyboard, Ui.IconLetters, Ui.IconBlock, Ui.IconSliders, Ui.IconBook };
+		foreach(int i in new[] { 3, 0, 1, 4, 2 }){
 			int page = i;
 			_nav[i] = new UiButton(names[i], ButtonKind.Nav, icons[i]);
 			_nav[i].Click +=(_, _) => ShowPage(page);
@@ -154,7 +155,7 @@ sealed class SettingsForm : Form
 	/// <param name="i">Index of the page.</param>
 	void ShowPage(int i){
 		CurrentPage = i;
-		for(int p = 0; p < 4; p++){
+		for(int p = 0; p < _pages.Length; p++){
 			_pages[p].Visible = p == i;
 			_nav[p].Selected = p == i;
 		}
@@ -204,6 +205,7 @@ sealed class SettingsForm : Form
 				if(!_s.Learned.TryGetValue(file, out var mine)) _s.Learned[file] = mine = new List<string>();
 				mine.AddRange(words.Where(w => !mine.Contains(w, StringComparer.OrdinalIgnoreCase)));
 			}
+			_s.OwnWords = AppSettings.CopyWords(_core.Settings.OwnWords);
 			_s.LastUpdateCheck = _core.Settings.LastUpdateCheck;
 			_s.Save();
 			_core.ApplySettings(_s.Clone());
@@ -774,6 +776,140 @@ sealed class SettingsForm : Form
 			}
 		}
 		return result.OrderBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase).Select(kv =>(kv.Key, kv.Value)).ToList();
+	}
+
+	/// <summary>
+	/// Creates the page where spelling dictionaries are downloaded and turned on.
+	/// </summary>
+	/// <returns>The page.</returns>
+	Stack BuildDictionariesPage(){
+		var page = new Stack();
+		page.Controls.Add(Header(L.T("Dictionaries"), L.T("Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.")));
+		foreach(var info in Dictionaries.Known) page.Controls.Add(BuildDictionary(info));
+		var keys = new Card();
+		var box = new HotkeyBox { Value = Hotkey.Parse(_s.AddWordHotkey), AccessibleName = L.T("Add a word to the dictionary") };
+		box.ValueChanged +=() => { _s.AddWordHotkey = box.Value.ToString(); Commit(); };
+		keys.Controls.Add(new ItemRow(L.T("Add a word to the dictionary"), L.T("Press these keys while the hint is showing if the word is correct."), box));
+		page.Controls.Add(keys);
+		return page;
+	}
+
+	/// <summary>
+	/// Creates the card of a dictionary with its switch, its buttons and the user's own words.
+	/// </summary>
+	/// <param name="info">Dictionary to show.</param>
+	/// <returns>The card.</returns>
+	Card BuildDictionary(DictionaryInfo info){
+		var card = new Card();
+		var toggle = new ToggleSwitch { AccessibleName = info.Name };
+		var row = new ItemRow(info.Name, "", toggle) { TileText = info.Code, TileBack = Ui.AccentSoft, TileFore = Ui.Accent };
+		var download = new UiButton(L.T("Download"), ButtonKind.Primary);
+		var update = new UiButton(L.T("Update"), ButtonKind.Secondary);
+		var delete = new UiButton(L.T("Delete"), ButtonKind.Ghost);
+		var source = new UiButton(L.T("Source"), ButtonKind.Link);
+		var buttons = new Row();
+		buttons.Controls.AddRange(new Control[] { download, update, delete, source });
+		var own = new TextBox { Multiline = true, AcceptsReturn = true, ScrollBars = ScrollBars.Vertical, Height = Ui.S(84), AccessibleName = L.T("My words, one per line") };
+		var body = new Stack { AutoHeight = true, Gap = Ui.S(8), Padding = new Padding(Ui.S(16), 0, Ui.S(16), Ui.S(16)) };
+		body.Controls.Add(Hint(L.F("Author: {0} · Licence: {1}", info.Author, info.License)));
+		body.Controls.Add(buttons);
+		body.Controls.Add(Hint(L.T("My words, one per line")));
+		body.Controls.Add(own);
+		card.Controls.Add(row);
+		card.Controls.Add(body);
+		bool showing = false;
+
+		/// <summary>
+		/// Brings the row and the buttons up to date with the file on this computer.
+		/// </summary>
+		void ShowState(){
+			var version = Dictionaries.InstalledVersion(info.Id);
+			showing = true;
+			toggle.Enabled = version != null;
+			toggle.Checked = version != null && _s.SpellCheck.Contains(info.Id);
+			showing = false;
+			download.Visible = version == null;
+			update.Visible = delete.Visible = version != null;
+			ShowStatus((version == null) ? L.F("Not downloaded · {0} MB",(info.Size / 1048576.0).ToString("0.0")) : L.F("Version {0}", version));
+		}
+
+		/// <summary>
+		/// Shows a text under the name of the dictionary.
+		/// </summary>
+		/// <param name="text">Text to show.</param>
+		void ShowStatus(string text){
+			row.Subtitle = text;
+			row.PerformLayout();
+			row.Invalidate();
+		}
+
+		/// <summary>
+		/// Turns the dictionary on or off in the settings.
+		/// </summary>
+		/// <param name="on">Whether words are checked with it.</param>
+		void Use(bool on){
+			_s.SpellCheck.Remove(info.Id);
+			if(on) _s.SpellCheck.Add(info.Id);
+			Commit();
+		}
+
+		/// <summary>
+		/// Downloads the published version. A dictionary that was not there before is turned on.
+		/// </summary>
+		async void Fetch(){
+			bool first = Dictionaries.InstalledVersion(info.Id) == null;
+			buttons.Enabled = false;
+			ShowStatus(L.T("Downloading…"));
+			try
+			{
+				bool changed = await Dictionaries.UpdateAsync(info.Id);
+				if(IsDisposed) return;
+				if(first) Use(true);
+				else if(!changed) MessageBox.Show(this, L.F("You have the latest version ({0}).", Dictionaries.InstalledVersion(info.Id)!), "Typelit");
+			}
+			catch(Exception ex){
+				Log.Error("dictionary " + info.Id, ex);
+				if(IsDisposed) return;
+				MessageBox.Show(this, L.F("Could not download the dictionary: {0}", ex.Message), "Typelit");
+			}
+			buttons.Enabled = true;
+			ShowState();
+		}
+
+		/// <summary>
+		/// Shows the stored own words, unless the user is changing them.
+		/// </summary>
+		void ShowWords(){
+			if(own.Modified) return;
+			own.Text =(_core.Settings.OwnWords.TryGetValue(info.Id, out var words)) ? string.Join("\r\n", words) : "";
+		}
+
+		/// <summary>
+		/// Stores the own words when the user has changed them.
+		/// </summary>
+		void SaveWords(){
+			if(!own.Modified) return;
+			_core.Settings.OwnWords[info.Id] = own.Lines.Select(w => w.Trim()).Where(w => w.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+			own.Modified = false;
+			Commit();
+		}
+
+		toggle.CheckedChanged +=(_, _) => { if(!showing) Use(toggle.Checked); };
+		download.Click +=(_, _) => Fetch();
+		update.Click +=(_, _) => Fetch();
+		delete.Click +=(_, _) =>
+		{
+			try { Dictionaries.Delete(info.Id); Use(false); }
+			catch(Exception ex) when(ex is IOException or UnauthorizedAccessException){ Log.Error("dictionary " + info.Id, ex); MessageBox.Show(this, ex.Message, "Typelit"); }
+			ShowState();
+		};
+		source.Click +=(_, _) => OpenUri(info.Source);
+		own.VisibleChanged +=(_, _) => ShowWords();
+		own.Enter +=(_, _) => ShowWords();
+		own.Leave +=(_, _) => SaveWords();
+		FormClosing +=(_, _) => SaveWords();
+		ShowState();
+		return card;
 	}
 
 	/// <summary>

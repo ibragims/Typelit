@@ -145,6 +145,20 @@
     "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Ногоон: галиглал асаалттай. Цэнхэр: энгийн бичих. Улбар шар: энэ програм хасагдсан. Саарал: унтраалттай. Тохиргоог нээхийн тулд мэдэгдлийн хэсэг дэх дүрс дээр дарна уу; бүх үсэг бүхий сануулга хуудас Тохиргоо → Ерөнхий хэсэгт байна.",
     "Open settings": "Тохиргоо нээх",
     "Done": "Болсон",
-    "Step {0} of {1}": "{1}-ийн {0}-р алхам"
+    "Step {0} of {1}": "{1}-ийн {0}-р алхам",
+    "Dictionaries": "Толь бичгүүд",
+    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit бичиж дууссан үг бүрийг шалгаж, зөв бичлэгийг нь курсорын хажууд харуулна. Таны бичвэр өөрчлөгдөхгүй бөгөөд бичсэн зүйл тань энэ компьютерээс гарахгүй.",
+    "Add a word to the dictionary": "Толь бичигт үг нэмэх",
+    "Press these keys while the hint is showing if the word is correct.": "Үг зөв бол зөвлөмж харагдаж байх үед эдгээр товчийг дарна уу.",
+    "Download": "Татах",
+    "Update": "Шинэчлэх",
+    "Source": "Эх сурвалж",
+    "My words, one per line": "Миний үгс, мөр бүрд нэг үг",
+    "Author: {0} · Licence: {1}": "Зохиогч: {0} · Лиценз: {1}",
+    "Not downloaded · {0} MB": "Татаагүй · {0} МБ",
+    "Downloading…": "Татаж байна…",
+    "Could not download the dictionary: {0}": "Толь бичгийг татаж чадсангүй: {0}",
+    "{0}: not in the dictionary": "{0}: толь бичигт алга",
+    "{0}: add to the dictionary": "{0}: толь бичигт нэмэх"
   }
 }

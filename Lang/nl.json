@@ -145,6 +145,20 @@
     "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Groen: transliteratie staat aan. Blauw: normaal typen. Oranje: deze app is uitgesloten. Grijs: uitgeschakeld. Klik op het pictogram in het systeemvak om de instellingen te openen; het spiekbriefje met alle letters staat in Instellingen → Algemeen.",
     "Open settings": "Instellingen openen",
     "Done": "Klaar",
-    "Step {0} of {1}": "Stap {0} van {1}"
+    "Step {0} of {1}": "Stap {0} van {1}",
+    "Dictionaries": "Woordenboeken",
+    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit controleert elk woord dat u afmaakt en toont naast de cursor hoe het wordt geschreven. Uw tekst verandert niet en niets van wat u typt verlaat deze computer.",
+    "Add a word to the dictionary": "Woord toevoegen aan het woordenboek",
+    "Press these keys while the hint is showing if the word is correct.": "Druk op deze toetsen zolang de hint zichtbaar is als het woord klopt.",
+    "Download": "Downloaden",
+    "Update": "Bijwerken",
+    "Source": "Bron",
+    "My words, one per line": "Mijn woorden, één per regel",
+    "Author: {0} · Licence: {1}": "Auteur: {0} · Licentie: {1}",
+    "Not downloaded · {0} MB": "Niet gedownload · {0} MB",
+    "Downloading…": "Downloaden…",
+    "Could not download the dictionary: {0}": "Het woordenboek kon niet worden gedownload: {0}",
+    "{0}: not in the dictionary": "{0}: niet in het woordenboek",
+    "{0}: add to the dictionary": "{0}: toevoegen aan het woordenboek"
   }
 }

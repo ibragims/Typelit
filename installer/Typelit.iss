@@ -219,6 +219,7 @@ Source: "..\publish\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\Layouts\*.lzu"; DestDir: "{app}\Layouts"; Flags: ignoreversion
 Source: "..\Lang\*.json"; DestDir: "{app}\Lang"; Flags: ignoreversion
 Source: "..\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\THIRD-PARTY.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExe}"

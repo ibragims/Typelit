@@ -1,0 +1,160 @@
+Third-party parts of Typelit
+============================
+
+These parts belong to their authors and keep their own licences. The Typelit
+licence in LICENSE.txt does not apply to them.
+
+
+1. WeCantSpell.Hunspell 7.0.1
+   https://github.com/aarondandy/WeCantSpell.Hunspell
+
+Typelit uses this library unchanged, under the Mozilla Public License 1.1.
+Its source code is available at the address above.
+
+Note that this license is inherited from the original Hunspell project
+as this is derived from that work. Original license:
+
+Version: MPL 1.1/GPL 2.0/LGPL 2.1
+
+The contents of this file are subject to the Mozilla Public License Version
+1.1 (the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+http://www.mozilla.org/MPL/
+
+Software distributed under the License is distributed on an "AS IS" basis,
+WITHOUT WARRANTY OF ANY KIND, either express or implied. See the License
+for the specific language governing rights and limitations under the
+License.
+
+The Original Code is Hunspell, based on MySpell.
+
+The Initial Developers of the Original Code are
+Kevin Hendricks (MySpell) and Németh László (Hunspell).
+Portions created by the Initial Developers are Copyright (C) 2002-2005
+the Initial Developers. All Rights Reserved.
+
+Contributor(s):
+David Einstein 
+Davide Prina
+Giuseppe Modugno 
+Gianluca Turconi
+Simon Brouwer
+Noll János
+Bíró Árpád
+Goldman Eleonóra
+Sarlós Tamás
+Bencsáth Boldizsár
+Halácsy Péter
+Dvornik László
+Gefferth András
+Nagy Viktor
+Varga Dániel
+Chris Halls
+Rene Engelhard
+Bram Moolenaar
+Dafydd Jones
+Harri Pitkänen
+
+Alternatively, the contents of this file may be used under the terms of
+either the GNU General Public License Version 2 or later (the "GPL"), or
+the GNU Lesser General Public License Version 2.1 or later (the "LGPL"),
+in which case the provisions of the GPL or the LGPL are applicable instead
+of those above. If you wish to allow use of your version of this file only
+under the terms of either the GPL or the LGPL, and not to allow others to
+use your version of this file under the terms of the MPL, indicate your
+decision by deleting the provisions above and replace them with the notice
+and other provisions required by the GPL or the LGPL. If you do not delete
+the provisions above, a recipient may use your version of this file under
+the terms of any one of the MPL, the GPL or the LGPL.
+
+2. Russian spelling dictionary (downloaded only when you ask for it)
+   https://github.com/LibreOffice/dictionaries/tree/master/ru_RU
+
+The dictionary is distributed unchanged; only its files were renamed. Its licence is also in the file
+LICENSE.txt inside ru.zip.
+
+* Copyright (c) 1997-2008, Alexander I. Lebedev
+
+Modifications:
+------------------------------------------------------------------
+2012-08-24: Laszlo Nemeth (nemeth at numbertext org)
+* ru_RU.aff: add TRY line for better suggestions
+  (fix fdo#35001, reported by sasha.libreoffice at gmail)
+
+Copyright:
+------------------------------------------------------------------
+* Copyright (c) 1997-2008, Alexander I. Lebedev
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+* Redistributions of source code must retain the above copyright
+  notice, this list of conditions and the following disclaimer.
+* Redistributions in binary form must reproduce the above copyright
+  notice, this list of conditions and the following disclaimer in the
+  documentation and/or other materials provided with the distribution.
+* Modified versions must be clearly marked as such.
+* The name of Alexander I. Lebedev may not be used to endorse or promote
+  products derived from this software without specific prior written
+  permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+
+3. Ingush word list (downloaded only when you ask for it)
+
+This text is also in the file LICENSE.txt inside inh.zip.
+
+Licence: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The list was put together from these sources. Only single words were taken;
+they were brought to one spelling of the palochka, cleaned, sorted and merged.
+
+1. PaydaDosh Ingush frequency dictionary, version 2026.11, https://paydadosh.ru
+   https://github.com/paydadosh/ingush-frequency
+   (c) 2026 PaydaDosh, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+2. Ingush-Russian Digital Dictionary Project by ganizhevAmirkhan
+   https://github.com/ganizhevAmirkhan/ingush-language
+   MIT License, as stated in the project's README.
+
+3. Ingush Wikipedia, https://inh.wikipedia.org
+   Contributors to Wikipedia, CC BY-SA 4.0.
+
+The list is provided as is, without warranties of any kind. The authors of the
+sources do not endorse Typelit.
+
+
+4. Chechen word list (downloaded only when you ask for it)
+
+This text is also in the file LICENSE.txt inside ce.zip.
+
+Licence: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The list was put together from these sources. Only single words were taken;
+they were brought to one spelling of the palochka, cleaned, sorted and merged.
+
+1. nmd-ce-ru-171k-v0, Chechen-Russian parallel corpus by NM-development
+   https://huggingface.co/datasets/NM-development/nmd-ce-ru-171k-v0
+   MIT License, as stated by its publisher. Described in "The first open machine
+   translation system for the Chechen language", https://arxiv.org/abs/2507.12672
+
+2. Chechen Wikipedia, https://ce.wikipedia.org
+   Contributors to Wikipedia, CC BY-SA 4.0.
+
+The list is provided as is, without warranties of any kind. The authors of the
+sources do not endorse Typelit.

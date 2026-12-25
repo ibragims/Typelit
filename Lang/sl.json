@@ -145,6 +145,20 @@
     "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Zelena: prečrkovanje je vklopljeno. Modra: običajno tipkanje. Oranžna: ta aplikacija je izključena. Siva: izklopljeno. Kliknite ikono v območju za obvestila za odpiranje nastavitev; plonkec z vsemi črkami je v Nastavitve → Splošno.",
     "Open settings": "Odpri nastavitve",
     "Done": "Končano",
-    "Step {0} of {1}": "Korak {0} od {1}"
+    "Step {0} of {1}": "Korak {0} od {1}",
+    "Dictionaries": "Slovarji",
+    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit preveri vsako dokončano besedo in ob kazalcu pokaže, kako se piše. Vaše besedilo se ne spremeni in nič, kar vtipkate, ne zapusti tega računalnika.",
+    "Add a word to the dictionary": "Dodaj besedo v slovar",
+    "Press these keys while the hint is showing if the word is correct.": "Pritisnite ti tipki, ko je namig prikazan, če je beseda pravilna.",
+    "Download": "Prenesi",
+    "Update": "Posodobi",
+    "Source": "Vir",
+    "My words, one per line": "Moje besede, po ena v vrstici",
+    "Author: {0} · Licence: {1}": "Avtor: {0} · Licenca: {1}",
+    "Not downloaded · {0} MB": "Ni prenesen · {0} MB",
+    "Downloading…": "Prenašanje…",
+    "Could not download the dictionary: {0}": "Slovarja ni bilo mogoče prenesti: {0}",
+    "{0}: not in the dictionary": "{0}: ni v slovarju",
+    "{0}: add to the dictionary": "{0}: dodaj v slovar"
   }
 }

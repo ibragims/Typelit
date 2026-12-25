@@ -48,6 +48,41 @@ void Check(string name, string actual, string expected){
 	Console.WriteLine($"FAIL {name}: expected \"{expected}\", got \"{actual}\"");
 }
 
+/// <summary>
+/// Types keys as the program does and returns the words that would be checked.
+/// </summary>
+/// <param name="keys">Keys to press in Russian: Escape and Backspace are control characters, \r moves the caret and \a is a digit of the numeric keypad.</param>
+/// <returns>The finished words, separated by commas.</returns>
+string Finished(string keys){
+	var engine = new TypingEngine();
+	engine.SetLayout(ru);
+	var tracker = new WordTracker();
+	var words = new List<string>();
+	foreach(var k in keys){
+		if(k is '\b' or '\r' or '\a') engine.Reset();
+		if(k == '\b'){ tracker.Backspace(); continue; }
+		if(k == '\r'){ tracker.Clear(); continue; }
+		if(k == '\a'){ tracker.SkipWord(); continue; }
+		var a =(k == '\x1b') ? engine.OnEscape() : engine.OnChar(k, false);
+		if(k == '\x1b' && !a.Swallow){ tracker.Clear(); continue; }
+		if(tracker.Type(a.Backspaces,(a.Swallow) ? a.Text : k.ToString()) is { } word) words.Add(word);
+	}
+	return string.Join(",", words);
+}
+
+Check("слова: пробел и знаки", Finished("privet, kak dela? "), "привет,как,дела");
+Check("слова: сочетания букв", Finished("shhuka zhuk "), "щука,жук");
+Check("слова: Escape внутри слова", Finished("s" + "h" + "\x1b" + "ema "), "схема");
+Check("слова: дефис", Finished("kto-to - "), "кто-то");
+Check("слова: Backspace в слове", Finished("domm\b "), "дом");
+Check("слова: Backspace возвращает к слову", Finished("dom \bik "), "дом,домик");
+Check("слова: начало слова неизвестно", Finished("\bom dom "), "дом");
+Check("слова: курсор переставлен", Finished("do\rkot "), "кот");
+Check("слова: цифры цифрового блока", Finished("\aom dom "), "дом");
+Check("слова: цифры, одна буква и сокращения", Finished("dom2 i SSSR "), "");
+Check("слова: адрес почты", Finished("ivan@mail.ru "), "ру");
+Check("слова: очень длинное", Finished(new string('a', 150) + " dom "), "дом");
+
 Check("простое слово", Type(ru, "privet"), "привет");
 Check("ж ш ч щ", Type(ru, "zhushchsx"), "жушчщ");
 Check("заглавные", Type(ru, "Privet, Mir!"), "Привет, Мир!");
@@ -109,6 +144,12 @@ Check("чеченский кӀ хӀ тӀ чӀ кх", Type(ce, "kqant hqusam tqa 
 Check("чеченский кх через k h", Type(ce, "kho"), "кхо");
 Check("чеченский заглавная КӀ", Type(ce, "Kqant"), "КӀант");
 Check("ингушский/чеченский: название", ce.Name, "ГӀалгӀай / Нохчийн");
+foreach(var(file, name, code) in new[] { ("ingush.lzu", "ГӀалгӀай", "INH"), ("chechen.lzu", "Нохчийн", "CE") }){
+	var separate = Layout.Load(Path.Combine(layoutsDir, file));
+	Check(file + ": название и код", separate.Name + " " + separate.Code, name + " " + code);
+	Check(file + ": набор", Type(separate, "Noxchijn Gqalgqaj k1ant"), "Нохчийн ГӀалгӀай кӀант");
+	Check(file + ": правила как в общем языке", string.Join(" ", separate.Rules.Select(r => r.Keyboard + r.Source + "=" + r.Result + "|" + r.EscapeResult)), string.Join(" ", ce.Rules.Select(r => r.Keyboard + r.Source + "=" + r.Result + "|" + r.EscapeResult)));
+}
 Check("палочка на 1", Type(ce, "k1ant g1alg1aj"), "кӀант гӀалгӀай");
 Check("палочка на & (AZERTY)", Type(ce.ForKeyboard("AZERTY"), "k&ant"), "кӀант");
 Check("палочка при Caps Lock: одна и та же", Type(ce, "K1ANT KQANT", caps: true), "КӀАНТ КӀАНТ");
@@ -309,7 +350,12 @@ File.Delete(Path.Combine(AppSettings.LayoutsDir, "serbian.lzu"));
 BundledLanguages.Prepare(layoutsDir);
 Check("доставка: старый греческий заменён",(File.ReadAllText(greekFile) == greekText) ? "да" : "нет", "да");
 Check("доставка: старый болгарский заменён",(File.ReadAllText(bulgarianFile) == bulgarianText) ? "да" : "нет", "да");
-Check("доставка: недостающий язык добавлен", Directory.GetFiles(AppSettings.LayoutsDir).Length.ToString(), Directory.GetFiles(layoutsDir, "*.lzu").Length.ToString());
+Check("доставка: недостающий язык добавлен",(File.Exists(Path.Combine(AppSettings.LayoutsDir, "serbian.lzu"))) ? "да" : "нет", "да");
+var sharedFile = Path.Combine(AppSettings.LayoutsDir, "chechen-ingush.lzu");
+Check("доставка: общий язык остаётся у тех, у кого он есть",(File.Exists(sharedFile)) ? "да" : "нет", "да");
+File.Delete(sharedFile);
+BundledLanguages.Prepare(layoutsDir);
+Check("доставка: новым пользователям общий язык не добавляется", string.Join(",", Directory.GetFiles(layoutsDir, "*.lzu").Select(Path.GetFileName).Where(f => !File.Exists(Path.Combine(AppSettings.LayoutsDir, f!)))), "chechen-ingush.lzu");
 File.WriteAllText(greekFile, oldGreek + "j = ξ\r\n");
 BundledLanguages.Prepare(layoutsDir);
 Check("доставка: свои правки не тронуты", File.ReadAllText(greekFile), oldGreek + "j = ξ\r\n");
@@ -323,6 +369,70 @@ Check("имя программы", single.ProcessName(1, ownId), ownName);
 typeof(Core).GetField("_named", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.SetValue(single,((IntPtr)1, ownId, "closed"));
 Check("имя программы: то же окно не читается заново", single.ProcessName(1, ownId), "closed");
 Check("имя программы: новое окно с тем же номером процесса", single.ProcessName(2, ownId), ownName);
+
+var published = Path.Combine(layoutsDir, "..", "Dictionaries");
+var downloads = Path.Combine(dataDir, "published");
+Directory.CreateDirectory(downloads);
+foreach(var f in Directory.GetFiles(published)) File.Copy(f, Path.Combine(downloads, Path.GetFileName(f)));
+Environment.SetEnvironmentVariable("TYPELIT_DICTIONARIES", downloads);
+
+/// <summary>
+/// Downloads the Russian dictionary from the test folder.
+/// </summary>
+/// <returns>Whether a version was downloaded, or the name of the error.</returns>
+string Fetch(){
+	try { return Dictionaries.UpdateAsync("ru").GetAwaiter().GetResult().ToString(); }
+	catch(Exception ex){ return ex.GetType().Name; }
+}
+var russian = Dictionaries.Known.Single(d => d.Id == "ru");
+Check("словари: язык есть в программе",(File.Exists(Path.Combine(layoutsDir, russian.Layout))) ? "да" : "нет", "да");
+Check("словари: размер в списке", russian.Size.ToString(), new FileInfo(Path.Combine(published, russian.File)).Length.ToString());
+Check("словари: сначала не скачан", Dictionaries.InstalledVersion("ru") ?? "нет", "нет");
+Check("словари: скачивание", Fetch(), "True");
+Check("словари: версия", Dictionaries.InstalledVersion("ru") ?? "нет", russian.Version);
+Check("словари: повторно не скачивается", Fetch(), "False");
+var checker = SpellChecker.Load(Dictionaries.PathOf("ru"), false);
+Check("проверка: верные слова", string.Join(",", new[] { "привет", "Москва", "ёлка", "елка", "кто-то", "сделаем" }.Where(w => !checker.Knows(w))), "");
+Check("проверка: ошибки", string.Join(",", new[] { "привед", "карова", "сабака", "зделать", "росия" }.Where(checker.Knows)), "");
+foreach(var(wrong, right) in new[] { ("карова", "корова"), ("Сабака", "Собака"), ("зделать", "сделать"), ("росия", "Россия"), ("москва", "Москва"), ("програма", "программа") })
+	Check("подсказка: " + wrong, checker.Suggest(wrong, 3).FirstOrDefault() ?? "", right);
+Check("подсказка: не больше трёх",(checker.Suggest("кот", 3).Count <= 3) ? "да" : "нет", "да");
+foreach(var info in Dictionaries.Known){
+	var file = Path.Combine(published, info.File);
+	Check($"словари: {info.Id}: язык, размер и сумма", File.Exists(Path.Combine(layoutsDir, info.Layout)) + " " + new FileInfo(file).Length + " " + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(file))).ToLowerInvariant(), "True " + info.Size + " " + info.Sha256);
+	Check($"словари: {info.Id}: код как у языка", Layout.Load(Path.Combine(layoutsDir, info.Layout)).Code, info.Code);
+	Check($"словари: {info.Id}: скачивание и версия", Dictionaries.UpdateAsync(info.Id).GetAwaiter().GetResult() + " " + Dictionaries.InstalledVersion(info.Id),(info.Id != "ru") + " " + info.Version);
+}
+Check("словари: у каждого свой язык", string.Join(" ", Dictionaries.Known.Select(d => d.Id + "=" + d.Layout + "=" + d.Partial)), "ru=russian.lzu=False inh=ingush.lzu=True ce=chechen.lzu=True");
+foreach(var(id, right, pairs) in new[] {
+	("inh", "гӀалгӀай ГӀалгӀай дошлорг кердадаккха хӀана мотт", new[] { ("галгай", "гӀалгӀай"), ("Гӏалгай", "ГӀалгӀай"), ("дошлорк", "дошлорг"), ("мот", "мотт") }),
+	("ce", "нохчийн Нохчийн дешнаш кӀант хӀинца хьуна", new[] { ("кант", "кӀант"), ("хинца", "хӀинца"), ("дешнашь", "дешнаш"), ("нохчин", "нохчийн") }) }){
+	var wordList = SpellChecker.Load(Dictionaries.PathOf(id), true);
+	Check($"проверка {id}: верные слова", string.Join(",", right.Split(' ').Where(w => !wordList.Knows(w))), "");
+	foreach(var(wrong, expected) in pairs) Check($"подсказка {id}: {wrong}",(wordList.Knows(wrong)) ? "верное" :(wordList.Suggest(wrong, 3).Contains(expected)) ? expected : string.Join(",", wordList.Suggest(wrong, 3)), expected);
+	Check($"подсказка {id}: непохожее слово", string.Join(",", wordList.Suggest("щыщэщыщ", 3)), "");
+}
+var catalogFile = Path.Combine(downloads, "catalog.json");
+var catalogText = File.ReadAllText(catalogFile);
+File.WriteAllText(catalogFile, catalogText.Replace(russian.Version, "2099.1.1"));
+Check("словари: обновление", Fetch(), "True");
+File.WriteAllBytes(Path.Combine(downloads, russian.File), new byte[] { 1, 2, 3 });
+Check("словари: повреждённый файл не принимается", Fetch(), "InvalidDataException");
+Check("словари: прежний файл остаётся", Dictionaries.InstalledVersion("ru") ?? "нет", russian.Version);
+File.WriteAllText(catalogFile, catalogText.Replace(russian.Version, "2099.1.1").Replace(russian.File, "../ru.zip"));
+Check("словари: путь в имени файла не принимается", Fetch(), "InvalidDataException");
+File.WriteAllText(catalogFile, "[]");
+Check("словари: словаря нет в списке", Fetch(), "InvalidDataException");
+Dictionaries.Delete("ru");
+Check("словари: удаление", Dictionaries.InstalledVersion("ru") ?? "нет", "нет");
+Environment.SetEnvironmentVariable("TYPELIT_DICTIONARIES", null);
+var own = new AppSettings { SpellCheck = new() { "ru" }, OwnWords = new() { ["ru"] = new() { "ютуб" } } };
+var ownCopy = own.Clone();
+ownCopy.OwnWords["ru"].Add("лайк");
+Check("настройки: свои слова копируются отдельно", string.Join(",", own.OwnWords["ru"]) + " " + string.Join(",", ownCopy.SpellCheck), "ютуб ru");
+var empty = new AppSettings { SpellCheck = null!, OwnWords = null!, AddWordHotkey = null! };
+empty.Normalize();
+Check("настройки: пропущенные значения словарей", empty.SpellCheck.Count + " " + empty.OwnWords.Count + " " + empty.AddWordHotkey, "0 0 Ctrl+Alt+D");
 Directory.Delete(dataDir, true);
 
 var programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);

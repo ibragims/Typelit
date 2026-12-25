@@ -1,6 +1,6 @@
 # Typelit для macOS
 
-Typelit на Mac работает как **метод ввода**: в меню раскладок появляются «Typelit — Русский», «Typelit — ГӀалгӀай / Нохчийн» и другие языки. Выбираешь такой язык и печатаешь латиницей в любой программе, а получаются кириллица, грузинские, армянские или греческие буквы. Используются те же файлы языков `.lzu` и те же правила, что в Windows-версии.
+Typelit на Mac работает как **метод ввода**: в меню раскладок появляются «Typelit — Русский», «Typelit — ГӀалгӀай», «Typelit — Нохчийн» и другие языки. Выбираешь такой язык и печатаешь латиницей в любой программе, а получаются кириллица, грузинские, армянские или греческие буквы. Используются те же файлы языков `.lzu` и те же правила, что в Windows-версии.
 
 - macOS 11 Big Sur и новее, Apple Silicon (M1–M4) и Intel.
 - Разрешения «Универсальный доступ» и права администратора не нужны.
@@ -38,10 +38,10 @@ bash mac/build.sh
 Установка собранной программы без установщика, в `~/Library/Input Methods`, и включение языков (по умолчанию включается русский):
 
 ```bash
-bash mac/install.sh russian chechen-ingush
+bash mac/install.sh russian ingush chechen
 ```
 
-Имена языков: `russian`, `ukrainian`, `belarusian`, `bulgarian`, `serbian`, `kazakh`, `chechen-ingush`, `georgian`, `armenian`, `greek` или `all`.
+Имена языков: `russian`, `ukrainian`, `belarusian`, `bulgarian`, `serbian`, `kazakh`, `ingush`, `chechen`, `chechen-ingush` (прежний общий язык), `georgian`, `armenian`, `greek` или `all`.
 
 Удаление:
 

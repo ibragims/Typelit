@@ -12,11 +12,14 @@ public sealed class AppSettings
 	public string ToggleHotkey { get; set; } = "Ctrl+Alt+K";
 	public string ConvertHotkey { get; set; } = "Ctrl+Alt+Shift+K";
 	public string SwitchHotkey { get; set; } = "Ctrl+Alt+L";
+	public string AddWordHotkey { get; set; } = "Ctrl+Alt+D";
 	public List<string>? QuickLanguages { get; set; }
 	public bool UseEscape { get; set; } = true;
 	public bool LearnFromEscape { get; set; } = true;
 	public Dictionary<string, List<string>> Learned { get; set; } = new();
 	public bool CursorHint { get; set; } = true;
+	public List<string> SpellCheck { get; set; } = new();
+	public Dictionary<string, List<string>> OwnWords { get; set; } = new();
 	public bool SwitchSound { get; set; }
 	public bool CheckUpdates { get; set; } = true;
 	public DateTime LastUpdateCheck { get; set; }
@@ -34,11 +37,14 @@ public sealed class AppSettings
 		ToggleHotkey = ToggleHotkey,
 		ConvertHotkey = ConvertHotkey,
 		SwitchHotkey = SwitchHotkey,
+		AddWordHotkey = AddWordHotkey,
 		QuickLanguages =(QuickLanguages == null) ? null : new(QuickLanguages),
 		UseEscape = UseEscape,
 		LearnFromEscape = LearnFromEscape,
-		Learned = Learned.ToDictionary(kv => kv.Key, kv => new List<string>(kv.Value), StringComparer.OrdinalIgnoreCase),
+		Learned = CopyWords(Learned),
 		CursorHint = CursorHint,
+		SpellCheck = new(SpellCheck),
+		OwnWords = CopyWords(OwnWords),
 		SwitchSound = SwitchSound,
 		CheckUpdates = CheckUpdates,
 		LastUpdateCheck = LastUpdateCheck,
@@ -46,6 +52,14 @@ public sealed class AppSettings
 		FirstRunDone = FirstRunDone,
 		UiLanguage = UiLanguage,
 	};
+
+	/// <summary>
+	/// Copies lists of words together with the words in them.
+	/// </summary>
+	/// <param name="words">Lists to copy.</param>
+	/// <returns>The copy, whose keys do not depend on case.</returns>
+	public static Dictionary<string, List<string>> CopyWords(Dictionary<string, List<string>> words) =>
+		words.ToDictionary(kv => kv.Key, kv => new List<string>(kv.Value), StringComparer.OrdinalIgnoreCase);
 
 	/// <summary>
 	/// Lists the languages that the quick switch key goes through. Without a choice by the user these are the languages in use and Russian.
@@ -69,7 +83,7 @@ public sealed class AppSettings
 	public static bool Exists => File.Exists(FilePath);
 
 	/// <summary>
-	/// Replaces missing values with the default ones, drops empty entries and joins learned words of the same language, so that a damaged or hand-made file cannot break the program.
+	/// Replaces missing values with the default ones, drops empty entries and joins stored words of the same language, so that a damaged or hand-made file cannot break the program.
 	/// </summary>
 	public void Normalize(){
 		var defaults = new AppSettings();
@@ -77,11 +91,22 @@ public sealed class AppSettings
 		ToggleHotkey ??= defaults.ToggleHotkey;
 		ConvertHotkey ??= defaults.ConvertHotkey;
 		SwitchHotkey ??= defaults.SwitchHotkey;
+		AddWordHotkey ??= defaults.AddWordHotkey;
 		QuickLanguages = QuickLanguages?.Where(f => !string.IsNullOrWhiteSpace(f)).ToList();
-		Learned =(Learned ?? new()).GroupBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.SelectMany(kv => kv.Value ?? new()).Where(w => !string.IsNullOrWhiteSpace(w)).Distinct(StringComparer.OrdinalIgnoreCase).ToList(), StringComparer.OrdinalIgnoreCase);
+		Learned = JoinWords(Learned);
+		OwnWords = JoinWords(OwnWords);
+		SpellCheck =(SpellCheck ?? new()).Where(id => !string.IsNullOrWhiteSpace(id)).ToList();
 		Exclusions =(Exclusions ?? new()).Where(e => !string.IsNullOrWhiteSpace(e)).ToList();
 		UiLanguage ??= defaults.UiLanguage;
 	}
+
+	/// <summary>
+	/// Joins lists of words whose keys differ only in case and drops empty and repeated words.
+	/// </summary>
+	/// <param name="words">Lists as read from a file, or null when there are none.</param>
+	/// <returns>The repaired lists.</returns>
+	static Dictionary<string, List<string>> JoinWords(Dictionary<string, List<string>>? words) =>
+		(words ?? new()).GroupBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.SelectMany(kv => kv.Value ?? new()).Where(w => !string.IsNullOrWhiteSpace(w)).Distinct(StringComparer.OrdinalIgnoreCase).ToList(), StringComparer.OrdinalIgnoreCase);
 
 	/// <summary>
 	/// Reads the settings from disk. A file that another program is using is tried again for two seconds, and a damaged file is kept as a .bad copy.

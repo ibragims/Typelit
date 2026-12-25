@@ -89,6 +89,48 @@
 				<key>tsInputModeScriptKey</key>
 				<string>smCyrillic</string>
 			</dict>
+			<key>com.ibragims.inputmethod.Typelit.ingush</key>
+			<dict>
+				<key>TISInputSourceID</key>
+				<string>com.ibragims.inputmethod.Typelit.ingush</string>
+				<key>TISIntendedLanguage</key>
+				<string>inh</string>
+				<key>tsInputModeAlternateMenuIconFileKey</key>
+				<string>menu.tiff</string>
+				<key>tsInputModeDefaultStateKey</key>
+				<false/>
+				<key>tsInputModeIsVisibleKey</key>
+				<true/>
+				<key>tsInputModeMenuIconFileKey</key>
+				<string>menu.tiff</string>
+				<key>tsInputModePaletteIconFileKey</key>
+				<string>menu.tiff</string>
+				<key>tsInputModePrimaryInScriptKey</key>
+				<false/>
+				<key>tsInputModeScriptKey</key>
+				<string>smCyrillic</string>
+			</dict>
+			<key>com.ibragims.inputmethod.Typelit.chechen</key>
+			<dict>
+				<key>TISInputSourceID</key>
+				<string>com.ibragims.inputmethod.Typelit.chechen</string>
+				<key>TISIntendedLanguage</key>
+				<string>ce</string>
+				<key>tsInputModeAlternateMenuIconFileKey</key>
+				<string>menu.tiff</string>
+				<key>tsInputModeDefaultStateKey</key>
+				<false/>
+				<key>tsInputModeIsVisibleKey</key>
+				<true/>
+				<key>tsInputModeMenuIconFileKey</key>
+				<string>menu.tiff</string>
+				<key>tsInputModePaletteIconFileKey</key>
+				<string>menu.tiff</string>
+				<key>tsInputModePrimaryInScriptKey</key>
+				<false/>
+				<key>tsInputModeScriptKey</key>
+				<string>smCyrillic</string>
+			</dict>
 			<key>com.ibragims.inputmethod.Typelit.chechen-ingush</key>
 			<dict>
 				<key>TISInputSourceID</key>
@@ -240,6 +282,8 @@
 		<key>tsVisibleInputModeOrderedArrayKey</key>
 		<array>
 			<string>com.ibragims.inputmethod.Typelit.russian</string>
+			<string>com.ibragims.inputmethod.Typelit.ingush</string>
+			<string>com.ibragims.inputmethod.Typelit.chechen</string>
 			<string>com.ibragims.inputmethod.Typelit.chechen-ingush</string>
 			<string>com.ibragims.inputmethod.Typelit.armenian</string>
 			<string>com.ibragims.inputmethod.Typelit.belarusian</string>

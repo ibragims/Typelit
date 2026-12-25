@@ -20,6 +20,7 @@ sealed class Core : IDisposable
 	public event Action<Layout>? LanguageSwitched;
 
 	readonly TypingEngine _engine = new();
+	readonly WordTracker _typed = new();
 	readonly HookProc _kbProc, _msProc;
 	IntPtr _kbHook, _msHook;
 
@@ -65,7 +66,7 @@ sealed class Core : IDisposable
 		_kbHook = _msHook = IntPtr.Zero;
 	}
 
-	Hotkey _toggle, _convert, _switch;
+	Hotkey _toggle, _convert, _switch, _addWord;
 
 	public Hotkey Toggle => _toggle;
 
@@ -84,9 +85,30 @@ sealed class Core : IDisposable
 	public event Action? PendingChanged;
 
 	/// <summary>
-	/// Drops the unfinished combination and reports that it is gone.
+	/// Reports a word that has just been finished together with its language.
+	/// </summary>
+	public event Action<Layout, string>? WordTyped;
+
+	public event Action? CaretMoved;
+	public event Action? AddWordRequested;
+
+	public bool CanAddWord { get; set; }
+
+	public Hotkey AddWord => _addWord;
+
+	/// <summary>
+	/// Drops the unfinished combination and the word being typed, because the caret may be somewhere else.
 	/// </summary>
 	void ResetEngine(){
+		DropCombination();
+		_typed.Clear();
+		CaretMoved?.Invoke();
+	}
+
+	/// <summary>
+	/// Drops the unfinished combination and reports that it is gone.
+	/// </summary>
+	void DropCombination(){
 		bool had = _engine.PendingSource.Length > 0;
 		_engine.Reset();
 		if(had) PendingChanged?.Invoke();
@@ -134,6 +156,7 @@ sealed class Core : IDisposable
 		_toggle = Hotkey.Parse(Settings.ToggleHotkey);
 		_convert = Hotkey.Parse(Settings.ConvertHotkey);
 		_switch = Hotkey.Parse(Settings.SwitchHotkey);
+		_addWord = Hotkey.Parse(Settings.AddWordHotkey);
 	}
 
 	/// <summary>
@@ -344,7 +367,7 @@ sealed class Core : IDisposable
 		}
 
 		var layout =(_lastExcluded) ? null : LayoutFor(hkl);
-		if(layout == null){ _engine.SetLayout(null); return false; }
+		if(layout == null){ _engine.SetLayout(null); _typed.Clear(); return false; }
 		LastActiveLayout = layout;
 
 		if(!altGr && _convert.Matches(vk, ctrl, alt, shift, win)){
@@ -362,6 +385,11 @@ sealed class Core : IDisposable
 			SwitchLanguage(hkl);
 			return true;
 		}
+		if(!altGr && CanAddWord && _addWord.Matches(vk, ctrl, alt, shift, win)){
+			HoldHotkey(vk);
+			AddWordRequested?.Invoke();
+			return true;
+		}
 
 		if(!Enabled) return false;
 		UseLayout(layout);
@@ -370,14 +398,22 @@ sealed class Core : IDisposable
 
 		if(vk == VK_ESCAPE){
 			if(!Settings.UseEscape){ ResetEngine(); return false; }
-			return Apply(_engine.OnEscape(), vk);
+			var undo = _engine.OnEscape();
+			if(undo.Swallow) _typed.Type(undo.Backspaces, undo.Text);
+			else ResetEngine();
+			return Apply(undo, vk);
 		}
 
-		if(vk is >= VK_NUMPAD0 and <= VK_DIVIDE){ ResetEngine(); return false; }
+		if(vk is >= VK_NUMPAD0 and <= VK_DIVIDE){ ResetEngine(); _typed.SkipWord(); return false; }
+		if(vk == VK_BACK){ DropCombination(); _typed.Backspace(); return false; }
 
 		var ch = CharFor(vk, k.scanCode, shift, hkl);
 		if(ch == null){ ResetEngine(); return false; }
-		return Apply(_engine.OnChar(ch.Value, _caps), vk);
+		var change = _engine.OnChar(ch.Value, _caps);
+		var word = _typed.Type(change.Backspaces,(change.Swallow) ? change.Text : ch.Value.ToString());
+		bool hidden = Apply(change, vk);
+		if(word != null) WordTyped?.Invoke(layout, word);
+		return hidden;
 	}
 
 	/// <summary>

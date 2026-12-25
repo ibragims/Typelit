@@ -8,6 +8,8 @@ namespace Typelit;
 /// </summary>
 static class BundledLanguages
 {
+	const string Retired = "chechen-ingush.lzu";
+
 	static readonly HashSet<string> Outdated = new()
 	{
 		"F0A0A13CA77AFEC89AE75B4DBC3CFCDA11298864FE962D964A038892EBB5E4E2",
@@ -17,7 +19,7 @@ static class BundledLanguages
 	};
 
 	/// <summary>
-	/// Copies the bundled languages that the user does not have yet to the settings folder and replaces the ones that are unchanged copies of an older release. A file that the user has edited is left alone, and a file that cannot be copied is logged and skipped.
+	/// Copies the bundled languages that the user does not have yet to the settings folder and replaces the ones that are unchanged copies of an older release. The former common language for Ingush and Chechen is no longer given to users who do not have it. A file that the user has edited is left alone, and a file that cannot be copied is logged and skipped.
 	/// </summary>
 	/// <param name="bundled">Folder with the languages that come with Typelit.</param>
 	public static void Prepare(string bundled){
@@ -27,6 +29,7 @@ static class BundledLanguages
 			var target = Path.Combine(AppSettings.LayoutsDir, Path.GetFileName(source));
 			try
 			{
+				if(Path.GetFileName(source) == Retired && !File.Exists(target)) continue;
 				if(File.Exists(target) && !Outdated.Contains(Fingerprint(target))) continue;
 				File.Copy(source, target + ".tmp", true);
 				File.Move(target + ".tmp", target, true);

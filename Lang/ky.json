@@ -145,6 +145,20 @@
     "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Жашыл: транслитерация күйүк. Көк: кадимки терүү. Кызгылт сары: бул программа четтетилген. Боз: өчүрүлгөн. Параметрлерди ачуу үчүн тапшырмалар тилкесиндеги сөлөкөттү басыңыз; бардык тамгалар менен эскертме Параметрлер → Жалпы бөлүмүндө.",
     "Open settings": "Параметрлерди ачуу",
     "Done": "Даяр",
-    "Step {0} of {1}": "{0}/{1}-кадам"
+    "Step {0} of {1}": "{0}/{1}-кадам",
+    "Dictionaries": "Сөздүктөр",
+    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit ар бир бүткөн сөздү текшерип, курсордун жанында анын туура жазылышын көрсөтөт. Текстиңиз өзгөрбөйт жана жазганыңыз бул компьютерден чыкпайт.",
+    "Add a word to the dictionary": "Сөздүккө сөз кошуу",
+    "Press these keys while the hint is showing if the word is correct.": "Сөз туура болсо, кеңеш көрүнүп турганда ушул баскычтарды басыңыз.",
+    "Download": "Жүктөп алуу",
+    "Update": "Жаңыртуу",
+    "Source": "Булак",
+    "My words, one per line": "Менин сөздөрүм, ар бир сапта бирден",
+    "Author: {0} · Licence: {1}": "Автору: {0} · Лицензия: {1}",
+    "Not downloaded · {0} MB": "Жүктөлгөн эмес · {0} МБ",
+    "Downloading…": "Жүктөлүүдө…",
+    "Could not download the dictionary: {0}": "Сөздүктү жүктөп алуу мүмкүн болгон жок: {0}",
+    "{0}: not in the dictionary": "{0}: сөздүктө жок",
+    "{0}: add to the dictionary": "{0}: сөздүккө кошуу"
   }
 }

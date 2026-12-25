@@ -368,6 +368,18 @@ static class Ui
 	}
 
 	/// <summary>
+	/// Draws an open book.
+	/// </summary>
+	/// <param name="g">Surface to draw on.</param>
+	/// <param name="r">Place of the icon.</param>
+	/// <param name="c">Colour of the lines.</param>
+	public static void IconBook(Graphics g, RectangleF r, Color c){
+		using var pen = IconPen(r, c);
+		g.DrawLines(pen, new[] { P(r, 12, 7), P(r, 9, 5), P(r, 3, 5), P(r, 3, 18), P(r, 9, 18), P(r, 12, 20), P(r, 15, 18), P(r, 21, 18), P(r, 21, 5), P(r, 15, 5), P(r, 12, 7) });
+		g.DrawLine(pen, P(r, 12, 7), P(r, 12, 20));
+	}
+
+	/// <summary>
 	/// Draws a gear.
 	/// </summary>
 	/// <param name="g">Surface to draw on.</param>

@@ -145,6 +145,20 @@
     "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Grønn: translitterering er på. Blå: vanlig skriving. Oransje: denne appen er unntatt. Grå: slått av. Klikk på ikonet i systemstatusfeltet for å åpne innstillingene; juksearket med alle bokstavene finner du under Innstillinger → Generelt.",
     "Open settings": "Åpne innstillinger",
     "Done": "Ferdig",
-    "Step {0} of {1}": "Trinn {0} av {1}"
+    "Step {0} of {1}": "Trinn {0} av {1}",
+    "Dictionaries": "Ordbøker",
+    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit kontrollerer hvert ord du skriver ferdig, og viser ved markøren hvordan det staves. Teksten din endres ikke, og ingenting av det du skriver, forlater denne datamaskinen.",
+    "Add a word to the dictionary": "Legg til et ord i ordboken",
+    "Press these keys while the hint is showing if the word is correct.": "Trykk på disse tastene mens hintet vises, hvis ordet er riktig.",
+    "Download": "Last ned",
+    "Update": "Oppdater",
+    "Source": "Kilde",
+    "My words, one per line": "Mine ord, ett per linje",
+    "Author: {0} · Licence: {1}": "Forfatter: {0} · Lisens: {1}",
+    "Not downloaded · {0} MB": "Ikke lastet ned · {0} MB",
+    "Downloading…": "Laster ned…",
+    "Could not download the dictionary: {0}": "Kunne ikke laste ned ordboken: {0}",
+    "{0}: not in the dictionary": "{0}: ikke i ordboken",
+    "{0}: add to the dictionary": "{0}: legg til i ordboken"
   }
 }

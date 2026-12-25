@@ -145,6 +145,20 @@
     "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Зелено: транслитерацијата е вклучена. Сино: обично пишување. Портокалово: оваа апликација е во исклучоците. Сиво: исклучено. Кликнете на иконата во лентата, за да ги отворите поставките; потсетникот со сите букви е во Поставки → Општо.",
     "Open settings": "Отвори поставки",
     "Done": "Готово",
-    "Step {0} of {1}": "Чекор {0} од {1}"
+    "Step {0} of {1}": "Чекор {0} од {1}",
+    "Dictionaries": "Речници",
+    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit го проверува секој завршен збор и покажува до курсорот како се пишува. Вашиот текст не се менува и ништо што пишувате не го напушта овој компјутер.",
+    "Add a word to the dictionary": "Додај збор во речникот",
+    "Press these keys while the hint is showing if the word is correct.": "Притиснете ги овие копчиња додека се гледа советот, ако зборот е точен.",
+    "Download": "Преземи",
+    "Update": "Ажурирај",
+    "Source": "Извор",
+    "My words, one per line": "Мои зборови, по еден во ред",
+    "Author: {0} · Licence: {1}": "Автор: {0} · Лиценца: {1}",
+    "Not downloaded · {0} MB": "Не е преземен · {0} MB",
+    "Downloading…": "Се презема…",
+    "Could not download the dictionary: {0}": "Речникот не може да се преземе: {0}",
+    "{0}: not in the dictionary": "{0}: го нема во речникот",
+    "{0}: add to the dictionary": "{0}: додај во речникот"
   }
 }

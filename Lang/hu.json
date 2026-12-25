@@ -145,6 +145,20 @@
     "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Zöld: az átírás be van kapcsolva. Kék: normál gépelés. Narancs: ez az alkalmazás ki van zárva. Szürke: kikapcsolva. A beállítások megnyitásához kattintson a tálcán lévő ikonra; az összes betűt tartalmazó puska a Beállítások → Általános részben található.",
     "Open settings": "Beállítások megnyitása",
     "Done": "Kész",
-    "Step {0} of {1}": "{0}/{1}. lépés"
+    "Step {0} of {1}": "{0}/{1}. lépés",
+    "Dictionaries": "Szótárak",
+    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "A Typelit minden befejezett szót ellenőriz, és a kurzor mellett megmutatja a helyes írásmódot. A szövege nem változik, és semmi, amit beír, nem hagyja el ezt a számítógépet.",
+    "Add a word to the dictionary": "Szó hozzáadása a szótárhoz",
+    "Press these keys while the hint is showing if the word is correct.": "Nyomja le ezeket a billentyűket, amíg a tipp látszik, ha a szó helyes.",
+    "Download": "Letöltés",
+    "Update": "Frissítés",
+    "Source": "Forrás",
+    "My words, one per line": "Saját szavak, soronként egy",
+    "Author: {0} · Licence: {1}": "Szerző: {0} · Licenc: {1}",
+    "Not downloaded · {0} MB": "Nincs letöltve · {0} MB",
+    "Downloading…": "Letöltés folyamatban…",
+    "Could not download the dictionary: {0}": "Nem sikerült letölteni a szótárat: {0}",
+    "{0}: not in the dictionary": "{0}: nincs a szótárban",
+    "{0}: add to the dictionary": "{0}: hozzáadás a szótárhoz"
   }
 }

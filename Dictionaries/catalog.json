@@ -1,0 +1,43 @@
+[
+	{
+		"id": "ru",
+		"layout": "russian.lzu",
+		"code": "RU",
+		"name": "Русский",
+		"version": "2026.12.25",
+		"file": "ru.zip",
+		"size": 602746,
+		"sha256": "d4c36589ec78554e531cdfbdabe7037d844da375706d0f87b6c8eb9d20a70ebd",
+		"author": "Alexander I. Lebedev",
+		"license": "BSD",
+		"source": "https://github.com/LibreOffice/dictionaries/tree/master/ru_RU"
+	},
+	{
+		"id": "inh",
+		"layout": "ingush.lzu",
+		"code": "INH",
+		"name": "ГӀалгӀай",
+		"version": "2026.12.25",
+		"file": "inh.zip",
+		"size": 156827,
+		"sha256": "a64691952b5f9bdf45566a7aa29ba857dbd07ab6f550dd8109f0323099363d3a",
+		"author": "PaydaDosh, ganizhevAmirkhan, Wikipedia",
+		"license": "CC BY-SA 4.0",
+		"source": "https://github.com/ibragims/Typelit/tree/main/Dictionaries",
+		"partial": true
+	},
+	{
+		"id": "ce",
+		"layout": "chechen.lzu",
+		"code": "CE",
+		"name": "Нохчийн",
+		"version": "2026.12.25",
+		"file": "ce.zip",
+		"size": 323141,
+		"sha256": "21168f131a36dd4e3d25f3873cfe05631ace5c1420e3f0f202c47a44b841b283",
+		"author": "NM-development, Wikipedia",
+		"license": "CC BY-SA 4.0",
+		"source": "https://github.com/ibragims/Typelit/tree/main/Dictionaries",
+		"partial": true
+	}
+]

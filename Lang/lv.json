@@ -145,6 +145,20 @@
     "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "Zaļa: transliterācija ieslēgta. Zila: parasta rakstīšana. Oranža: šī lietotne ir izņēmums. Pelēka: izslēgts. Noklikšķiniet uz ikonas teknē, lai atvērtu iestatījumus; špikeris ar visiem burtiem ir sadaļā Iestatījumi → Vispārīgi.",
     "Open settings": "Atvērt iestatījumus",
     "Done": "Gatavs",
-    "Step {0} of {1}": "{0}. solis no {1}"
+    "Step {0} of {1}": "{0}. solis no {1}",
+    "Dictionaries": "Vārdnīcas",
+    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit pārbauda katru pabeigto vārdu un blakus kursoram parāda, kā to raksta. Jūsu teksts nemainās, un nekas no rakstītā neatstāj šo datoru.",
+    "Add a word to the dictionary": "Pievienot vārdu vārdnīcai",
+    "Press these keys while the hint is showing if the word is correct.": "Nospiediet šos taustiņus, kamēr redzams padoms, ja vārds ir pareizs.",
+    "Download": "Lejupielādēt",
+    "Update": "Atjaunināt",
+    "Source": "Avots",
+    "My words, one per line": "Mani vārdi, pa vienam rindā",
+    "Author: {0} · Licence: {1}": "Autors: {0} · Licence: {1}",
+    "Not downloaded · {0} MB": "Nav lejupielādēta · {0} MB",
+    "Downloading…": "Lejupielādē…",
+    "Could not download the dictionary: {0}": "Neizdevās lejupielādēt vārdnīcu: {0}",
+    "{0}: not in the dictionary": "{0}: nav vārdnīcā",
+    "{0}: add to the dictionary": "{0}: pievienot vārdnīcai"
   }
 }

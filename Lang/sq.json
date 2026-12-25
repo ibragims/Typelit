@@ -145,6 +145,20 @@
     "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "E gjelbër: transliterimi aktiv. Blu: shkrim normal. Portokalli: ky aplikacion është i përjashtuar. Gri: joaktiv. Klikoni ikonën në zonën e njoftimeve për të hapur cilësimet; përmbledhja me të gjitha shkronjat është te Cilësimet → Të përgjithshme.",
     "Open settings": "Hap cilësimet",
     "Done": "U krye",
-    "Step {0} of {1}": "Hapi {0} nga {1}"
+    "Step {0} of {1}": "Hapi {0} nga {1}",
+    "Dictionaries": "Fjalorët",
+    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit kontrollon çdo fjalë të përfunduar dhe tregon pranë kursorit si shkruhet. Teksti juaj nuk ndryshon dhe asgjë që shtypni nuk del nga ky kompjuter.",
+    "Add a word to the dictionary": "Shto një fjalë në fjalor",
+    "Press these keys while the hint is showing if the word is correct.": "Shtypni këto taste ndërsa shihet këshilla, nëse fjala është e saktë.",
+    "Download": "Shkarko",
+    "Update": "Përditëso",
+    "Source": "Burimi",
+    "My words, one per line": "Fjalët e mia, një për rresht",
+    "Author: {0} · Licence: {1}": "Autori: {0} · Licenca: {1}",
+    "Not downloaded · {0} MB": "Nuk është shkarkuar · {0} MB",
+    "Downloading…": "Po shkarkohet…",
+    "Could not download the dictionary: {0}": "Fjalori nuk u shkarkua dot: {0}",
+    "{0}: not in the dictionary": "{0}: nuk është në fjalor",
+    "{0}: add to the dictionary": "{0}: shto në fjalor"
   }
 }

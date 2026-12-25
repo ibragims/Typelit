@@ -145,6 +145,20 @@
     "Green: transliteration is on. Blue: normal typing. Orange: this app is excluded. Grey: turned off. Click the icon in the tray to open the settings; the cheat sheet with all letters is in Settings → General.": "მწვანე: ტრანსლიტერაცია ჩართულია. ლურჯი: ჩვეულებრივი აკრეფა. ნარინჯისფერი: ეს აპი გამონაკლისია. ნაცრისფერი: გამორთულია. პარამეტრების გასახსნელად დააწკაპუნეთ ხატულაზე სისტემურ არეში; მინიშნება ყველა ასოთი არის პარამეტრები → ზოგადი.",
     "Open settings": "პარამეტრების გახსნა",
     "Done": "მზადაა",
-    "Step {0} of {1}": "ნაბიჯი {0} / {1}"
+    "Step {0} of {1}": "ნაბიჯი {0} / {1}",
+    "Dictionaries": "ლექსიკონები",
+    "Typelit checks every word you finish and shows the right spelling next to the cursor. Your text does not change, and nothing you type leaves this computer.": "Typelit ამოწმებს ყოველ დასრულებულ სიტყვას და კურსორთან აჩვენებს მის სწორ დაწერილობას. თქვენი ტექსტი არ იცვლება და აკრეფილი არსად იგზავნება.",
+    "Add a word to the dictionary": "სიტყვის დამატება ლექსიკონში",
+    "Press these keys while the hint is showing if the word is correct.": "დააჭირეთ ამ კლავიშებს, სანამ მინიშნება ჩანს, თუ სიტყვა სწორია.",
+    "Download": "ჩამოტვირთვა",
+    "Update": "განახლება",
+    "Source": "წყარო",
+    "My words, one per line": "ჩემი სიტყვები, თითო ხაზზე ერთი",
+    "Author: {0} · Licence: {1}": "ავტორი: {0} · ლიცენზია: {1}",
+    "Not downloaded · {0} MB": "არ არის ჩამოტვირთული · {0} მბ",
+    "Downloading…": "იტვირთება…",
+    "Could not download the dictionary: {0}": "ლექსიკონის ჩამოტვირთვა ვერ მოხერხდა: {0}",
+    "{0}: not in the dictionary": "{0}: ლექსიკონში არ არის",
+    "{0}: add to the dictionary": "{0}: ლექსიკონში დამატება"
   }
 }

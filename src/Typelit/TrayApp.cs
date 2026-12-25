@@ -21,6 +21,11 @@ sealed class TrayApp : ApplicationContext
 	readonly HintWindow _hint = new();
 	readonly System.Windows.Forms.Timer _hintTimer = new() { Interval = 4000 };
 	bool _hintQueued;
+	readonly HintWindow _spelling = new();
+	readonly System.Windows.Forms.Timer _spellingTimer = new() { Interval = 6000 };
+	readonly Dictionary<string, Task<SpellChecker>> _checkers = new();
+	(string Id, string Word) _unknown;
+	int _spellingTurn;
 	bool? _wasOn;
 	IntPtr _lastFg;
 
@@ -41,7 +46,14 @@ sealed class TrayApp : ApplicationContext
 		_core.ConvertSelectionRequested += RequestConvert;
 		_core.PendingChanged += QueueHint;
 		_core.LanguageSwitched +=layout => _ui.BeginInvoke(() => OnLanguageSwitched(layout));
+		_core.StateChanged +=() => _ui.BeginInvoke(LoadCheckers);
+		_core.WordTyped += CheckWord;
+		_core.CaretMoved += HideSpelling;
+		_core.AddWordRequested +=() => _ui.BeginInvoke(AddWord);
+		Dictionaries.Changed += OnDictionaryChanged;
 		_hintTimer.Tick +=(_, _) => HideHint();
+		_spellingTimer.Tick +=(_, _) => HideSpelling();
+		LoadCheckers();
 		L.Changed += OnLanguageChanged;
 		Microsoft.Win32.SystemEvents.UserPreferenceChanged += OnPreferenceChanged;
 
@@ -299,6 +311,92 @@ sealed class TrayApp : ApplicationContext
 	}
 
 	/// <summary>
+	/// Starts reading the dictionaries that were turned on and lets go of the others.
+	/// </summary>
+	void LoadCheckers(){
+		foreach(var info in Dictionaries.Known){
+			var path = Dictionaries.PathOf(info.Id);
+			if(!_core.Settings.SpellCheck.Contains(info.Id) || !File.Exists(path)) _checkers.Remove(info.Id);
+			else if(!_checkers.ContainsKey(info.Id)) _checkers[info.Id] = Task.Run(() => SpellChecker.Load(path, info.Partial));
+		}
+	}
+
+	/// <summary>
+	/// Reads a dictionary again after its file has changed.
+	/// </summary>
+	/// <param name="id">Identifier of the dictionary.</param>
+	void OnDictionaryChanged(string id) => _ui.BeginInvoke(() =>
+	{
+		_checkers.Remove(id);
+		LoadCheckers();
+	});
+
+	/// <summary>
+	/// Checks a finished word outside the keyboard hook and shows the right spelling when the dictionary does not know it.
+	/// </summary>
+	/// <param name="layout">Language of the word.</param>
+	/// <param name="word">The finished word.</param>
+	void CheckWord(Layout layout, string word){
+		var info = Dictionaries.Known.FirstOrDefault(d => d.Layout.Equals(layout.FileName, StringComparison.OrdinalIgnoreCase));
+		if(info == null || !_checkers.TryGetValue(info.Id, out var loading)) return;
+		if(_core.Settings.OwnWords.TryGetValue(info.Id, out var own) && own.Contains(word, StringComparer.OrdinalIgnoreCase)) return;
+		int turn = ++_spellingTurn;
+		_ui.BeginInvoke(async() =>
+		{
+			try
+			{
+				var found = await Task.Run(async() =>
+				{
+					var checker = await loading;
+					return(checker.Knows(word)) ? null : checker.Suggest(word, 3);
+				});
+				if(found != null && turn == _spellingTurn &&(found.Count > 0 || !info.Partial)) ShowSpelling(info.Id, word, found);
+			}
+			catch(Exception ex){ Log.Error("spelling", ex); }
+		});
+	}
+
+	/// <summary>
+	/// Shows the right spellings of an unknown word above the caret, except in a password field.
+	/// </summary>
+	/// <param name="id">Identifier of the dictionary.</param>
+	/// <param name="word">The unknown word.</param>
+	/// <param name="found">Its likely spellings, which can be empty.</param>
+	void ShowSpelling(string id, string word, List<string> found){
+		if(Caret.Find() is not { } caret || Caret.InPasswordField()) return;
+		var text =(found.Count > 0) ? $"{word} → {string.Join(" · ", found)}" : L.F("{0}: not in the dictionary", word);
+		if(_core.AddWord.IsSet) text += "\n" + L.F("{0}: add to the dictionary", _core.AddWord.ToString());
+		_unknown =(id, word);
+		_core.CanAddWord = true;
+		_spelling.ShowText(text, caret, true);
+		_spellingTimer.Stop();
+		_spellingTimer.Start();
+	}
+
+	/// <summary>
+	/// Hides the spelling hint and drops a check that is still running.
+	/// </summary>
+	void HideSpelling(){
+		_spellingTurn++;
+		_core.CanAddWord = false;
+		_spellingTimer.Stop();
+		if(_spelling.Visible) _spelling.Hide();
+	}
+
+	/// <summary>
+	/// Adds the word in the spelling hint to the user's own words.
+	/// </summary>
+	void AddWord(){
+		if(!_core.CanAddWord) return;
+		HideSpelling();
+		var words = _core.Settings.OwnWords;
+		if(!words.TryGetValue(_unknown.Id, out var own)) words[_unknown.Id] = own = new List<string>();
+		own.Add(_unknown.Word);
+		try { _core.Settings.Save(); }
+		catch(Exception ex){ Log.Error("save own words", ex); }
+	}
+
+	/// <summary>
 	/// Starts converting the selected text unless a conversion is still running.
 	/// </summary>
 	void RequestConvert(){
@@ -317,11 +415,14 @@ sealed class TrayApp : ApplicationContext
 	/// </summary>
 	protected override void ExitThreadCore(){
 		L.Changed -= OnLanguageChanged;
+		Dictionaries.Changed -= OnDictionaryChanged;
 		Microsoft.Win32.SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
 		_timer.Stop();
 		_timer.Dispose();
 		_hintTimer.Dispose();
 		_hint.Dispose();
+		_spellingTimer.Dispose();
+		_spelling.Dispose();
 		_settingsForm?.Close();
 		CheatSheetForm.CloseOpen();
 		_core.Dispose();
