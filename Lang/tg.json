@@ -3,7 +3,6 @@
   "english": "Tajik",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit аллакай кор мекунад: нишонаи он дар минтақаи огоҳиномаҳо, дар паҳлӯи соат аст.",
-    "Choose which Windows layout turns on transliteration.": "Интихоб кунед, ки кадом тарҳбандии Windows транслитератсияро фаъол мекунад.",
     "Could not install the keyboard hook, error {0}": "Насб кардани қалмоқи клавиатура муяссар нашуд, хатои {0}",
     "Excluded app": "Барномаи истисношуда",
     "{0}.exe: Typelit stays silent here": "{0}.exe: дар ин ҷо Typelit хомӯш аст",

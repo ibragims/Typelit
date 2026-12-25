@@ -3,7 +3,6 @@
   "english": "Uzbek",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit allaqachon ishlamoqda: uning belgisi bildirishnomalar sohasida, soat yonida.",
-    "Choose which Windows layout turns on transliteration.": "Transliteratsiyani qaysi Windows tartibi yoqishini tanlang.",
     "Could not install the keyboard hook, error {0}": "Klaviatura ilgagini oʻrnatib boʻlmadi, xato {0}",
     "Excluded app": "Istisno qilingan dastur",
     "{0}.exe: Typelit stays silent here": "{0}.exe: bu yerda Typelit jim turadi",

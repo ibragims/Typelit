@@ -3,7 +3,6 @@
   "english": "Armenian",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit-ն արդեն աշխատում է. դրա պատկերակը ծանուցումների տիրույթում է՝ ժամացույցի կողքին։",
-    "Choose which Windows layout turns on transliteration.": "Ընտրեք, թե Windows-ի որ դասավորությունն է միացնում տառադարձումը։",
     "Could not install the keyboard hook, error {0}": "Չհաջողվեց տեղադրել ստեղնաշարի կեռիկը, սխալ {0}",
     "Excluded app": "Բացառված ծրագիր",
     "{0}.exe: Typelit stays silent here": "{0}.exe: այստեղ Typelit-ը լռում է",

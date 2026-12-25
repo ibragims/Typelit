@@ -3,7 +3,6 @@
   "english": "Slovak",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit už beží: jej ikona je v oblasti oznámení vedľa hodín.",
-    "Choose which Windows layout turns on transliteration.": "Vyberte, ktoré rozloženie Windows zapína transliteráciu.",
     "Could not install the keyboard hook, error {0}": "Nepodarilo sa nainštalovať zachytávanie klávesnice, chyba {0}",
     "Excluded app": "Vylúčená aplikácia",
     "{0}.exe: Typelit stays silent here": "{0}.exe: tu Typelit mlčí",

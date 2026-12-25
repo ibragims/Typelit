@@ -3,7 +3,6 @@
   "english": "Kyrgyz",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit иштеп жатат: анын белгиси тутумдук аймакта, сааттын жанында.",
-    "Choose which Windows layout turns on transliteration.": "Транслитерацияны Windows'тун кайсы жайгашуусу күйгүзөрүн тандаңыз.",
     "Could not install the keyboard hook, error {0}": "Баскычтоп илгичин орнотуу мүмкүн болгон жок, ката {0}",
     "Excluded app": "Четтетилген программа",
     "{0}.exe: Typelit stays silent here": "{0}.exe: бул жерде Typelit үнсүз",

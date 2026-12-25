@@ -3,7 +3,6 @@
   "english": "Lithuanian",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit jau veikia: jos piktograma yra pranešimų srityje, šalia laikrodžio.",
-    "Choose which Windows layout turns on transliteration.": "Pasirinkite, kuris Windows išdėstymas įjungia transliteraciją.",
     "Could not install the keyboard hook, error {0}": "Nepavyko įdiegti klaviatūros perėmimo, klaida {0}",
     "Excluded app": "Išskirta programa",
     "{0}.exe: Typelit stays silent here": "{0}.exe: čia Typelit tyli",

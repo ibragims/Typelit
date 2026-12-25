@@ -3,7 +3,6 @@
   "english": "Mongolian",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit аль хэдийн ажиллаж байна: түүний дүрс мэдэгдлийн хэсэгт, цагны хажууд байна.",
-    "Choose which Windows layout turns on transliteration.": "Аль Windows байрлал галиглалыг асаахыг сонгоно уу.",
     "Could not install the keyboard hook, error {0}": "Гарын дэгээг суулгаж чадсангүй, алдаа {0}",
     "Excluded app": "Хасагдсан програм",
     "{0}.exe: Typelit stays silent here": "{0}.exe: энд Typelit чимээгүй байна",

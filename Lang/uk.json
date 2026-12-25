@@ -3,7 +3,6 @@
   "english": "Ukrainian",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit вже запущено — її значок у треї, біля годинника.",
-    "Choose which Windows layout turns on transliteration.": "Виберіть, яка розкладка Windows вмикає трансліт.",
     "Could not install the keyboard hook, error {0}": "Не вдалося встановити перехоплення клавіатури, код {0}",
     "Excluded app": "Програма у винятках",
     "{0}.exe: Typelit stays silent here": "{0}.exe — тут Typelit мовчить",

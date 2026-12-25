@@ -3,7 +3,6 @@
   "english": "Hungarian",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "A Typelit már fut: ikonja az értesítési területen, az óra mellett található.",
-    "Choose which Windows layout turns on transliteration.": "Válassza ki, melyik Windows-kiosztás kapcsolja be az átírást.",
     "Could not install the keyboard hook, error {0}": "Nem sikerült telepíteni a billentyűzetfigyelést, hiba: {0}",
     "Excluded app": "Kizárt alkalmazás",
     "{0}.exe: Typelit stays silent here": "{0}.exe: itt a Typelit hallgat",

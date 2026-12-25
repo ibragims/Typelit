@@ -3,7 +3,6 @@
   "english": "Belarusian",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit ўжо запушчана: яе значок у трэі, побач з гадзіннікам.",
-    "Choose which Windows layout turns on transliteration.": "Выберыце, якая раскладка Windows уключае транслітарацыю.",
     "Could not install the keyboard hook, error {0}": "Не ўдалося ўсталяваць перахоп клавіятуры, памылка {0}",
     "Excluded app": "Праграма ў выключэннях",
     "{0}.exe: Typelit stays silent here": "{0}.exe: тут Typelit маўчыць",

@@ -3,7 +3,6 @@
   "english": "Turkish",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit zaten çalışıyor: simgesi görev çubuğunda, saatin yanında.",
-    "Choose which Windows layout turns on transliteration.": "Harf çevirisini hangi Windows klavye düzeninin açacağını seçin.",
     "Could not install the keyboard hook, error {0}": "Klavye kancası kurulamadı, hata {0}",
     "Excluded app": "Hariç tutulan uygulama",
     "{0}.exe: Typelit stays silent here": "{0}.exe: Typelit burada devre dışı",

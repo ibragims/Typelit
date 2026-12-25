@@ -3,7 +3,6 @@
   "english": "Ingush",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit хӀанзарчоа болх беш я: цун кепасуртилг ведаяьшкилга чу я, сахьата юхе.",
-    "Choose which Windows layout turns on transliteration.": "Windows-а кепаоттам харжарца таржамйоазув хьалсага.",
     "Could not install the keyboard hook, error {0}": "Лакаоатхала лацар чудоаладаланзар, гӀалата куц {0}",
     "Excluded app": "Эргама кийчо",
     "{0}.exe: Typelit stays silent here": "{0}.exe: укхаза Typelit болх беш яц",

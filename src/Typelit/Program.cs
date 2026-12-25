@@ -93,10 +93,6 @@ static class Program
 		if(firstRun){
 			WelcomeForm.ShowFor(core,() => app.ShowSettings(0));
 		}
-		else if(settings.Bindings.Count == 0){
-			app.ShowSettings(0);
-			app.ShowBalloon(L.T("Choose which Windows layout turns on transliteration."));
-		}
 		Application.Run(app);
 		return 0;
 	}

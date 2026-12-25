@@ -3,7 +3,6 @@
   "english": "Dutch",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit draait al: het pictogram staat in het systeemvak, naast de klok.",
-    "Choose which Windows layout turns on transliteration.": "Kies welke Windows-indeling de transliteratie inschakelt.",
     "Could not install the keyboard hook, error {0}": "Kan de toetsenbordhook niet installeren, fout {0}",
     "Excluded app": "Uitgesloten app",
     "{0}.exe: Typelit stays silent here": "{0}.exe: Typelit doet hier niets",

@@ -3,7 +3,6 @@
   "english": "Georgian",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit უკვე გაშვებულია: მისი ხატულა სისტემურ არეშია, საათის გვერდით.",
-    "Choose which Windows layout turns on transliteration.": "აირჩიეთ, Windows-ის რომელი განლაგება რთავს ტრანსლიტერაციას.",
     "Could not install the keyboard hook, error {0}": "კლავიატურის ჰუკის დაყენება ვერ მოხერხდა, შეცდომა {0}",
     "Excluded app": "გამონაკლისი პროგრამა",
     "{0}.exe: Typelit stays silent here": "{0}.exe: აქ Typelit დუმს",

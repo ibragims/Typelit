@@ -3,7 +3,6 @@
   "english": "Norwegian Bokmål",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit kjører allerede: ikonet ligger i systemstatusfeltet, ved siden av klokken.",
-    "Choose which Windows layout turns on transliteration.": "Velg hvilket Windows-oppsett som slår på translitterering.",
     "Could not install the keyboard hook, error {0}": "Kunne ikke installere tastaturkroken, feil {0}",
     "Excluded app": "Unntatt app",
     "{0}.exe: Typelit stays silent here": "{0}.exe: her er Typelit stille",

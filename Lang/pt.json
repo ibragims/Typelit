@@ -3,7 +3,6 @@
   "english": "Portuguese",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "O Typelit já está em execução: o ícone dele fica na área de notificação, ao lado do relógio.",
-    "Choose which Windows layout turns on transliteration.": "Escolha qual layout do Windows ativa a transliteração.",
     "Could not install the keyboard hook, error {0}": "Não foi possível instalar a captura do teclado, erro {0}",
     "Excluded app": "Aplicativo excluído",
     "{0}.exe: Typelit stays silent here": "{0}.exe: aqui o Typelit fica inativo",

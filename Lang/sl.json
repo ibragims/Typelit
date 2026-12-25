@@ -3,7 +3,6 @@
   "english": "Slovenian",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit že teče: njena ikona je v območju za obvestila, poleg ure.",
-    "Choose which Windows layout turns on transliteration.": "Izberite, katera razporeditev sistema Windows vklopi prečrkovanje.",
     "Could not install the keyboard hook, error {0}": "Prestrezanja tipkovnice ni bilo mogoče namestiti, napaka {0}",
     "Excluded app": "Izključena aplikacija",
     "{0}.exe: Typelit stays silent here": "{0}.exe: tu Typelit molči",

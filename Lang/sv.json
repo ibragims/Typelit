@@ -3,7 +3,6 @@
   "english": "Swedish",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit körs redan: ikonen finns i meddelandefältet, bredvid klockan.",
-    "Choose which Windows layout turns on transliteration.": "Välj vilken Windows-layout som slår på translitterering.",
     "Could not install the keyboard hook, error {0}": "Det gick inte att installera tangentbordskroken, fel {0}",
     "Excluded app": "Undantagen app",
     "{0}.exe: Typelit stays silent here": "{0}.exe: här är Typelit tyst",

@@ -3,7 +3,6 @@
   "english": "Romanian",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit rulează deja: pictograma sa se află în zona de notificare, lângă ceas.",
-    "Choose which Windows layout turns on transliteration.": "Alegeți ce aspect de tastatură Windows activează transliterarea.",
     "Could not install the keyboard hook, error {0}": "Nu s-a putut instala interceptarea tastaturii, eroarea {0}",
     "Excluded app": "Aplicație exclusă",
     "{0}.exe: Typelit stays silent here": "{0}.exe: aici Typelit rămâne inactiv",

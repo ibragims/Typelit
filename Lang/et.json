@@ -3,7 +3,6 @@
   "english": "Estonian",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit juba töötab: selle ikoon on teavitusalas kella kõrval.",
-    "Choose which Windows layout turns on transliteration.": "Valige, milline Windowsi paigutus lülitab transliteratsiooni sisse.",
     "Could not install the keyboard hook, error {0}": "Klaviatuuri pealtkuulamist ei õnnestunud installida, viga {0}",
     "Excluded app": "Välistatud rakendus",
     "{0}.exe: Typelit stays silent here": "{0}.exe: siin Typelit vaikib",

@@ -3,7 +3,6 @@
   "english": "Latvian",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit jau darbojas: tās ikona ir paziņojumu apgabalā blakus pulkstenim.",
-    "Choose which Windows layout turns on transliteration.": "Izvēlieties, kurš Windows izkārtojums ieslēdz transliterāciju.",
     "Could not install the keyboard hook, error {0}": "Neizdevās instalēt tastatūras pārtveršanu, kļūda {0}",
     "Excluded app": "Izslēgta lietotne",
     "{0}.exe: Typelit stays silent here": "{0}.exe: šeit Typelit klusē",

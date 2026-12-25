@@ -3,7 +3,6 @@
   "english": "Finnish",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit on jo käynnissä: sen kuvake on ilmaisinalueella kellon vieressä.",
-    "Choose which Windows layout turns on transliteration.": "Valitse, mikä Windowsin näppäimistöasettelu ottaa translitteroinnin käyttöön.",
     "Could not install the keyboard hook, error {0}": "Näppäimistökoukun asentaminen epäonnistui, virhe {0}",
     "Excluded app": "Ohitettu sovellus",
     "{0}.exe: Typelit stays silent here": "{0}.exe: Typelit ei toimi tässä",

@@ -3,7 +3,6 @@
   "english": "Kazakh",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit қазірдің өзінде іске қосулы: оның белгішесі науада, сағаттың жанында.",
-    "Choose which Windows layout turns on transliteration.": "Транслитерацияны Windows-тың қай орналасуы қосатынын таңдаңыз.",
     "Could not install the keyboard hook, error {0}": "Пернетақта ілмегін орнату мүмкін болмады, қате {0}",
     "Excluded app": "Ерекшеліктердегі бағдарлама",
     "{0}.exe: Typelit stays silent here": "{0}.exe: мұнда Typelit үнсіз",

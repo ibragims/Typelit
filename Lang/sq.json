@@ -3,7 +3,6 @@
   "english": "Albanian",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit po ekzekutohet tashmë: ikona e tij është në zonën e njoftimeve, pranë orës.",
-    "Choose which Windows layout turns on transliteration.": "Zgjidhni cila paraqitje e tastierës së Windows aktivizon transliterimin.",
     "Could not install the keyboard hook, error {0}": "Nuk u instalua dot kapja e tastierës, gabimi {0}",
     "Excluded app": "Aplikacion i përjashtuar",
     "{0}.exe: Typelit stays silent here": "{0}.exe: këtu Typelit nuk vepron",

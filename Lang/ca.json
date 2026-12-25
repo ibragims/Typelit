@@ -3,7 +3,6 @@
   "english": "Catalan",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "El Typelit ja s'està executant: la seva icona és a l'àrea de notificació, al costat del rellotge.",
-    "Choose which Windows layout turns on transliteration.": "Trieu quina distribució de Windows activa la transliteració.",
     "Could not install the keyboard hook, error {0}": "No s'ha pogut instal·lar la captura del teclat, error {0}",
     "Excluded app": "Aplicació exclosa",
     "{0}.exe: Typelit stays silent here": "{0}.exe: aquí el Typelit resta inactiu",

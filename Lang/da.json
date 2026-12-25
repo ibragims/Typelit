@@ -3,7 +3,6 @@
   "english": "Danish",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit kører allerede: ikonet findes i meddelelsesområdet ved siden af uret.",
-    "Choose which Windows layout turns on transliteration.": "Vælg, hvilket Windows-layout der slår translitteration til.",
     "Could not install the keyboard hook, error {0}": "Tastaturhooket kunne ikke installeres, fejl {0}",
     "Excluded app": "Udelukket app",
     "{0}.exe: Typelit stays silent here": "{0}.exe: her er Typelit tavs",

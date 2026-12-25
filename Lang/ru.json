@@ -3,7 +3,6 @@
   "english": "Russian",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit уже запущен — его значок в трее, рядом с часами.",
-    "Choose which Windows layout turns on transliteration.": "Выберите, какая раскладка Windows включает транслит.",
     "Could not install the keyboard hook, error {0}": "Не удалось установить перехват клавиатуры, код {0}",
     "Excluded app": "Программа в исключениях",
     "{0}.exe: Typelit stays silent here": "{0}.exe — здесь Typelit молчит",

@@ -3,7 +3,6 @@
   "english": "Greek",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Το Typelit εκτελείται ήδη: το εικονίδιό του βρίσκεται στην περιοχή ειδοποιήσεων, δίπλα στο ρολόι.",
-    "Choose which Windows layout turns on transliteration.": "Επιλέξτε ποια διάταξη των Windows ενεργοποιεί τη μεταγραφή.",
     "Could not install the keyboard hook, error {0}": "Δεν ήταν δυνατή η εγκατάσταση της παρακολούθησης πληκτρολογίου, σφάλμα {0}",
     "Excluded app": "Εξαιρούμενη εφαρμογή",
     "{0}.exe: Typelit stays silent here": "{0}.exe: εδώ το Typelit δεν παρεμβαίνει",

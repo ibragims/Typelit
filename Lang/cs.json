@@ -3,7 +3,6 @@
   "english": "Czech",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit už běží: její ikona je v oznamovací oblasti vedle hodin.",
-    "Choose which Windows layout turns on transliteration.": "Zvolte, které rozložení Windows zapíná transliteraci.",
     "Could not install the keyboard hook, error {0}": "Nepodařilo se nainstalovat zachytávání klávesnice, chyba {0}",
     "Excluded app": "Vyloučená aplikace",
     "{0}.exe: Typelit stays silent here": "{0}.exe: zde Typelit mlčí",

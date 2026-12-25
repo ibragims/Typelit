@@ -3,7 +3,6 @@
   "english": "Chechen",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit хӀинцале а болх беш ю: цуьнан иконка трейн чохь ю, сахьтана уллохь.",
-    "Choose which Windows layout turns on transliteration.": "Транслит лато Windows-ан раскладка харжа.",
     "Could not install the keyboard hook, error {0}": "Клавиатуран перехват хӀотто ца делира, гӀалатан код {0}",
     "Excluded app": "Исключенешкахь йолу программа",
     "{0}.exe: Typelit stays silent here": "{0}.exe: кхузахь Typelit болх ца бо",

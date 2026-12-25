@@ -3,7 +3,6 @@
   "english": "Bulgarian",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit вече работи: иконата ѝ е в областта за уведомяване, до часовника.",
-    "Choose which Windows layout turns on transliteration.": "Изберете коя подредба на Windows включва транслитерацията.",
     "Could not install the keyboard hook, error {0}": "Неуспешно прихващане на клавиатурата, грешка {0}",
     "Excluded app": "В изключенията",
     "{0}.exe: Typelit stays silent here": "{0}.exe: тук Typelit не се намесва",

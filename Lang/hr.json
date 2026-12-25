@@ -3,7 +3,6 @@
   "english": "Croatian",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit je već pokrenuta: njezina je ikona u području obavijesti, pokraj sata.",
-    "Choose which Windows layout turns on transliteration.": "Odaberite koji raspored sustava Windows uključuje transliteraciju.",
     "Could not install the keyboard hook, error {0}": "Nije uspjelo instaliranje presretanja tipkovnice, pogreška {0}",
     "Excluded app": "Aplikacija u iznimkama",
     "{0}.exe: Typelit stays silent here": "{0}.exe: ovdje Typelit šuti",

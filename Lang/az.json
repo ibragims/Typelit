@@ -3,7 +3,6 @@
   "english": "Azerbaijani",
   "strings": {
     "Typelit is already running: its icon is in the tray, next to the clock.": "Typelit artıq işləyir: onun nişanı bildiriş sahəsində, saatın yanındadır.",
-    "Choose which Windows layout turns on transliteration.": "Transliterasiyanı hansı Windows klaviatura düzümünün yandıracağını seçin.",
     "Could not install the keyboard hook, error {0}": "Klaviatura tutucusunu quraşdırmaq mümkün olmadı, xəta {0}",
     "Excluded app": "İstisna edilmiş tətbiq",
     "{0}.exe: Typelit stays silent here": "{0}.exe: Typelit burada işləmir",
